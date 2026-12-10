@@ -1,0 +1,58 @@
+# AI Context — @d19ama/common
+
+Выжимка для агента. Архитектура: [architecture.md](architecture.md). Стили: [styles.md](styles.md). Карта: [module-map.md](module-map.md). Кодстайл: [codestyle.md](codestyle.md).
+
+## Стек
+
+Vue 3.5, TypeScript, Vite library mode, SCSS. Алиас `@` в этом репозитории → `src/`. Peer: `vue`, `vue-router`.
+
+Публичный вход — `src/index.ts`.
+
+```ts
+import {
+  CommonButton,
+  useCommonBreakpoints,
+  format,
+  validators,
+  constants,
+} from '@d19ama/common';
+
+import '@d19ama/common/common.css';
+```
+
+Именованный импорт: компоненты, их типы, `useCommonBreakpoints`, `install`. Пространства имён: `utils`, `format`, `helpers`, `plugins`, `constants`, `validators`. Отдельную функцию `format.currency` с корня пакета не импортируют.
+
+## Где лежит код
+
+- Компонент: `src/modules/<Name>/`. Страница — `docs/modules/<Name>.md`.
+- Общие поля ввода: [form-fields.md](form-fields.md). Сами `InputBase`, `SelectBase`, `Dropdown` наружу не экспортируются: [internal.md](internal.md).
+- Форматтеры и валидаторы: `docs/runtime/`.
+- Стили компонентов, у которых есть `assets/styles/index.scss`, подключаются из `index.ts` модуля побочным импортом. Корневой `src/index.ts` файл стилей не импортирует: CSS собирает Vite в `dist/common.css`.
+
+## Шкалы
+
+Размер `xs | sm | md | lg | xl`, по умолчанию `md`. Тема `primary | secondary | tertiary | unaccented | transparent`, по умолчанию `primary`. Заливка `fill | outline`, по умолчанию `fill`. Стиль текста `theme | text | inverted`, по умолчанию `theme`.
+
+`CommonCheckbox` и `CommonRadio` по умолчанию берут тему `form`. `CommonButton` дополнительно принимает тему `icon`.
+
+## SSR
+
+Компоненты, которым нужен `window` или `document`, делают это после монтирования или после проверки `typeof window` / `typeof document`. Идентификаторы — `useComponentId` → Vue `useId()`. Аккордеон анимирует высоту на CSS transition, без библиотеки, которая трогает `window` при импорте.
+
+`useCommonBreakpoints` опирается на `useWindowSize` из `@vueuse/core`.
+
+## Проверки
+
+`npm run lint`, `npm run type-check`, `npm test`. Подробности — [testing.md](testing.md).
+
+## Факты
+
+- Глобальная регистрация необязательна. `install` регистрирует и компоненты, и `imagePreloader`.
+- `CommonTabs` рисует ряд подписей. Панели контента у него нет.
+- Состояние аккордеона общее на страницу. Имя пункта уникально среди всех аккордеонов.
+- Модалки складываются в общий список. В DOM остаётся верхняя (`isActive`).
+- `CommonLink` на строку `to`, которая начинается с `http`, рендерит `<a target="_blank">`. Иначе рендерит `RouterLink`, компонент должен быть зарегистрирован в приложении.
+- `CommonButton` с `to` или `tag="RouterLink"` тоже рендерит `RouterLink`. С `href` или `tag="a"` рендерит `<a>`.
+- Локальный `src/main.ts` подставляет `RouterLinkStub`.
+- `formatPrice` помечен `@deprecated`, замена — `format.currency`.
+- Валидаторы — обёртки Vuelidate с русскими сообщениями. Пакеты `@vuelidate/*` хост ставит сам.

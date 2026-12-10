@@ -28,7 +28,7 @@ Teleport и гидратации в SSR).
 // main.ts
 import { createApp } from 'vue';
 import CommonPlugin from '@d19ama/common';
-import '@d19ama/common/style.css';
+import '@d19ama/common/common.css';
 import App from './App.vue';
 
 createApp(App)
@@ -46,7 +46,7 @@ import {
   useCommonBreakpoints,
 } from '@d19ama/common';
 
-import '@d19ama/common/style.css';
+import '@d19ama/common/common.css';
 ```
 
 ## Использование в Nuxt 4
@@ -66,7 +66,7 @@ npm install @d19ama/common
 ```ts
 export default defineNuxtConfig({
   css: [
-    '@d19ama/common/style.css',
+    '@d19ama/common/common.css',
   ],
 });
 ```
@@ -133,6 +133,8 @@ export default defineNuxtConfig({
 - Анимации (`CommonAccordion`) реализованы на нативных CSS-transition без
   сторонних библиотек, обращающихся к глобальным браузерным объектам на
   этапе импорта модуля.
+
+Поведение компонентов, стили и утилиты для агента в хост-проекте лежат в каталоге `docs/` этого пакета (`node_modules/@d19ama/common/docs`). Оглавление — `docs/README.md`.
 
 ## Разработка
 

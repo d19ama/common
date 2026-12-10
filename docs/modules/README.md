@@ -1,0 +1,30 @@
+# Модули
+
+Исходники: `src/modules/`. Поведение читай здесь. Снаружи пакета импортируй из `@d19ama/common`. Публичные имена — [module-map.md](../module-map.md). Общие поля полей ввода — [form-fields.md](../form-fields.md).
+
+| Модуль | Страница | Роль |
+| --- | --- | --- |
+| `CommonAccordion` | [CommonAccordion.md](CommonAccordion.md) | Раскрывающиеся пункты |
+| `CommonButton` | [CommonButton.md](CommonButton.md) | Кнопка, ссылка или `RouterLink` |
+| `CommonCheckbox` | [CommonCheckbox.md](CommonCheckbox.md) | Флажок |
+| `CommonCombobox` | [CommonCombobox.md](CommonCombobox.md) | Поле с поиском по списку |
+| `CommonDatePicker` | [CommonDatePicker.md](CommonDatePicker.md) | Дата |
+| `CommonDivider` | [CommonDivider.md](CommonDivider.md) | Линия-разделитель |
+| `CommonImage` | [CommonImage.md](CommonImage.md) | Картинка с предзагрузкой |
+| `CommonInput` | [CommonInput.md](CommonInput.md) | Текстовое поле и маска |
+| `CommonInputFile` | [CommonInputFile.md](CommonInputFile.md) | Файл |
+| `CommonLineClamp` | [CommonLineClamp.md](CommonLineClamp.md) | Обрезка строк |
+| `CommonLink` | [CommonLink.md](CommonLink.md) | Ссылка |
+| `CommonList` | [CommonList.md](CommonList.md) | Список |
+| `CommonModal` | [CommonModal.md](CommonModal.md) | Диалог |
+| `CommonRadio` | [CommonRadio.md](CommonRadio.md) | Радиогруппа |
+| `CommonSelect` | [CommonSelect.md](CommonSelect.md) | Выпадающий список |
+| `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |
+| `CommonTable` | [CommonTable.md](CommonTable.md) | Таблица |
+| `CommonTabs` | [CommonTabs.md](CommonTabs.md) | Ряд вкладок |
+| `CommonTextarea` | [CommonTextarea.md](CommonTextarea.md) | Многострочное поле |
+| `CommonTitle` | [CommonTitle.md](CommonTitle.md) | Заголовок |
+| `CommonTooltip` | [CommonTooltip.md](CommonTooltip.md) | Подсказка |
+| `CommonTransition` | [CommonTransition.md](CommonTransition.md) | Появление через opacity |
+
+Новый модуль — каталог `src/modules/CommonName/`, страница здесь и строка в [module-map.md](../module-map.md). Порядок добавления — [create-module.md](../create-module.md).

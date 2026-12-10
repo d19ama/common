@@ -1,7 +1,7 @@
 {
   "name": "@d19ama/common",
   "type": "module",
-  "version": "2.12.2",
+  "version": "2.12.4",
   "description": "Common UI components, helpers, utils, validators etc",
   "author": "Artem Anpilov",
   "license": "ISC",
@@ -31,6 +31,8 @@
   "types": "./dist/src/index.d.ts",
   "files": [
     "README.md",
+    "AGENTS.md",
+    "docs",
     "dist",
     "package.json",
     "src/assets/styles"

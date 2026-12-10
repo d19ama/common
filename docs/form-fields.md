@@ -1,0 +1,44 @@
+# Общие поля ввода
+
+Типы объявлены во внутренних компонентах и в публичный вход по имени `InputBaseProps` / `SelectBaseProps` не попадают. Они пересечением входят в пропсы модулей ниже. Реализация: [internal.md](internal.md).
+
+## Поля InputBase
+
+Их добавляют к своим пропсам: `CommonInput`, `CommonTextarea`, `CommonInputFile`, `CommonDatePicker`, `CommonSelect`, `CommonCombobox`.
+
+| Поле | Тип | Смысл |
+|---|---|---|
+| `label` | `string` | Подпись |
+| `hint` | `string` | Подсказка под полем |
+| `maxLength` | `number` | Ограничение длины |
+| `error` | `boolean` | Принудительное состояние ошибки |
+| `disabled` | `boolean` | Поле выключено |
+| `required` | `boolean` | Обязательность |
+| `errorText` | `string` | Текст ошибки |
+| `placeholder` | `string` | Плейсхолдер |
+| `size` | `CommonGlobalPropSize` | Шкала размера, по умолчанию `md` |
+| `validation` | `BaseValidation` из `@vuelidate/core` | Объект Vuelidate. Пакет Vuelidate хост ставит сам |
+
+Слоты `InputBase`: `hint`, `label`, `error`, `default`.
+
+У части модулей строки по умолчанию пустые (`hint`, `label`, `errorText`, `placeholder`). Исключения записаны на странице модуля: у файла плейсхолдер `'...'`, у textarea `maxLength` 999.
+
+## Поля SelectBase
+
+Их добавляют `CommonSelect` и `CommonCombobox` вместе с полями InputBase.
+
+| Поле | Тип | Смысл |
+|---|---|---|
+| `loading` | `boolean` | Индикатор загрузки списка |
+| `multiple` | `boolean` | Несколько значений |
+| `disabled` | `boolean` | Список выключен |
+| `placeholder` | `string` | Плейсхолдер |
+| `size` | `CommonGlobalPropSize` | Размер |
+| `dropdownVisible` | `boolean` | Можно ли открыть список. У `CommonSelect` по умолчанию `true` |
+| `validation` | `BaseValidation` | Vuelidate |
+
+`SelectBase` внутри держит модели `opened`, `value`, `options`. Наружу модуля это выходит по-разному: см. страницы `CommonSelect` и `CommonCombobox`.
+
+Слоты, которые селект прокидывает дальше: `select-item-${id}` (scope `{ text }`), `default`, `icon`, `option-text`, `option-icon`, `append-dropdown`.
+
+Пункт списка (`DropdownItem` / `SelectBaseOption`): `{ id, text, selected, disabled }`. `id` имеет тип `ItemId` = `string | number | symbol | undefined` (`src/common/types/item-id.ts`). Тип `ItemId` с корня пакета не экспортируется.

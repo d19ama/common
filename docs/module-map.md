@@ -1,0 +1,61 @@
+# Карта публичного API
+
+Импорт из `@d19ama/common`. Что делает символ — страница в [modules](modules/README.md) или [runtime](runtime/README.md). Эта карта только перечисляет имена.
+
+## Компоненты
+
+Реэкспорт из `src/modules/index.ts`. Типы перечислены на странице модуля.
+
+| Модуль | Рантайм |
+|---|---|
+| `CommonAccordion` | `CommonAccordion`, `CommonAccordionItem` |
+| `CommonButton` | `CommonButton` |
+| `CommonCheckbox` | `CommonCheckbox` |
+| `CommonCombobox` | `CommonCombobox` |
+| `CommonDatePicker` | `CommonDatePicker` |
+| `CommonDivider` | `CommonDivider` |
+| `CommonImage` | `CommonImage`, `imagePreloader` |
+| `CommonInput` | `CommonInput` |
+| `CommonInputFile` | `CommonInputFile` |
+| `CommonLineClamp` | `CommonLineClamp` |
+| `CommonLink` | `CommonLink` |
+| `CommonList` | `CommonList`, `CommonListItem` |
+| `CommonModal` | `CommonModal`, `CommonModalActions` |
+| `CommonRadio` | `CommonRadio` |
+| `CommonSelect` | `CommonSelect` |
+| `CommonSpinner` | `CommonSpinner`, `CommonSpinnerOverlay` |
+| `CommonTable` | `CommonTable` |
+| `CommonTabs` | `CommonTabs` |
+| `CommonTextarea` | `CommonTextarea` |
+| `CommonTitle` | `CommonTitle` |
+| `CommonTooltip` | `CommonTooltip` |
+| `CommonTransition` | `CommonTransition` |
+
+`CommonTabsProps` наружу модуля не экспортируется.
+
+## Плагин
+
+`install`, default export `{ install }`. Опции `CommonPluginOptions` — `Record<string, unknown>`. Плагин кладёт их в `provide('d19amaCommon', { options })` и вызывает `app.component` для каждого рантайм-значения модулей, включая `imagePreloader`.
+
+## Композабл
+
+`useCommonBreakpoints` — прямой именованный экспорт. См. [runtime/composables.md](runtime/composables.md).
+
+## Пространства имён
+
+| Имя | Содержимое | Страница |
+|---|---|---|
+| `utils` | `delay`, `roundNumber` | [runtime/utils.md](runtime/utils.md) |
+| `format` | `unbreakable`, `plural`, `numeric`, `percentage`, `currency`, `unit`, `date`, `time`, `timeRange`, `duration`, `formatPrice` | [runtime/format.md](runtime/format.md) |
+| `helpers` | `slotName`, `componentName` | [runtime/helpers.md](runtime/helpers.md) |
+| `plugins` | `dayjs`, `maskDateSingle`, `maskDatePeriod`, `maskPhone`, `maskCarNumber`, `maskNumber`, `maskPercentage` | [runtime/plugins.md](runtime/plugins.md) |
+| `constants` | `COMMON_BREAKPOINTS`, `COMMON_GLOBAL_PROP_SIZE_DEFAULT`, `COMMON_GLOBAL_PROP_THEME_DEFAULT`, `COMMON_GLOBAL_PROP_TEXT_STYLE_DEFAULT`, `COMMON_GLOBAL_PROP_THEME_STYLE_DEFAULT`, `COMMON_MAX_FILE_SIZE`, `COMMON_DEFAULT_DELAY`, `COMMON_DEFAULT_SEARCH_LENGTH` | [runtime/constants.md](runtime/constants.md) |
+| `validators` | `required`, `requiredIf`, `maxValue`, `integerNumber`, `positiveNumber`, `fractionalNumber`, `minLength`, `maxLength`, `email`, `fileSize`, `fileFormat` | [runtime/validators.md](runtime/validators.md) |
+
+`componentNameByInstance` и `COMMON_BREAKPOINT_KEYS` из корня пакета не экспортируются.
+
+## Типы с корня
+
+`export type *` из `src/types`: `ValueOf`, `GenericItem`, `DeepPartial`, `SizeDimensions`, `HTMLElementClass`, `CommonGlobalPropTheme`, `CommonGlobalPropSize`, `CommonGlobalPropTextStyle`, `CommonGlobalPropThemeStyle`, `CommonGlobalThemeForm`, `CommonGlobalThemePrimary`, `CommonGlobalThemeSecondary`, `CommonGlobalThemeTertiary`, `CommonGlobalThemeUnaccented`, `CommonGlobalThemeTransparent`.
+
+См. [runtime/types.md](runtime/types.md).

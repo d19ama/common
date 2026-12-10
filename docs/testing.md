@@ -1,0 +1,20 @@
+# Тесты
+
+Команда: `npm test` (`vitest`). Конфиг — `vitest.config.ts`.
+
+Среда `jsdom`, `globals: true`, `watch: false`. Каталог `e2e/*` исключён. Скрипта e2e в `package.json` нет.
+
+Сейчас тесты лежат в двух местах:
+
+| Файл | Что проверяет |
+|---|---|
+| `src/modules/CommonSelect/__tests__/CommonSelect.test.ts` | Выбор пункта, `v-model:value`, закрытие списка |
+| `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля |
+
+`tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.
+
+Покрытие настроено репортерами `html-spa` и `lcovonly` (`src` как `projectRoot`). Отдельного порога coverage в конфиге нет.
+
+Storybook — ручная витрина, не тест: `npm run dev:storybook`, порт 6006. Сборка витрины: `npm run build:storybook` в `dist-storybook`. Конфиг — `.storybook/`.
+
+Проверка типов: `npm run type-check` (`vue-tsc --build --force`).
