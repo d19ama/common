@@ -15,3 +15,4 @@ alwaysApply: true
 - Рядом с компонентом — story Storybook и `types.ts`.
 - `vue` и `vue-router` — `peerDependencies`. Второй экземпляр Vue в бандл не класть.
 - Правка публичного контракта, стилей пакета или `docs/` поднимает версию по `docs/versioning.md`: патч, минор или мажор. Номер пиши в `package.json` и в `package-lock.json`.
+- Просьба «Опубликуй новую версию» — skill `.agents/skills/publish.md`: аннотированный тег `vX.Y.Z`, push тега и `gh release create` в `d19ama/common`. Локальный `npm publish` не запускай, пакет выкладывает workflow на `release: created`.

@@ -160,7 +160,7 @@ Storybook: `npm run dev:storybook` (порт 6006). Сборка библиот�
 | Компонент | Факт |
 |---|---|
 | Реестр | `publishConfig` → `https://npm.pkg.github.com`, scope `@d19ama` |
-| CI в репозитории | Нет |
+| Публикация | Тег `vX.Y.Z` и GitHub Release. Workflow `.github/workflows/release-package.yml` на `release: created` собирает пакет и делает `npm publish`. Skill: `.agents/skills/publish.md` |
 | Docker | Нет |
 | Локальный дев | `npm run dev` поднимает `src/App.vue` |
 
@@ -172,7 +172,7 @@ Storybook: `npm run dev:storybook` (порт 6006). Сборка библиот�
 - Файла в `docs/` не хватает, а из кода ответ не следует — спроси, не выдумывай компонент.
 - Проверка падает в чужом коде — напиши это в ответе и не чини заодно.
 
-**Версия:** 1.1 (шаги semver для номера пакета: `docs/versioning.md`)
+**Версия:** 1.2 (публикация: тег `vX.Y.Z` и GitHub Release, пакет выкладывает workflow)
 
 Эту строку поднимай, если меняются структура, команды проверки, состав `files` или обязательные шаги агента. Номер пакета в `package.json` выбирается отдельно, по `docs/versioning.md`.
 

@@ -17,7 +17,18 @@
 
 `npm version` не запускай: команда делает git-коммит и тег. Номер правь в файлах.
 
-Коммит и публикацию в registry делай только если это попросили отдельно.
+Коммит делай только если его попросили. Публикацию запускай на просьбу «Опубликуй новую версию».
+
+## Публикация
+
+Просьба «Опубликуй новую версию» делает две записи в git и на GitHub, а пакет в registry кладёт workflow.
+
+1. Коммит с нужным `version` уже запушен.
+2. Аннотированный тег `vX.Y.Z` на этом коммите и `git push origin vX.Y.Z`.
+3. Release в `d19ama/common`: `gh release create vX.Y.Z --repo d19ama/common --title "vX.Y.Z" --notes "vX.Y.Z"`.
+4. Локальный `npm publish` не запускай. `.github/workflows/release-package.yml` на событии `release: created` сам тестирует, собирает и публикует в `https://npm.pkg.github.com`.
+
+Шаги для агента — skill `.agents/skills/publish.md`. Страница релизов: `https://github.com/d19ama/common/releases`. Пакет без тега и без Release на эту страницу не попадает.
 
 ## Какой уровень
 
