@@ -6,6 +6,7 @@ export type InputBaseProps = {
   label?: string;
   hint?: string;
   maxLength?: number;
+  error?: boolean | null;
   disabled?: boolean;
   required?: boolean;
   errorText?: string;

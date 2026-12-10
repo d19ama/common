@@ -13,6 +13,7 @@ import type { ItemId } from '@/common/types/item-id';
 const props = withDefaults(defineProps<CommonSelectProps<ID>>(), {
   hint: '',
   label: '',
+  error: null,
   errorText: '',
   placeholder: '',
   loading: false,
@@ -47,6 +48,7 @@ const opened = ref<boolean>(false);
     :label="props.label"
     :required="props.required"
     :disabled="props.disabled"
+    :error="props.error"
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"

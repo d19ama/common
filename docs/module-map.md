@@ -9,6 +9,8 @@
 | Модуль | Рантайм |
 |---|---|
 | `CommonAccordion` | `CommonAccordion`, `CommonAccordionItem` |
+| `CommonAvatar` | `CommonAvatar` |
+| `CommonBadge` | `CommonBadge` |
 | `CommonButton` | `CommonButton` |
 | `CommonCheckbox` | `CommonCheckbox` |
 | `CommonCombobox` | `CommonCombobox` |
@@ -21,6 +23,7 @@
 | `CommonLink` | `CommonLink` |
 | `CommonList` | `CommonList`, `CommonListItem` |
 | `CommonModal` | `CommonModal`, `CommonModalActions` |
+| `CommonPagination` | `CommonPagination` |
 | `CommonRadio` | `CommonRadio` |
 | `CommonSelect` | `CommonSelect` |
 | `CommonSpinner` | `CommonSpinner`, `CommonSpinnerOverlay` |

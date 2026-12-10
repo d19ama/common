@@ -30,7 +30,7 @@
 | `min`, `max` | — | Границы для `type="number"` |
 | `step` | `'any'` | Шаг для `number` |
 | `hint`, `label`, `errorText`, `placeholder` | `''` | Тексты |
-| `error` | `undefined` | Флаг ошибки |
+| `error` | `null` | `true` включает ошибку, `false` гасит `errorText` и валидацию, `null` оставляет прежний показ |
 | `disabled`, `required` | `false` | Состояние |
 | `size` | `md` | Размер |
 

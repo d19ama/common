@@ -16,6 +16,7 @@ import type { HTMLElementClass } from '@/types';
 
 const props = withDefaults(defineProps<CommonDatePickerProps>(), {
   hint: '',
+  error: null,
   range: false,
   errorText: '',
   placeholder: '',
@@ -80,6 +81,7 @@ function validate(): void {
     :class="elementClass"
     :required="props.required"
     :disabled="props.disabled"
+    :error="props.error"
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"

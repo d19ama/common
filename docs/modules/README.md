@@ -5,6 +5,8 @@
 | Модуль | Страница | Роль |
 | --- | --- | --- |
 | `CommonAccordion` | [CommonAccordion.md](CommonAccordion.md) | Раскрывающиеся пункты |
+| `CommonAvatar` | [CommonAvatar.md](CommonAvatar.md) | Фото или инициалы |
+| `CommonBadge` | [CommonBadge.md](CommonBadge.md) | Короткая метка |
 | `CommonButton` | [CommonButton.md](CommonButton.md) | Кнопка, ссылка или `RouterLink` |
 | `CommonCheckbox` | [CommonCheckbox.md](CommonCheckbox.md) | Флажок |
 | `CommonCombobox` | [CommonCombobox.md](CommonCombobox.md) | Поле с поиском по списку |
@@ -17,6 +19,7 @@
 | `CommonLink` | [CommonLink.md](CommonLink.md) | Ссылка |
 | `CommonList` | [CommonList.md](CommonList.md) | Список |
 | `CommonModal` | [CommonModal.md](CommonModal.md) | Диалог |
+| `CommonPagination` | [CommonPagination.md](CommonPagination.md) | Страницы списка |
 | `CommonRadio` | [CommonRadio.md](CommonRadio.md) | Радиогруппа |
 | `CommonSelect` | [CommonSelect.md](CommonSelect.md) | Выпадающий список |
 | `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |

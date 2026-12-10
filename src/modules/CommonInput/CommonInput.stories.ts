@@ -30,6 +30,14 @@ const meta = {
     required: {
       control: 'boolean',
     },
+    error: {
+      control: 'select',
+      options: [
+        null,
+        true,
+        false,
+      ],
+    },
     size: {
       control: 'radio',
       options: [
@@ -64,6 +72,7 @@ const meta = {
     hint: 'Hint',
     disabled: false,
     required: false,
+    error: null,
     errorText: 'Oops :(',
   },
 } satisfies Meta<typeof CommonInput>;

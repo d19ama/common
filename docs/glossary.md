@@ -16,5 +16,3 @@
 | Поле ввода | Общие пропсы `InputBase`. В публичные экспорты тип `InputBaseProps` не входит, поля перечислены в [form-fields.md](form-fields.md). |
 | Пространство имён | `format`, `utils`, `helpers`, `plugins`, `constants`, `validators`. Импорт объекта, не отдельных функций с корня. |
 | Плагин | `install` / default export. Глобально регистрирует рантайм-экспорты `src/modules/index.ts`. |
-
-В пакете нет компонентов `CommonAvatar`, `CommonPagination`, `CommonBadge`. Пока их нет в `src/modules`, импортировать их нельзя.

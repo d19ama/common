@@ -18,6 +18,7 @@ import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 const props = withDefaults(defineProps<CommonTextareaProps>(), {
   hint: '',
   label: '',
+  error: null,
   resize: false,
   required: false,
   disabled: false,
@@ -96,6 +97,7 @@ function validate(): void {
     :label="props.label"
     :required="props.required"
     :disabled="props.disabled"
+    :error="props.error"
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"

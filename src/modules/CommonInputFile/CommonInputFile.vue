@@ -19,6 +19,7 @@ import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 const props = withDefaults(defineProps<CommonInputFileProps>(), {
   hint: '',
   label: '',
+  error: null,
   errorText: '',
   type: 'base64',
   multiple: false,
@@ -125,6 +126,7 @@ function onClick(): void {
     :class="elementClass"
     :required="props.required"
     :disabled="props.disabled"
+    :error="props.error"
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"

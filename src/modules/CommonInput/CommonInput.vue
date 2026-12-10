@@ -26,6 +26,7 @@ import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 const props = withDefaults(defineProps<CommonInputProps>(), {
   hint: '',
   label: '',
+  error: null,
   type: 'text',
   errorText: '',
   disabled: false,
@@ -72,7 +73,6 @@ const typed = defineModel<string>('typed', {
   default: '',
 });
 
-const error = ref<boolean>(false);
 const focus = ref<boolean>(false);
 
 const inputRef = ref<HTMLInputElement | null>(null);
@@ -204,7 +204,6 @@ function onBlur(): void {
 
 function validate(): void {
   props.validation?.$touch();
-  error.value = !!props.validation?.$error;
 }
 
 function initMask(): void {
@@ -333,6 +332,7 @@ watch(() => [
     :required="props.required"
     :disabled="props.disabled"
     :max-length="props.maxLength"
+    :error="props.error"
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"

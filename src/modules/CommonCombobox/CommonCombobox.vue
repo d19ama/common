@@ -28,6 +28,7 @@ import type { ItemId } from '@/common/types/item-id';
 const props = withDefaults(defineProps<CommonComboboxProps>(), {
   hint: '',
   label: '',
+  error: null,
   errorText: '',
   loading: false,
   placeholder: '',
@@ -120,6 +121,7 @@ watch(localSearch, (value) => {
     :class="elementClass"
     :required="props.required"
     :disabled="props.disabled"
+    :error="props.error"
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"

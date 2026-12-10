@@ -11,7 +11,7 @@
 | `label` | `string` | Подпись |
 | `hint` | `string` | Подсказка под полем |
 | `maxLength` | `number` | Ограничение длины |
-| `error` | `boolean` | Принудительное состояние ошибки |
+| `error` | `boolean \| null` | `null` оставляет показ по `errorText` и Vuelidate, `true` включает ошибку, `false` гасит текст и рамку |
 | `disabled` | `boolean` | Поле выключено |
 | `required` | `boolean` | Обязательность |
 | `errorText` | `string` | Текст ошибки |

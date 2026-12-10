@@ -8,6 +8,7 @@ import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
 const props = withDefaults(defineProps<InputBaseProps>(), {
+  error: null,
   maxLength: 50,
   required: false,
   disabled: false,
@@ -24,20 +25,7 @@ const hasHint = computed<boolean>(() => {
   return !!slots.hint! || props.hint;
 });
 
-const elementClass = computed<HTMLElementClass>(() => {
-  return [
-    `input-base--size-${props.size}`,
-    {
-      'input-base--disabled': props.disabled,
-    },
-  ];
-});
-
-const errorMessage = computed<string | undefined>(() => {
-  if (props.errorText) {
-    return props.errorText;
-  }
-
+const validationMessage = computed<string | undefined>(() => {
   if (!props.validation) {
     return undefined;
   }
@@ -48,11 +36,38 @@ const errorMessage = computed<string | undefined>(() => {
     $message,
   }) => $message.toString());
 
-  if (first) {
-    return first;
+  return first || undefined;
+});
+
+// null оставляет показ по тексту и валидации: у boolean-пропа Vue иначе подставляет false.
+const isError = computed<boolean>(() => {
+  if (props.error !== null) {
+    return props.error;
   }
 
-  return undefined;
+  return !!props.errorText || !!validationMessage.value;
+});
+
+const elementClass = computed<HTMLElementClass>(() => {
+  return [
+    `input-base--size-${props.size}`,
+    {
+      'input-base--disabled': props.disabled,
+      'input-base--error': isError.value,
+    },
+  ];
+});
+
+const errorMessage = computed<string | undefined>(() => {
+  if (!isError.value) {
+    return undefined;
+  }
+
+  if (props.errorText) {
+    return props.errorText;
+  }
+
+  return validationMessage.value;
 });
 
 const isErrorVisible = computed<boolean>(() => {
@@ -240,6 +255,12 @@ const isErrorVisible = computed<boolean>(() => {
   &--disabled {
     opacity: .4;
     pointer-events: none;
+  }
+
+  &--error {
+    #{$parent}__wrapper {
+      border: 1px solid var(--common-color-error);
+    }
   }
 }
 </style>

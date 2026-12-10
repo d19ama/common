@@ -12,4 +12,37 @@ describe('component InputBase', () => {
     expect(wrapper.exists()).toBe(true);
     expect(wrapper.isVisible()).toBe(true);
   });
+
+  it('показывает текст ошибки и рамку, пока error не задан', () => {
+    const wrapper = mount(InputBase, {
+      props: {
+        errorText: 'Oops',
+      },
+    });
+
+    expect(wrapper.classes()).toContain('input-base--error');
+    expect(wrapper.text()).toContain('Oops');
+  });
+
+  it('гасит текст ошибки, когда error равен false', () => {
+    const wrapper = mount(InputBase, {
+      props: {
+        error: false,
+        errorText: 'Oops',
+      },
+    });
+
+    expect(wrapper.classes()).not.toContain('input-base--error');
+    expect(wrapper.text()).not.toContain('Oops');
+  });
+
+  it('включает рамку без текста, когда error равен true', () => {
+    const wrapper = mount(InputBase, {
+      props: {
+        error: true,
+      },
+    });
+
+    expect(wrapper.classes()).toContain('input-base--error');
+  });
 });
