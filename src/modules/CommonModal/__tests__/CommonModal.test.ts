@@ -3,6 +3,7 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import { mount } from '@vue/test-utils';
 import {
@@ -16,8 +17,19 @@ const mountedWrappers: Array<{
   unmount: () => void;
 }> = [];
 
+const transitionStubs = {
+  Transition: false,
+  transition: false,
+};
+
 function queryDialog(): HTMLElement | null {
   return document.body.querySelector('[role="dialog"], [role="alertdialog"]');
+}
+
+async function waitForModalGone(): Promise<void> {
+  await vi.waitFor(() => {
+    expect(queryDialog()).toBeNull();
+  });
 }
 
 function isInertTree(element: Element): boolean {
@@ -80,6 +92,9 @@ async function mountModal(options: {
 
   const wrapper = mount(Host, {
     attachTo: document.body,
+    global: {
+      stubs: transitionStubs,
+    },
   });
 
   await nextTick();
@@ -150,7 +165,7 @@ describe('component CommonModal', () => {
     await nextTick();
 
     expect(wrapper.vm.visible).toBe(false);
-    expect(queryDialog()).toBeNull();
+    await waitForModalGone();
     expect(document.activeElement).toBe(trigger.element);
     expect(isInertTree(trigger.element)).toBe(false);
 
@@ -191,6 +206,7 @@ describe('component CommonModal', () => {
     await nextTick();
 
     expect(wrapper.vm.visible).toBe(false);
+    await waitForModalGone();
 
     wrapper.unmount();
   });
@@ -225,8 +241,7 @@ describe('component CommonModal', () => {
     expect(isInertTree(wrapper.get('button').element)).toBe(true);
 
     wrapper.vm.visible = false;
-    await nextTick();
-    await nextTick();
+    await waitForModalGone();
 
     expect(document.body.style.overflow).toBe('');
     expect(isInertTree(wrapper.get('button').element)).toBe(false);
@@ -281,6 +296,9 @@ describe('component CommonModal', () => {
 
     const wrapper = mount(Host, {
       attachTo: document.body,
+      global: {
+        stubs: transitionStubs,
+      },
     });
 
     mountedWrappers.push(wrapper);
@@ -297,17 +315,48 @@ describe('component CommonModal', () => {
     const secondDialog = Array.from(dialogs).find((dialog) => dialog.textContent?.includes('Второй'));
 
     expect(dialogs).toHaveLength(2);
-    expect((firstDialog as HTMLElement | undefined)?.style.display).toBe('none');
+    expect(firstDialog?.classList.contains('common-modal--inactive')).toBe(true);
     expect(secondDialog?.textContent).toContain('Второй текст');
 
     wrapper.vm.secondVisible = false;
-    await nextTick();
-    await nextTick();
+    await vi.waitFor(() => {
+      expect(document.body.querySelectorAll('.common-modal')).toHaveLength(1);
+    });
 
     const restoredField = document.body.querySelector<HTMLInputElement>('.first-field');
+    const restoredDialog = document.body.querySelector('.common-modal');
 
     expect(document.body.textContent).toContain('Первый');
     expect(restoredField?.value).toBe('черновик');
+    expect(restoredDialog?.classList.contains('common-modal--inactive')).toBe(false);
+
+    wrapper.unmount();
+  });
+
+  it('ставит классы fade на диалог и оверлей при открытии и закрытии', async () => {
+    const wrapper = await mountModal({
+      visible: false,
+    });
+    const trigger = wrapper.get('button');
+
+    await trigger.trigger('click');
+    await nextTick();
+    await nextTick();
+
+    const dialog = queryDialog();
+    const overlay = document.body.querySelector('.common-modal__overlay');
+
+    expect(dialog?.classList.contains('common-transition-fade-enter-active')).toBe(true);
+    expect(overlay?.classList.contains('common-transition-fade-enter-active')).toBe(true);
+
+    wrapper.vm.visible = false;
+    await nextTick();
+
+    expect(queryDialog()?.classList.contains('common-transition-fade-leave-active')).toBe(true);
+    expect(document.body.querySelector('.common-modal__overlay')?.classList.contains('common-transition-fade-leave-active')).toBe(true);
+
+    await waitForModalGone();
+    expect(document.body.querySelector('.common-modal__overlay')).toBeNull();
 
     wrapper.unmount();
   });

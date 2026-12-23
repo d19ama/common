@@ -29,6 +29,6 @@
 | `CommonTextarea` | [CommonTextarea.md](CommonTextarea.md) | Многострочное поле |
 | `CommonTitle` | [CommonTitle.md](CommonTitle.md) | Заголовок |
 | `CommonTooltip` | [CommonTooltip.md](CommonTooltip.md) | Подсказка |
-| `CommonTransition` | [CommonTransition.md](CommonTransition.md) | Появление через opacity |
+| `CommonTransition` | [CommonTransition.md](CommonTransition.md) | Появление и скрытие через opacity |
 
 Новый модуль — каталог `src/modules/CommonName/`, страница здесь и строка в [module-map.md](../module-map.md). Порядок добавления — [create-module.md](../create-module.md).

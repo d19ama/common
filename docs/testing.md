@@ -27,12 +27,13 @@
 | `src/modules/CommonLineClamp/__tests__/CommonLineClamp.test.ts` | Слот, нормализация `lines`, `expandable`, `aria-expanded` |
 | `src/modules/CommonLink/__tests__/CommonLink.test.ts` | `RouterLink`, внешний адрес, `mailto`, опасная схема, `rel`, `prevent`, атрибуты |
 | `src/modules/CommonList/__tests__/CommonList.test.ts` | `ul`/`ol`, маркеры, `noMarkers`, слот, `start`/`reversed`/`type`, ARIA |
-| `src/modules/CommonModal/__tests__/CommonModal.test.ts` | ARIA, Escape, оверлей, фокус, стек, прокрутка, размонтирование |
+| `src/modules/CommonModal/__tests__/CommonModal.test.ts` | ARIA, Escape, оверлей, фокус, стек, прокрутка, размонтирование, fade диалога и оверлея |
 | `src/modules/CommonSpinner/__tests__/CommonSpinner.test.ts` | Статус, имя, размер, тема, скрытие с хоста, оверлей, `inert` соседей |
 | `src/modules/CommonTable/__tests__/CommonTable.test.ts` | Нативная таблица, `caption`, `scope`, скрытая шапка, атрибуты хоста, слоты, пустое состояние, прокрутка |
 | `src/modules/CommonTabs/__tests__/CommonTabs.test.ts` | ARIA вкладок, `v-model:tabs`, `change:tab`, `disabled`, панели, стрелки, Home и End |
 | `src/modules/CommonTitle/__tests__/CommonTitle.test.ts` | Уровень `h1`–`h6`, слот, `size`, неизвестные `tag`/`weight`, маркер `comment`, классы, атрибуты хоста |
 | `src/modules/CommonTooltip/__tests__/CommonTooltip.test.ts` | Кнопка-активатор, `title` и слот, `aria-describedby`, Escape, `disabled`, ручной `show`, пустое содержимое, `close` |
+| `src/modules/CommonTransition/__tests__/CommonTransition.test.ts` | Слот, `appear`, leave-классы, `out-in`, `css`, хук `after-enter`, атрибуты хоста |
 
 `tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.
 

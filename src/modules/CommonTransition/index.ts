@@ -1,6 +1,9 @@
 export { default as CommonTransition } from './CommonTransition.vue';
 
 export type {
-  CommonTransitionSlots,
+  CommonTransitionDuration,
+  CommonTransitionMode,
+  CommonTransitionName,
   CommonTransitionProps,
+  CommonTransitionSlots,
 } from './types';
