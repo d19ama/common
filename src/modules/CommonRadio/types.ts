@@ -19,18 +19,22 @@ export type CommonRadioTheme =
 export type CommonRadioOption<T extends ItemId = string> = {
   id: T;
   text: string;
-  checked: boolean;
-  disabled: boolean;
+  checked?: boolean;
+  disabled?: boolean;
 };
 
-export type CommonRadioProps = {
+export type CommonRadioProps<T extends ItemId = string> = {
   id?: string;
   name?: string;
+  label?: string;
+  hint?: string;
+  error?: boolean | null;
+  errorText?: string;
   disabled?: boolean;
   required?: boolean;
   size?: CommonGlobalPropSize;
   theme?: CommonRadioTheme;
-  options?: CommonRadioOption[];
+  options?: CommonRadioOption<T>[];
 };
 
 export type CommonRadioEmits<T extends ItemId = string> = {
@@ -38,8 +42,11 @@ export type CommonRadioEmits<T extends ItemId = string> = {
   input: [value: T];
 };
 
-export type CommonRadioSlots = {
-  [key: `radio-${CommonRadioOption['id']}`]: (scope: {
-    text: CommonRadioOption['text'];
-  }) => VNode[];
+export type CommonRadioSlots<T extends ItemId = string> = {
+  [key: `radio-${string}`]: ((scope: {
+    text: CommonRadioOption<T>['text'];
+  }) => VNode[]) | undefined;
+  label?: () => VNode[];
+  hint?: () => VNode[];
+  error?: () => VNode[];
 };

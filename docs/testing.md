@@ -22,6 +22,7 @@
 | `src/modules/CommonTextarea/__tests__/CommonTextarea.test.ts` | Подпись, счётчик, `v-model:value`, `disabled`, `aria-invalid` |
 | `src/modules/CommonInputFile/__tests__/CommonInputFile.test.ts` | Подпись, `disabled`, `update:file`, `multiple`, лимит `acceptSize` |
 | `src/modules/CommonCheckbox/__tests__/CommonCheckbox.test.ts` | Подпись, `v-model:checked`, `required`, `disabled`, `indeterminate`, раздельные `id` при общем `name` |
+| `src/modules/CommonRadio/__tests__/CommonRadio.test.ts` | `fieldset`, общее `name`, `v-model:value`, числовой `id`, `required`, ошибка, `disabled` группы и пункта |
 | `src/modules/CommonDatePicker/__tests__/CommonDatePicker.test.ts` | Подпись, `disabled`, `aria-invalid`, русская локаль, ввод даты с клавиатуры |
 | `src/modules/CommonLineClamp/__tests__/CommonLineClamp.test.ts` | Слот, нормализация `lines`, `expandable`, `aria-expanded` |
 | `src/modules/CommonLink/__tests__/CommonLink.test.ts` | `RouterLink`, внешний адрес, `mailto`, опасная схема, `rel`, `prevent`, атрибуты |

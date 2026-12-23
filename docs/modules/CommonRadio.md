@@ -1,6 +1,6 @@
 # CommonRadio
 
-Группа радиокнопок. Один выбранный `id` живёт в модели `value`.
+Группа радиокнопок на нативных `<input type="radio">`. Один выбранный `id` живёт в модели `value`.
 
 ## Публичный API
 
@@ -8,32 +8,64 @@
 
 Типы: `CommonRadioProps`, `CommonRadioSlots`, `CommonRadioEmits`, `CommonRadioOption`, `CommonRadioTheme`.
 
-`CommonRadioOption<T>` = `{ id: T, text: string, checked: boolean, disabled: boolean }`. По умолчанию `T` — `string`. `id` в слотах типизирован шире, через `ItemId`.
+`CommonRadioOption<T>` = `{ id: T, text: string, checked?: boolean, disabled?: boolean }`. По умолчанию `T` — `string`. Отмеченным считается пункт, чей `id` совпадает с моделью. Поле `checked` в пункте оставлено для совместимости вызова.
 
 ## Модель
 
-`value`, обязательная (`defineModel` с `required: true`). Родитель передаёт `v-model:value`.
+`value`, обязательная (`defineModel` с `required: true`). Родитель передаёт `v-model:value`. Тип значения совпадает с `id` пункта: число остаётся числом.
 
 ## Пропсы
 
 | Проп | По умолчанию | Смысл |
 |---|---|---|
-| `id` | — | Идентификатор группы |
-| `name` | имя экземпляра | Общий `name` инпутов |
-| `disabled` | `false` | Группа выключена |
-| `required` | `false` | Обязательность |
+| `id` | `useComponentId('common-radio')` | `id` группы (`fieldset`). От него строятся `id` пунктов, легенды, ошибки и подсказки |
+| `name` | значение `id` группы | Общий `name` инпутов |
+| `label` | `''` | Подпись группы, рисуется как `<legend>` |
+| `hint` | `''` | Подсказка под группой |
+| `error` | `null` | `true` включает ошибку, `false` гасит `errorText`, `null` оставляет показ по `errorText` |
+| `errorText` | `''` | Текст ошибки |
+| `disabled` | `false` | Группа выключена: атрибут `disabled` на `fieldset` и на каждом инпуте |
+| `required` | `false` | Нативный `required` на инпутах и звёздочка у легенды |
 | `size` | `md` | Шкала размера |
 | `theme` | `'form'` | `primary \| secondary \| tertiary \| unaccented \| form` |
 | `options` | `[]` | Пункты |
 
+Атрибуты, которых нет в пропсах, проходят на `fieldset`: `aria-label` и остальные. `class` и `style` остаются на корне.
+
 ## События
 
-`change` и `input`. Payload — id выбранного пункта.
+`change` и `input`. Payload — `id` выбранного пункта, того же типа, что в модели.
 
 ## Слоты
 
-Имя `` `radio-${id}` ``, scope `{ text }`.
+| Слот | Scope | Смысл |
+|---|---|---|
+| `label` | — | Подпись группы вместо `label` |
+| `hint` | — | Подсказка вместо `hint` |
+| `error` | — | Текст ошибки вместо `errorText` |
+| `` `radio-${id}` `` | `{ text }` | Подпись пункта |
+
+## Поведение
+
+Корень — `<fieldset>`. Если есть `label` или слот `label`, имя группы задаёт `<legend>`. Каждый пункт — нативный radio с тем же `name`, своей подписью `label for` и уникальным `id` вида `${id группы}-${индекс}`. Так две группы с одинаковыми `id` пунктов не делят один HTML-`id`.
+
+Инпут лежит поверх пункта с `opacity: 0` и остаётся в дереве доступности: Tab переводит фокус в группу, стрелки переключают пункты, пробел выбирает текущий. Кольцо фокуса рисует `:focus-visible`.
+
+Пустой `id` заполняет `useComponentId`: идентификатор совпадает на сервере и после гидратации. Функция с корня пакета не экспортируется. Пустой `name` берёт `id` группы.
+
+`disabled` стоит на `fieldset` и на инпутах, поэтому группа выпадает из обхода с клавиатуры и не уходит в отправку формы. Пункт с `disabled: true` недоступен отдельно от группы.
+
+`required` ставит атрибут на инпуты: браузерная проверка формы видит пустую обязательную группу. Звёздочка скрыта от чтения с экрана. При ошибке на группе появляются `aria-invalid="true"` и `aria-describedby` на текст ошибки. Пока ошибки нет, `aria-describedby` указывает на подсказку.
+
+Тема `form` в общую шкалу `CommonGlobalPropTheme` не входит.
+
+## Ловушки
+
+- Без `label`, слота `label` и `aria-label` у группы нет доступного имени.
+- `v-model` без аргумента `value` модель не заполняет: имя модели — `value`.
+- `id` пункта и значение модели сравниваются строго: `'1'` и `1` — разные значения.
+- Поле `checked` в `options` больше не выбирает пункт. Выбор задаёт только `v-model:value`.
 
 ## Файлы
 
-`CommonRadio.vue`, `types.ts`. Тема `form` в общую шкалу темы не входит.
+`CommonRadio.vue`, `types.ts`. Тест: `src/modules/CommonRadio/__tests__/CommonRadio.test.ts`.

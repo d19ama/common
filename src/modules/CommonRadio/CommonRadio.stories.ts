@@ -25,6 +25,7 @@ const meta = {
         'sm',
         'md',
         'lg',
+        'xl',
       ] satisfies CommonGlobalPropSize[],
     },
     theme: {
@@ -40,6 +41,10 @@ const meta = {
   },
   args: {
     theme: 'form',
+    size: 'md',
+    disabled: false,
+    required: false,
+    label: 'Способ оплаты',
   },
 } satisfies Meta<typeof CommonRadio>;
 
@@ -52,19 +57,19 @@ export const Default: Story = {
     options: [
       {
         id: '1',
-        text: 'Radio 1',
-        checked: true,
-        disabled: false,
+        text: 'Карта',
       },
       {
         id: '2',
-        text: 'Radio 2',
-        checked: false,
-        disabled: false,
+        text: 'Наличные',
+      },
+      {
+        id: '3',
+        text: 'Счёт',
+        disabled: true,
       },
     ],
   },
-  // @ts-expect-error pass
   render(args) {
     return {
       components: {
@@ -77,6 +82,7 @@ export const Default: Story = {
       },
       template: `
         <CommonRadio
+          v-model:value="args.value"
           v-bind="args"
         />
       `,
