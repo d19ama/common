@@ -1,0 +1,9 @@
+$common-empty-color: var(--common-color-main);
+$common-empty-text-color: var(--common-color-black-70);
+$common-empty-icon-color: var(--common-color-black-50);
+
+:export {
+  common-empty-color: $common-empty-color;
+  common-empty-text-color: $common-empty-text-color;
+  common-empty-icon-color: $common-empty-icon-color;
+}

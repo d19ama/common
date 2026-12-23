@@ -1,0 +1,7 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-empty-color: #{$common-empty-color};
+  --common-empty-text-color: #{$common-empty-text-color};
+  --common-empty-icon-color: #{$common-empty-icon-color};
+}

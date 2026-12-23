@@ -58,7 +58,7 @@
 | `--common-color-unaccented-light` / `medium` / `dark` | `#eaeaea` / `#c2c2c2` / `#b6b6b6` |
 | `--common-breakpoint-xs` … `xl` | `320px`, `768px`, `1024px`, `1440px`, `1920px` |
 
-Компонентные токены (`--common-divider-*`, `--common-alert-*`, `--common-switch-*`, `--common-card-*`, `--common-tabs-*` и соседние) задаются в `assets/styles/vars` своего модуля и приезжают в бандл вместе со стилем модуля.
+Компонентные токены (`--common-divider-*`, `--common-alert-*`, `--common-switch-*`, `--common-card-*`, `--common-empty-*`, `--common-tabs-*` и соседние) задаются в `assets/styles/vars` своего модуля и приезжают в бандл вместе со стилем модуля.
 
 Класс цвета из `colors/utils.scss` называется по ключу карты: ключ `color-main` даёт `.text-color-main` и `.background-color-main`, свойство читает `var(--common-color-main)`.
 
