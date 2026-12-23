@@ -15,6 +15,7 @@
 | `CommonCombobox` | [CommonCombobox.md](CommonCombobox.md) | Поле с поиском по списку |
 | `CommonDatePicker` | [CommonDatePicker.md](CommonDatePicker.md) | Дата |
 | `CommonDivider` | [CommonDivider.md](CommonDivider.md) | Линия-разделитель |
+| `CommonDropdown` | [CommonDropdown.md](CommonDropdown.md) | Меню действий и контекстное меню |
 | `CommonEmpty` | [CommonEmpty.md](CommonEmpty.md) | Пустой список, таблица, поиск |
 | `CommonIcon` | [CommonIcon.md](CommonIcon.md) | Иконка из спрайта |
 | `CommonImage` | [CommonImage.md](CommonImage.md) | Картинка |

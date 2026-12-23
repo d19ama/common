@@ -1,0 +1,33 @@
+$common-dropdown-background: var(--common-color-ui-tertiary);
+$common-dropdown-color: var(--common-color-main);
+$common-dropdown-border: 1px solid var(--common-color-black-10);
+$common-dropdown-border-radius: var(--common-border-radius);
+$common-dropdown-item-hover-background: var(--common-color-unaccented-light);
+$common-dropdown-danger-color: var(--common-color-error);
+$common-dropdown-focus-color: var(--common-color-ui-primary);
+$common-dropdown-dark-background: var(--common-color-ui-primary);
+$common-dropdown-dark-color: var(--common-color-inverted);
+$common-dropdown-dark-border: 1px solid var(--common-color-white-20);
+$common-dropdown-dark-item-hover-background: var(--common-color-white-10);
+$common-dropdown-dark-danger-color: var(--common-color-error);
+$common-dropdown-dark-focus-color: var(--common-color-inverted);
+$common-dropdown-disabled-opacity: .5;
+$common-dropdown-z-index: 10;
+
+:export {
+  common-dropdown-background: $common-dropdown-background;
+  common-dropdown-color: $common-dropdown-color;
+  common-dropdown-border: $common-dropdown-border;
+  common-dropdown-border-radius: $common-dropdown-border-radius;
+  common-dropdown-item-hover-background: $common-dropdown-item-hover-background;
+  common-dropdown-danger-color: $common-dropdown-danger-color;
+  common-dropdown-focus-color: $common-dropdown-focus-color;
+  common-dropdown-dark-background: $common-dropdown-dark-background;
+  common-dropdown-dark-color: $common-dropdown-dark-color;
+  common-dropdown-dark-border: $common-dropdown-dark-border;
+  common-dropdown-dark-item-hover-background: $common-dropdown-dark-item-hover-background;
+  common-dropdown-dark-danger-color: $common-dropdown-dark-danger-color;
+  common-dropdown-dark-focus-color: $common-dropdown-dark-focus-color;
+  common-dropdown-disabled-opacity: $common-dropdown-disabled-opacity;
+  common-dropdown-z-index: $common-dropdown-z-index;
+}

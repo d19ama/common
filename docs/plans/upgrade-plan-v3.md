@@ -584,16 +584,16 @@
 
 ### Этап 8. CommonDropdown
 
-- [ ] Публичный `CommonDropdown`, внутренний селектный `Dropdown` наружу не вынесен
-- [ ] Модель `opened`
-- [ ] Паттерн menu button: `aria-haspopup="menu"`, `aria-expanded`, `role="menu"` / `menuitem`
-- [ ] Стрелки, Home/End, Enter/Space, Escape, Tab
-- [ ] Клик снаружи закрывает
-- [ ] Режим `contextmenu`: правая кнопка и ContextMenu / Shift+F10
-- [ ] `preventDefault` нативного меню только на области компонента
-- [ ] Меню удерживается в viewport
-- [ ] Пункты могут показывать `CommonIcon`
-- [ ] Общий чек-лист этапа отмечен
+- [x] Публичный `CommonDropdown`, внутренний селектный `Dropdown` наружу не вынесен
+- [x] Модель `opened`
+- [x] Паттерн menu button: `aria-haspopup="menu"`, `aria-expanded`, `role="menu"` / `menuitem`
+- [x] Стрелки, Home/End, Enter/Space, Escape, Tab
+- [x] Клик снаружи закрывает
+- [x] Режим `contextmenu`: правая кнопка и ContextMenu / Shift+F10
+- [x] `preventDefault` нативного меню только на области компонента
+- [x] Меню удерживается в viewport
+- [x] Пункты могут показывать `CommonIcon`
+- [x] Общий чек-лист этапа отмечен
 
 ### Этап 9. CommonDrawer
 

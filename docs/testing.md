@@ -17,6 +17,7 @@
 | `src/modules/CommonEmpty/__tests__/CommonEmpty.test.ts` | Тексты, слоты, декоративная иконка, заголовок в дереве, нет `role="alert"` |
 | `src/modules/CommonSkeleton/__tests__/CommonSkeleton.test.ts` | Вариант и размер в классах, `aria-hidden`, полосы абзаца, прозрачный корень абзаца, обёртка со статусом «Загрузка» |
 | `src/modules/CommonBreadcrumbs/__tests__/CommonBreadcrumbs.test.ts` | `nav` и список, имя цепочки, `aria-current` на последнем, `CommonLink`/`RouterLink` у пунктов с `to`, скрытый разделитель, слоты пункта и разделителя |
+| `src/modules/CommonDropdown/__tests__/CommonDropdown.test.ts` | Открытие кликом, `aria-expanded`, выбор пункта, Escape, стрелки, `disabled`, contextmenu и `preventDefault`, клик снаружи, слоты, тема `light`/`dark` |
 | `src/modules/CommonTag/__tests__/CommonTag.test.ts` | Текст, `click`, `remove:tag` |
 | `src/modules/CommonAvatar/__tests__/CommonAvatar.test.ts` | Инициалы и картинка |
 | `src/modules/CommonAlert/__tests__/CommonAlert.test.ts` | Роль по статусу, закрытие, слоты, декоративная иконка, фокус после закрытия, `fill`, кастомные цвета |

@@ -1,0 +1,19 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-dropdown-background: #{$common-dropdown-background};
+  --common-dropdown-color: #{$common-dropdown-color};
+  --common-dropdown-border: #{$common-dropdown-border};
+  --common-dropdown-border-radius: #{$common-dropdown-border-radius};
+  --common-dropdown-item-hover-background: #{$common-dropdown-item-hover-background};
+  --common-dropdown-danger-color: #{$common-dropdown-danger-color};
+  --common-dropdown-focus-color: #{$common-dropdown-focus-color};
+  --common-dropdown-dark-background: #{$common-dropdown-dark-background};
+  --common-dropdown-dark-color: #{$common-dropdown-dark-color};
+  --common-dropdown-dark-border: #{$common-dropdown-dark-border};
+  --common-dropdown-dark-item-hover-background: #{$common-dropdown-dark-item-hover-background};
+  --common-dropdown-dark-danger-color: #{$common-dropdown-dark-danger-color};
+  --common-dropdown-dark-focus-color: #{$common-dropdown-dark-focus-color};
+  --common-dropdown-disabled-opacity: #{$common-dropdown-disabled-opacity};
+  --common-dropdown-z-index: #{$common-dropdown-z-index};
+}
