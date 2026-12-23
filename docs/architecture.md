@@ -21,7 +21,7 @@
 | `./common.css` | `dist/common.css` |
 | `./assets/styles/*` | `src/assets/styles/*` |
 
-`files`: `README.md`, `AGENTS.md`, `docs`, `dist`, `package.json`, `src/assets/styles`.
+`files`: `AGENTS.md`, `README.md`, `dist`, `docs`, `package.json`, `src/assets/styles`.
 
 Внешние пакеты перечислены в `AGENTS.md`, раздел 8. CSS сторонних пакетов (datepicker, tippy) в бандл входит: `external` возвращает `false` для id, который кончается на `.css`.
 

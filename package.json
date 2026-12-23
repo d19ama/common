@@ -1,7 +1,7 @@
 {
   "name": "@d19ama/common",
   "type": "module",
-  "version": "2.17.0",
+  "version": "2.17.1",
   "description": "Common UI components, helpers, utils, validators etc",
   "author": "Artem Anpilov",
   "license": "ISC",
@@ -30,10 +30,10 @@
   "module": "./dist/common.es.js",
   "types": "./dist/src/index.d.ts",
   "files": [
-    "README.md",
     "AGENTS.md",
-    "docs",
+    "README.md",
     "dist",
+    "docs",
     "package.json",
     "src/assets/styles"
   ],
@@ -87,7 +87,7 @@
     "sass": "^1.69.4",
     "storybook": "^10.3.1",
     "ts-toolbelt": "^9.6.0",
-    "typescript": "~5.4.0",
+    "typescript": "~5.9.3",
     "vite": "^8.3.0",
     "vite-plugin-dts": "^4.5.4",
     "vitest": "^2.1.5",

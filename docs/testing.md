@@ -23,4 +23,4 @@
 
 Storybook — ручная витрина, не тест: `npm run dev:storybook`, порт 6006. Сборка витрины: `npm run build:storybook` в `dist-storybook`. Конфиг — `.storybook/`.
 
-Проверка типов: `npm run type-check` (`vue-tsc --build --force`).
+Проверка типов: `npm run type-check` (`vue-tsc --build --force`). Нужен TypeScript `~5.9.3`: типы `@vitejs/plugin-vue` содержат `export { … as "module.exports" }`, этот синтаксис разбирает TypeScript 5.6 и новее.

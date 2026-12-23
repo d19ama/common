@@ -11,10 +11,10 @@ Vue 3.5, TypeScript, Vite library mode, SCSS. Алиас `@` в этом реп�
 ```ts
 import {
   CommonButton,
-  useCommonBreakpoints,
-  format,
-  validators,
   constants,
+  format,
+  useCommonBreakpoints,
+  validators,
 } from '@d19ama/common';
 
 import '@d19ama/common/common.css';

@@ -2,7 +2,7 @@
 
 Каждая правка, которая меняет содержимое npm-пакета, поднимает версию `@d19ama/common` в том же изменении. Номер — [Semantic Versioning](https://semver.org/lang/ru/): `MAJOR.MINOR.PATCH`.
 
-Сейчас публикуется поле `files` в `package.json`: `README.md`, `AGENTS.md`, `docs/`, `dist/`, `package.json`, `src/assets/styles`. Исходники `src/`, из которых собирается `dist/`, тоже считаются содержимым пакета: после `npm run build` они попадают в артефакт.
+Сейчас публикуется поле `files` в `package.json`: `AGENTS.md`, `README.md`, `dist/`, `docs/`, `package.json`, `src/assets/styles`. Исходники `src/`, из которых собирается `dist/`, тоже считаются содержимым пакета: после `npm run build` они попадают в артефакт.
 
 ## Шаги
 

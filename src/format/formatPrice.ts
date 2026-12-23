@@ -4,7 +4,7 @@ import { numeric } from './numeric';
  * Формат числа для цены
  * @deprecated Используй format.currency
  * @param value
- * @returns {string | undefined}
+ * @returns {string | undefined} Цена с разделителем разрядов; без дробной части возвращается только целая
  */
 export function formatPrice(value: string): string | undefined {
   const num = numeric(+value);
