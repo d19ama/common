@@ -28,6 +28,7 @@
 | `src/modules/CommonLink/__tests__/CommonLink.test.ts` | `RouterLink`, внешний адрес, `mailto`, опасная схема, `rel`, `prevent`, атрибуты |
 | `src/modules/CommonList/__tests__/CommonList.test.ts` | `ul`/`ol`, маркеры, `noMarkers`, слот, `start`/`reversed`/`type`, ARIA |
 | `src/modules/CommonModal/__tests__/CommonModal.test.ts` | ARIA, Escape, оверлей, фокус, стек, прокрутка, размонтирование |
+| `src/modules/CommonSpinner/__tests__/CommonSpinner.test.ts` | Статус, имя, размер, тема, скрытие с хоста, оверлей, `inert` соседей |
 
 `tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.
 

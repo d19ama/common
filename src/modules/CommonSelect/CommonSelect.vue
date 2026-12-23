@@ -114,9 +114,7 @@ const isEmpty = computed<boolean>(() => {
           <slot name="append-dropdown">
             <CommonSpinner
               v-if="props.loading"
-              :active="props.loading"
               class="common-select__loading"
-              auto-width
             />
             <div
               v-else-if="isEmpty"

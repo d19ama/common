@@ -398,9 +398,7 @@ watch(visibleOptions, () => {
         <template #append-dropdown>
           <CommonSpinner
             v-if="props.loading && !visibleOptions.length"
-            :active="props.loading"
             class="common-combobox__loading"
-            auto-width
           />
           <div
             v-else-if="props.searchError"

@@ -4,6 +4,7 @@ import type {
 } from '@storybook/vue3-vite';
 import {
   CommonSpinner,
+  CommonSpinnerOverlay,
   type CommonSpinnerTheme,
 } from './';
 import type { CommonGlobalPropSize } from '@/types';
@@ -56,6 +57,34 @@ export const Default: Story = {
       },
       template: `
         <CommonSpinner v-bind="args" />
+      `,
+    };
+  },
+};
+
+export const Overlay: Story = {
+  args: {},
+  render(args) {
+    return {
+      components: {
+        CommonSpinnerOverlay,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <div style="position: relative; width: 16rem; height: 10rem; border: 1px solid var(--common-color-unaccented-medium);">
+          <p style="padding: 1rem; margin: 0;">Содержимое блока</p>
+          <button
+            type="button"
+            style="margin: 0 1rem;"
+          >
+            Действие
+          </button>
+          <CommonSpinnerOverlay v-bind="args" />
+        </div>
       `,
     };
   },
