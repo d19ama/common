@@ -1,15 +1,25 @@
 <script setup lang="ts">
 import {
   computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
   ref,
   watch,
 } from 'vue';
-import { useMagicKeys } from '@vueuse/core';
 import {
   CommonButton,
   CommonTitle,
 } from '../';
 import { useCommonModalStore } from './composables';
+import {
+  clearModalBackgroundInert,
+  setModalBackgroundInert,
+} from './composables/modalBackground';
+import {
+  focusModalRoot,
+  trapModalTab,
+} from './composables/modalFocus';
 import type {
   CommonModalProps,
   CommonModalSlots,
@@ -17,6 +27,10 @@ import type {
 import type { HTMLElementClass } from '@/types';
 import { useComponentId } from '@/common/composables';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
+
+defineOptions({
+  inheritAttrs: false,
+});
 
 const props = withDefaults(defineProps<CommonModalProps>(), {
   title: '',
@@ -34,10 +48,6 @@ const visible = defineModel<boolean>('visible', {
 });
 
 const {
-  escape,
-} = useMagicKeys();
-
-const {
   add,
   remove,
   active,
@@ -45,20 +55,46 @@ const {
 
 const titleId = useComponentId('modal-title');
 
-const id = ref<symbol>(Symbol('PaModal'));
+const id = ref<symbol>(Symbol('CommonModal'));
+const dialogRef = ref<HTMLElement | null>(null);
+const overlayRef = ref<HTMLElement | null>(null);
+const overlayPointerDown = ref(false);
+
+let previouslyFocused: HTMLElement | null = null;
 
 const isActive = computed<boolean>(() => {
   return active.value !== undefined && active.value.id === id.value;
 });
 
 const hasOverlay = computed<boolean>(() => {
-  return visible.value
-    && props.size !== 'full-page'
+  return props.size !== 'full-page'
     && props.size !== 'full-container';
 });
 
 const hasHeader = computed<boolean>(() => {
-  return !!slots.header! || props.title;
+  return Boolean(slots.header) || Boolean(props.title);
+});
+
+const dialogRole = computed<'alertdialog' | 'dialog'>(() => {
+  return props.important
+    ? 'alertdialog'
+    : 'dialog';
+});
+
+const labelledBy = computed<string | undefined>(() => {
+  if (!hasHeader.value) {
+    return undefined;
+  }
+
+  return titleId;
+});
+
+const dialogLabel = computed<string | undefined>(() => {
+  if (hasHeader.value) {
+    return undefined;
+  }
+
+  return 'Диалог';
 });
 
 const elementClass = computed<HTMLElementClass>(() => {
@@ -72,6 +108,15 @@ const elementClass = computed<HTMLElementClass>(() => {
     },
   ];
 });
+
+function collectModalNodes(): HTMLElement[] {
+  return [
+    overlayRef.value,
+    dialogRef.value,
+  ].filter((node): node is HTMLElement => {
+    return node !== null;
+  });
+}
 
 function close(): void {
   if (props.important) {
@@ -90,6 +135,67 @@ function close(): void {
   visible.value = false;
 }
 
+function restoreFocus(): void {
+  if (!previouslyFocused || typeof previouslyFocused.focus !== 'function') {
+    previouslyFocused = null;
+    return;
+  }
+
+  previouslyFocused.focus();
+  previouslyFocused = null;
+}
+
+function syncActiveEnvironment(): void {
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  if (!isActive.value) {
+    if (active.value === undefined) {
+      clearModalBackgroundInert();
+    }
+
+    return;
+  }
+
+  setModalBackgroundInert(collectModalNodes());
+
+  if (dialogRef.value) {
+    focusModalRoot(dialogRef.value);
+  }
+}
+
+function onOverlayPointerDown(): void {
+  overlayPointerDown.value = true;
+}
+
+function onOverlayClick(): void {
+  if (!overlayPointerDown.value) {
+    return;
+  }
+
+  overlayPointerDown.value = false;
+  close();
+}
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+  if (!isActive.value) {
+    return;
+  }
+
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    close();
+    return;
+  }
+
+  if (event.key !== 'Tab' || !dialogRef.value) {
+    return;
+  }
+
+  trapModalTab(event, dialogRef.value);
+}
+
 watch(
   visible,
   (value) => {
@@ -97,57 +203,113 @@ watch(
       add({
         id: id.value,
       });
-    } else {
-      remove({
-        id: id.value,
-      });
-    }
-  },
-  {
-    immediate: true,
-  },
-);
-
-watch(() => escape?.value, () => {
-  close();
-});
-
-watch(
-  active,
-  (value) => {
-    if (typeof document === 'undefined') {
       return;
     }
 
-    document.body.style.overflow = value !== undefined
-      ? 'hidden'
-      : '';
+    remove({
+      id: id.value,
+    });
   },
   {
     immediate: true,
   },
 );
+
+watch(visible, async (value, previous) => {
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  if (value && !previous) {
+    previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+  }
+
+  await nextTick();
+
+  if (value) {
+    syncActiveEnvironment();
+    return;
+  }
+
+  if (active.value === undefined) {
+    clearModalBackgroundInert();
+    restoreFocus();
+  }
+});
+
+watch(isActive, async (value) => {
+  if (!visible.value) {
+    return;
+  }
+
+  await nextTick();
+  syncActiveEnvironment();
+
+  if (!value && active.value === undefined) {
+    clearModalBackgroundInert();
+  }
+});
+
+onMounted(() => {
+  document.addEventListener('keydown', onDocumentKeydown);
+
+  if (visible.value) {
+    previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    void nextTick(() => {
+      syncActiveEnvironment();
+    });
+  }
+});
+
+onBeforeUnmount(() => {
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('keydown', onDocumentKeydown);
+  }
+
+  remove({
+    id: id.value,
+  });
+
+  if (active.value === undefined) {
+    clearModalBackgroundInert();
+  }
+
+  if (visible.value && active.value === undefined) {
+    restoreFocus();
+  }
+});
 </script>
 
 <!-- eslint-disable-next-line vue/no-root-v-if -->
 <template>
   <Teleport
-    v-if="isActive"
+    v-if="visible"
     :to="props.appendTo"
   >
     <div
       v-if="hasOverlay"
+      v-show="isActive"
+      ref="overlayRef"
       class="common-modal__overlay"
-      @click="close"
+      aria-hidden="true"
+      @pointerdown="onOverlayPointerDown"
+      @click="onOverlayClick"
     />
 
     <div
-      v-if="visible"
+      v-show="isActive"
+      ref="dialogRef"
       class="common-modal"
       :class="elementClass"
-      role="dialog"
-      :aria-labelledby="props.title ?? titleId"
+      :role="dialogRole"
+      :aria-labelledby="labelledBy"
+      :aria-label="dialogLabel"
       aria-modal="true"
+      tabindex="-1"
       v-bind="$attrs"
     >
       <div class="common-modal__container">
@@ -166,23 +328,25 @@ watch(
                 auto-width
                 size="xs"
                 theme="icon"
+                aria-label="Закрыть"
                 @click="close"
               >
                 <slot name="close-icon">
-                  <span class="common-modal__button-close-icon icon icon-cross" />
+                  <span
+                    class="common-modal__button-close-icon icon icon-cross"
+                    aria-hidden="true"
+                  />
                 </slot>
               </CommonButton>
             </slot>
           </div>
           <div
             v-if="hasHeader"
+            :id="titleId"
             class="common-modal__header"
           >
             <slot name="header">
-              <CommonTitle
-                tag="h4"
-                role="heading"
-              >
+              <CommonTitle tag="h4">
                 {{ title }}
               </CommonTitle>
             </slot>
@@ -236,8 +400,8 @@ watch(
   }
 
   &__overlay {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     position: fixed;
     left: 0;
     right: 0;
@@ -281,6 +445,7 @@ watch(
     flex-direction: column;
     max-width: 90vw;
     max-height: 90vh;
+    max-height: 90dvh;
     width: inherit;
     height: auto;
     padding-top: 1rem;
@@ -302,7 +467,6 @@ watch(
     overflow: hidden;
     overflow-y: auto;
     padding: 0 2rem;
-    white-space: pre-line;
   }
 
   &__footer {
@@ -372,8 +536,8 @@ watch(
     padding-right: 0;
 
     #{$parent}__container {
-      max-width: 100vw;
-      width: 100vw;
+      max-width: 100%;
+      width: 100%;
     }
   }
 
@@ -391,16 +555,16 @@ watch(
   }
 
   &--size-full-page {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     padding-left: 0;
     padding-right: 0;
 
     #{$parent}__container {
-      max-width: 100vw;
-      max-height: 100vh;
-      width: 100vw;
-      height: 100vh;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
     }
   }
 

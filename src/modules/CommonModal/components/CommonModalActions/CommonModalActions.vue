@@ -1,22 +1,28 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import type {
   CommonModalActionsProps,
   CommonModalActionsSlots,
 } from './types';
+import type { HTMLElementClass } from '@/types';
 
-withDefaults(defineProps<CommonModalActionsProps>(), {
+const props = withDefaults(defineProps<CommonModalActionsProps>(), {
   layout: 'row',
 });
 
 defineSlots<CommonModalActionsSlots>();
+
+const elementClass = computed<HTMLElementClass>(() => {
+  return [
+    `common-modal-actions--${props.layout}`,
+  ];
+});
 </script>
 
 <template>
   <div
     class="common-modal-actions"
-    :style="{
-      flexDirection: $props.layout,
-    }"
+    :class="elementClass"
   >
     <slot />
   </div>
@@ -25,6 +31,23 @@ defineSlots<CommonModalActionsSlots>();
 <style lang="scss">
 .common-modal-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+
+  &--row {
+    flex-direction: row;
+  }
+
+  &--row-reverse {
+    flex-direction: row-reverse;
+  }
+
+  &--column {
+    flex-direction: column;
+  }
+
+  &--column-reverse {
+    flex-direction: column-reverse;
+  }
 }
 </style>

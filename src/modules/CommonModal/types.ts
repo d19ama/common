@@ -21,6 +21,6 @@ export type CommonModalSlots = {
   'footer'?: [props: {
     close: () => void;
   }];
-  'close-icon': [];
-  'container': [];
+  'close-icon'?: [];
+  'container'?: [];
 };
