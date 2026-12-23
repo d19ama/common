@@ -30,6 +30,7 @@
 | `CommonPagination` | `CommonPagination` |
 | `CommonRadio` | `CommonRadio` |
 | `CommonSelect` | `CommonSelect` |
+| `CommonSkeleton` | `CommonSkeleton`, `CommonSkeletonGroup` |
 | `CommonSpinner` | `CommonSpinner`, `CommonSpinnerOverlay` |
 | `CommonSwitch` | `CommonSwitch` |
 | `CommonTable` | `CommonTable` |

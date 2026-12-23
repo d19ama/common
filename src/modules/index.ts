@@ -26,6 +26,7 @@ export * from './CommonIcon';
 export * from './CommonAlert';
 export * from './CommonCard';
 export * from './CommonEmpty';
+export * from './CommonSkeleton';
 export * from './CommonTransition';
 export * from './CommonDatePicker';
 export * from './CommonLineClamp';

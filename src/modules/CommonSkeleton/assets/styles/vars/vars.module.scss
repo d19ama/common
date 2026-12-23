@@ -1,0 +1,11 @@
+$common-skeleton-background: var(--common-color-black-10);
+$common-skeleton-highlight: var(--common-color-ui-tertiary);
+$common-skeleton-duration: 1.5s;
+$common-skeleton-text-radius: .25rem;
+
+:export {
+  common-skeleton-background: $common-skeleton-background;
+  common-skeleton-highlight: $common-skeleton-highlight;
+  common-skeleton-duration: $common-skeleton-duration;
+  common-skeleton-text-radius: $common-skeleton-text-radius;
+}

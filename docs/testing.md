@@ -15,6 +15,7 @@
 | `src/modules/CommonButton/__tests__/CommonButton.test.ts` | Тег, `click`, `disabled`, `loading`, ссылка, `download`, `RouterLink`, `aria-label` |
 | `src/modules/CommonCard/__tests__/CommonCard.test.ts` | Слоты, тег, классы размера, темы и `themeStyle`, атрибуты хоста, `alt` картинки в `media` |
 | `src/modules/CommonEmpty/__tests__/CommonEmpty.test.ts` | Тексты, слоты, декоративная иконка, заголовок в дереве, нет `role="alert"` |
+| `src/modules/CommonSkeleton/__tests__/CommonSkeleton.test.ts` | Вариант и размер в классах, `aria-hidden`, полосы абзаца, прозрачный корень абзаца, обёртка со статусом «Загрузка» |
 | `src/modules/CommonTag/__tests__/CommonTag.test.ts` | Текст, `click`, `remove:tag` |
 | `src/modules/CommonAvatar/__tests__/CommonAvatar.test.ts` | Инициалы и картинка |
 | `src/modules/CommonAlert/__tests__/CommonAlert.test.ts` | Роль по статусу, закрытие, слоты, декоративная иконка, фокус после закрытия, `fill`, кастомные цвета |

@@ -26,6 +26,7 @@
 | `CommonPagination` | [CommonPagination.md](CommonPagination.md) | Страницы списка |
 | `CommonRadio` | [CommonRadio.md](CommonRadio.md) | Радиогруппа |
 | `CommonSelect` | [CommonSelect.md](CommonSelect.md) | Выпадающий список |
+| `CommonSkeleton` | [CommonSkeleton.md](CommonSkeleton.md) | Плейсхолдер загрузки списка и карточки |
 | `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |
 | `CommonSwitch` | [CommonSwitch.md](CommonSwitch.md) | Переключатель вкл/выкл |
 | `CommonTable` | [CommonTable.md](CommonTable.md) | Таблица |

@@ -1,0 +1,8 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-skeleton-background: #{$common-skeleton-background};
+  --common-skeleton-highlight: #{$common-skeleton-highlight};
+  --common-skeleton-duration: #{$common-skeleton-duration};
+  --common-skeleton-text-radius: #{$common-skeleton-text-radius};
+}
