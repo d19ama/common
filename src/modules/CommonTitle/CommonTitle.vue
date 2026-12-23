@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import type {
   CommonTitleProps,
   CommonTitleSlots,
+  CommonTitleTags,
+  CommonTitleWeight,
 } from './types';
 import type { HTMLElementClass } from '@/types';
 
@@ -18,10 +20,49 @@ const props = withDefaults(defineProps<CommonTitleProps>(), {
 
 defineSlots<CommonTitleSlots>();
 
+function resolveTitleTag(value: unknown): CommonTitleTags {
+  if (
+    value === 'h1'
+    || value === 'h2'
+    || value === 'h3'
+    || value === 'h4'
+    || value === 'h5'
+    || value === 'h6'
+  ) {
+    return value;
+  }
+
+  return 'h1';
+}
+
+function resolveTitleWeight(value: unknown): CommonTitleWeight {
+  if (value === 'bold' || value === 'normal' || value === 'thin') {
+    return value;
+  }
+
+  return 'bold';
+}
+
+const resolvedTag = computed<CommonTitleTags>(() => {
+  return resolveTitleTag(props.tag);
+});
+
+const resolvedSize = computed<CommonTitleTags>(() => {
+  if (props.size === undefined) {
+    return resolvedTag.value;
+  }
+
+  return resolveTitleTag(props.size);
+});
+
+const resolvedWeight = computed<CommonTitleWeight>(() => {
+  return resolveTitleWeight(props.weight);
+});
+
 const elementClass = computed<HTMLElementClass>(() => {
   return [
-    `common-title--${props.tag}`,
-    `common-title--${props.weight}`,
+    `common-title--${resolvedSize.value}`,
+    `common-title--${resolvedWeight.value}`,
     {
       'common-title--comment': props.comment,
       'common-title--inverted': props.inverted,
@@ -34,10 +75,17 @@ const elementClass = computed<HTMLElementClass>(() => {
 
 <template>
   <component
-    :is="props.tag"
+    :is="resolvedTag"
     class="common-title"
     :class="elementClass"
   >
+    <span
+      v-if="props.comment"
+      class="common-title__comment"
+      aria-hidden="true"
+    >
+      //
+    </span>
     <slot>
       {{ props.text }}
     </slot>
@@ -46,31 +94,33 @@ const elementClass = computed<HTMLElementClass>(() => {
 
 <style lang="scss">
 .common-title {
+  margin: 0;
+  min-width: 0;
   line-height: 1.25;
+  font-family: inherit;
   color: var(--common-color-main);
-  user-select: none;
+  overflow-wrap: break-word;
+
+  &__comment {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--common-color-ui-secondary);
+    user-select: none;
+  }
 
   &--inverted {
     color: var(--common-color-inverted);
   }
 
   &--comment {
-    padding-left: 5rem;
+    padding-left: 2.5em;
     position: relative;
-
-    &:before {
-      content: '//';
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1;
-      color: var(--common-color-ui-secondary);
-    }
   }
 
   &--bordered {
     padding-bottom: 1rem;
-    border-bottom: 3px solid var(--common-color-ui-tertiary);
+    border-bottom: 3px solid var(--common-color-ui-secondary);
   }
 
   &--uppercase {

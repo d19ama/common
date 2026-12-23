@@ -9,6 +9,7 @@ export type CommonTitleProps = {
   bordered?: boolean;
   uppercase?: boolean;
   tag?: CommonTitleTags;
+  size?: CommonTitleTags;
   weight?: CommonTitleWeight;
 };
 
