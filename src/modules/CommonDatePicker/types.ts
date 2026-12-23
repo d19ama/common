@@ -1,14 +1,22 @@
 import type { VueDatePickerProps } from '@vuepic/vue-datepicker';
-import type { VNode } from 'vue';
 import type {
   InputBaseProps,
   InputBaseSlots,
 } from '@/common/components/InputBase';
 
-export type CommonDatePickerModel = Date | number | string | string[];
+export type CommonDatePickerModel =
+  | Date
+  | Date[]
+  | number
+  | number[]
+  | string
+  | string[]
+  | null;
 
 export type CommonDatePickerProps = InputBaseProps
   & {
+    id?: string;
+    name?: string;
     range?: VueDatePickerProps['range'];
     format?: VueDatePickerProps['format'];
     minDate?: VueDatePickerProps['minDate'];
@@ -17,13 +25,22 @@ export type CommonDatePickerProps = InputBaseProps
     autoApply?: VueDatePickerProps['autoApply'];
     modelType?: VueDatePickerProps['modelType'];
     yearPicker?: VueDatePickerProps['yearPicker'];
-    monthPicker?: VueDatePickerProps['yearPicker'];
+    monthPicker?: VueDatePickerProps['monthPicker'];
     enableTimePicker?: VueDatePickerProps['enableTimePicker'];
+    locale?: VueDatePickerProps['locale'];
+    textInput?: VueDatePickerProps['textInput'];
+    clearable?: VueDatePickerProps['clearable'];
+    readonly?: VueDatePickerProps['readonly'];
+    autocomplete?: VueDatePickerProps['autocomplete'];
+    selectText?: VueDatePickerProps['selectText'];
+    cancelText?: VueDatePickerProps['cancelText'];
+    ariaLabels?: VueDatePickerProps['ariaLabels'];
   };
 
-export type CommonDatePickerSlots = InputBaseSlots
-  & {
-    hint?: () => VNode[];
-    label?: () => VNode[];
-    error?: () => VNode[];
-  };
+export type CommonDatePickerEmits = {
+  blur: [];
+  focus: [];
+  cleared: [];
+};
+
+export type CommonDatePickerSlots = InputBaseSlots;

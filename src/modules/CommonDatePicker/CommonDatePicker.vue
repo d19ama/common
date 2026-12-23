@@ -1,35 +1,45 @@
 <script setup lang="ts">
-import {
-  computed,
-  ref,
-} from 'vue';
-import VueDatePicker from '@vuepic/vue-datepicker';
+import { computed } from 'vue';
+import VueDatePicker, { type VueDatePickerProps } from '@vuepic/vue-datepicker';
 import type {
+  CommonDatePickerEmits,
   CommonDatePickerModel,
   CommonDatePickerProps,
   CommonDatePickerSlots,
 } from './types';
 import '@vuepic/vue-datepicker/dist/main.css';
 import { InputBase } from '@/common/components/InputBase';
+import { useComponentId } from '@/common/composables';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 import type { HTMLElementClass } from '@/types';
 
 const props = withDefaults(defineProps<CommonDatePickerProps>(), {
   hint: '',
+  label: '',
   error: null,
   range: false,
   errorText: '',
   placeholder: '',
   autoApply: true,
   disabled: false,
+  required: false,
+  readonly: false,
+  clearable: true,
+  textInput: true,
   position: 'left',
   yearPicker: false,
   monthPicker: false,
   modelType: 'format',
   format: 'yyyy.MM.dd',
+  locale: 'ru',
+  autocomplete: 'off',
+  selectText: 'Выбрать',
+  cancelText: 'Отмена',
   enableTimePicker: false,
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
 });
+
+const emit = defineEmits<CommonDatePickerEmits>();
 
 defineSlots<CommonDatePickerSlots>();
 
@@ -37,7 +47,44 @@ const date = defineModel<CommonDatePickerModel>('date', {
   required: false,
 });
 
-const error = ref<boolean>(false);
+const DATE_PICKER_ARIA_LABELS: NonNullable<VueDatePickerProps['ariaLabels']> = {
+  toggleOverlay: 'Переключить панель',
+  menu: 'Календарь',
+  input: 'Дата',
+  openTimePicker: 'Открыть выбор времени',
+  closeTimePicker: 'Закрыть выбор времени',
+  incrementValue: (type) => `Увеличить ${type}`,
+  decrementValue: (type) => `Уменьшить ${type}`,
+  openTpOverlay: (type) => `Открыть выбор ${type}`,
+  amPmButton: 'Переключить AM/PM',
+  openYearsOverlay: 'Открыть выбор года',
+  openMonthsOverlay: 'Открыть выбор месяца',
+  nextMonth: 'Следующий месяц',
+  prevMonth: 'Предыдущий месяц',
+  nextYear: 'Следующий год',
+  prevYear: 'Предыдущий год',
+  clearInput: 'Очистить значение',
+  calendarIcon: 'Открыть календарь',
+  timePicker: 'Выбор времени',
+  monthPicker: (overlay) => overlay
+    ? 'Выбор месяца, панель'
+    : 'Выбор месяца',
+  yearPicker: (overlay) => overlay
+    ? 'Выбор года, панель'
+    : 'Выбор года',
+  timeOverlay: (type) => `Панель выбора ${type}`,
+};
+
+// Стабильный id для SSR: случайное имя ломает гидратацию и связь с подписью.
+const generatedId = useComponentId('common-date-picker');
+
+const fieldId = computed<string>(() => {
+  return props.id || generatedId;
+});
+
+const fieldName = computed<string>(() => {
+  return props.name || fieldId.value;
+});
 
 const elementClass = computed<HTMLElementClass>(() => {
   return [
@@ -45,30 +92,60 @@ const elementClass = computed<HTMLElementClass>(() => {
   ];
 });
 
+const isInvalid = computed<boolean>(() => {
+  if (props.error !== null) {
+    return props.error;
+  }
+
+  return !!props.errorText || !!props.validation?.$error;
+});
+
+const pickerState = computed<boolean | undefined>(() => {
+  if (!isInvalid.value) {
+    return undefined;
+  }
+
+  return false;
+});
+
+const ariaLabels = computed<NonNullable<VueDatePickerProps['ariaLabels']>>(() => {
+  return {
+    ...DATE_PICKER_ARIA_LABELS,
+    ...props.ariaLabels,
+    input: props.ariaLabels?.input || props.label || DATE_PICKER_ARIA_LABELS.input,
+  };
+});
+
 const offset = computed<number>(() => {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
-    return 24; // 1.5rem при базовом размере шрифта 16px, используется как SSR‑фолбэк
+    return 24;
   }
 
-  const htmlElement: HTMLElementTagNameMap['html'] | null = document.querySelector('html');
+  const fontSize = Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize);
 
-  if (!htmlElement) {
-    return 0;
+  if (!Number.isFinite(fontSize)) {
+    return 24;
   }
 
-  const fontSize: string = window.getComputedStyle(htmlElement, null).fontSize;
-  const fontSizeNumber: string = fontSize.replace(/[^\d-]/g, '');
-
-  return Number(fontSizeNumber) * 1.5;
+  return fontSize * 1.5;
 });
+
+function onFocus(): void {
+  emit('focus');
+}
 
 function onBlur(): void {
   validate();
+  emit('blur');
+}
+
+function onCleared(): void {
+  validate();
+  emit('cleared');
 }
 
 function validate(): void {
   props.validation?.$touch();
-  error.value = !!props.validation?.$error;
 }
 </script>
 
@@ -97,8 +174,11 @@ function validate(): void {
       <div class="common-date-picker__field">
         <VueDatePicker
           v-model="date"
+          :uid="fieldId"
+          :name="fieldName"
           :range="props.range"
           :format="props.format"
+          :locale="props.locale"
           :min-date="props.minDate"
           :max-date="props.maxDate"
           :position="props.position"
@@ -108,8 +188,22 @@ function validate(): void {
           :placeholder="props.placeholder"
           :month-picker="props.monthPicker"
           :enable-time-picker="props.enableTimePicker"
+          :text-input="props.textInput"
+          :clearable="props.clearable"
+          :disabled="props.disabled"
+          :readonly="props.readonly"
+          :required="props.required"
+          :autocomplete="props.autocomplete"
+          :select-text="props.selectText"
+          :cancel-text="props.cancelText"
+          :aria-labels="ariaLabels"
+          :state="pickerState"
           :offset="offset"
+          arrow-navigation
+          auto-position
+          @focus="onFocus"
           @blur="onBlur"
+          @cleared="onCleared"
         />
       </div>
     </template>
@@ -132,14 +226,17 @@ function validate(): void {
 
 <style lang="scss">
 .common-date-picker {
-  $parent: &;
-
-  &__field  {
+  &__field {
     display: block;
     width: 100%;
 
     .dp__input {
       border: none;
+    }
+
+    .dp__input:focus-visible {
+      outline: 2px solid var(--common-color-ui-primary);
+      outline-offset: 2px;
     }
   }
 
@@ -148,8 +245,8 @@ function validate(): void {
     --dp-text-color: var(--common-color-main);
     --dp-border-color: var(--common-input-base-wrapper-border-color);
     --dp-menu-border-color: var(--common-input-base-wrapper-border-color);
-    --dp-border-color-hover: none;
-    --dp-border-color-focus: none;
+    --dp-border-color-hover: transparent;
+    --dp-border-color-focus: transparent;
     --dp-icon-color: var(--common-color-ui-primary);
 
     --dp-border-radius: var(--common-input-base-wrapper-border-radius);
@@ -158,8 +255,9 @@ function validate(): void {
 
     --dp-font-family: var(--common-font-family), Arial, Helvetica, sans-serif;
 
-    ::placeholder {
-      color: rgba(var(--common-color-main), .5);
+    .dp__input::placeholder {
+      opacity: .5;
+      color: var(--common-color-main);
     }
 
     .dp__input_icons {

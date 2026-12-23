@@ -27,6 +27,12 @@ const meta = {
     required: {
       control: 'boolean',
     },
+    readonly: {
+      control: 'boolean',
+    },
+    range: {
+      control: 'boolean',
+    },
     size: {
       control: 'radio',
       options: [
@@ -34,17 +40,20 @@ const meta = {
         'sm',
         'md',
         'lg',
+        'xl',
       ] satisfies CommonGlobalPropSize[],
     },
   },
   args: {
     size: 'md',
-    label: 'Datepicker',
-    placeholder: 'Select date...',
-    hint: 'You could select any date :)',
+    label: 'Дата',
+    placeholder: 'Выберите дату',
+    hint: 'Можно выбрать любую дату',
     disabled: false,
     required: false,
-    errorText: 'Oops :(',
+    readonly: false,
+    range: false,
+    errorText: '',
   },
 } satisfies Meta<typeof CommonDatePicker>;
 
@@ -73,4 +82,12 @@ export const Default: Story = {
       `,
     };
   },
+};
+
+export const Disabled: Story = {
+  args: {
+    date: '',
+    disabled: true,
+  },
+  render: Default.render,
 };
