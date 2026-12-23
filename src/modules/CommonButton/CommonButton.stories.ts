@@ -30,6 +30,7 @@ const meta = {
         'sm',
         'md',
         'lg',
+        'xl',
       ] satisfies CommonButtonSize[],
     },
     theme: {

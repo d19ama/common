@@ -4,12 +4,16 @@
 
 Среда `jsdom`, `globals: true`, `watch: false`. Каталог `e2e/*` исключён. Скрипта e2e в `package.json` нет.
 
-Сейчас тесты лежат в двух местах:
+Сейчас тесты лежат рядом с модулями и базой поля:
 
 | Файл | Что проверяет |
 |---|---|
 | `src/modules/CommonSelect/__tests__/CommonSelect.test.ts` | Выбор пункта, `v-model:value`, закрытие списка |
 | `src/modules/CommonAccordion/__tests__/CommonAccordion.test.ts` | ARIA, клик, `multiple`, `disabled`, независимость экземпляров, стрелка вниз |
+| `src/modules/CommonButton/__tests__/CommonButton.test.ts` | Тег, `click`, `disabled`, `loading`, ссылка, `download`, `RouterLink`, `aria-label` |
+| `src/modules/CommonTag/__tests__/CommonTag.test.ts` | Текст, `click`, `remove:tag` |
+| `src/modules/CommonAvatar/__tests__/CommonAvatar.test.ts` | Инициалы и картинка |
+| `src/modules/CommonPagination/__tests__/CommonPagination.test.ts` | Страницы, `v-model:page`, `disabled` |
 | `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля |
 
 `tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.

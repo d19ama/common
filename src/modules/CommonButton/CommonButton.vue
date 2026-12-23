@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { RouteLocationRaw } from 'vue-router';
 import type {
+  CommonButtonBlank,
   CommonButtonEmits,
   CommonButtonProps,
   CommonButtonSlots,
   CommonButtonTag,
 } from './types';
-import { CommonSpinner } from '@/modules';
+import { CommonSpinner } from '@/modules/CommonSpinner';
 import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 import {
@@ -14,6 +16,19 @@ import {
   COMMON_GLOBAL_PROP_THEME_DEFAULT,
   COMMON_GLOBAL_PROP_THEME_STYLE_DEFAULT,
 } from '@/constants/global-props';
+
+type CommonButtonRootAttrs = {
+  'type'?: HTMLButtonElement['type'];
+  'disabled'?: boolean;
+  'to'?: RouteLocationRaw;
+  'href'?: string;
+  'target'?: CommonButtonBlank;
+  'download'?: string;
+  'rel'?: string;
+  'tabindex'?: -1;
+  'aria-disabled'?: 'true';
+  'aria-busy'?: 'true';
+};
 
 const props = withDefaults(defineProps<CommonButtonProps>(), {
   flat: false,
@@ -34,6 +49,29 @@ const props = withDefaults(defineProps<CommonButtonProps>(), {
 const emit = defineEmits<CommonButtonEmits>();
 
 defineSlots<CommonButtonSlots>();
+
+const isLink = computed<boolean>(() => {
+  return Boolean(props.to)
+    || props.tag === 'RouterLink'
+    || Boolean(props.href)
+    || props.tag === 'a';
+});
+
+const isInactive = computed<boolean>(() => {
+  return props.loading || props.disabled;
+});
+
+const linkRel = computed<string | undefined>(() => {
+  if (props.rel !== undefined) {
+    return props.rel;
+  }
+
+  if (props.target === '_blank') {
+    return 'noopener noreferrer';
+  }
+
+  return undefined;
+});
 
 const elementClass = computed<HTMLElementClass>(() => {
   return [
@@ -62,11 +100,27 @@ const componentTag = computed<CommonButtonTag>(() => {
   return 'button';
 });
 
-const attrs = computed<CommonButtonProps>(() => {
+const attrs = computed<CommonButtonRootAttrs>(() => {
+  const inactiveLinkAttrs: CommonButtonRootAttrs = isLink.value && isInactive.value
+    ? {
+        'tabindex': -1,
+        'aria-disabled': 'true',
+      }
+    : {};
+
+  const busyAttrs: CommonButtonRootAttrs = props.loading
+    ? {
+        'aria-busy': 'true',
+      }
+    : {};
+
   if (props.to || props.tag === 'RouterLink') {
     return {
       to: props.to,
       target: props.target,
+      rel: linkRel.value,
+      ...inactiveLinkAttrs,
+      ...busyAttrs,
     };
   }
 
@@ -74,19 +128,31 @@ const attrs = computed<CommonButtonProps>(() => {
     return {
       href: props.href,
       target: props.target,
-      download: props.download,
-      downloadName: props.downloadName,
+      rel: linkRel.value,
+      download: props.download
+        ? props.downloadName
+        : undefined,
+      ...inactiveLinkAttrs,
+      ...busyAttrs,
     };
   }
 
   return {
     type: props.type,
     disabled: props.disabled,
+    ...busyAttrs,
+    ...(props.loading && !props.disabled
+      ? {
+          'aria-disabled': 'true' as const,
+        }
+      : {}),
   };
 });
 
 function onClick(event: Event): void {
-  if (props.loading || props.disabled) {
+  if (isInactive.value) {
+    event.preventDefault();
+    event.stopPropagation();
     return;
   }
 
@@ -107,18 +173,20 @@ function onClick(event: Event): void {
         v-if="props.loading"
         class="common-button__spinner"
         size="xs"
+        aria-hidden="true"
       />
-      <template v-else>
-        <span class="common-button__inner">
-          <slot name="prepend" />
+      <span
+        class="common-button__inner"
+        :class="{ 'common-button__inner--concealed': props.loading }"
+      >
+        <slot name="prepend" />
 
-          <slot>
-            {{ props.text }}
-          </slot>
+        <slot>
+          {{ props.text }}
+        </slot>
 
-          <slot name="append" />
-        </span>
-      </template>
+        <slot name="append" />
+      </span>
     </slot>
   </Component>
 </template>
@@ -150,6 +218,7 @@ function onClick(event: Event): void {
     padding: 0;
   }
 
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,7 +228,6 @@ function onClick(event: Event): void {
   padding: 0;
   margin: 0;
   border: 0;
-  outline: 0;
   border-radius: var(--common-button-border-radius);
   transition:
     filter var(--common-transition),
@@ -168,6 +236,13 @@ function onClick(event: Event): void {
     background-color var(--common-transition);
   user-select: none;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--common-color-ui-primary);
+    outline-offset: -2px;
+  }
 
   &__inner {
     display: flex;
@@ -182,14 +257,24 @@ function onClick(event: Event): void {
     text-align: center;
     text-decoration: none;
     text-overflow: ellipsis;
+
+    // Подпись остаётся в потоке, чтобы кнопка не меняла размер, и в дереве доступности.
+    &--concealed {
+      opacity: 0;
+    }
   }
 
   &__spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     filter: brightness(.8);
   }
 
   // SIZES
   &--size-xs {
+    height: 2rem;
     font-size: .625rem;
 
     #{$parent}__inner {
@@ -204,6 +289,7 @@ function onClick(event: Event): void {
   }
 
   &--size-sm {
+    height: 2.5rem;
     font-size: .75rem;
 
     #{$parent}__inner {
@@ -218,6 +304,7 @@ function onClick(event: Event): void {
   }
 
   &--size-md {
+    height: 3rem;
     font-size: .875rem;
 
     #{$parent}__inner {
@@ -227,6 +314,7 @@ function onClick(event: Event): void {
   }
 
   &--size-lg {
+    height: 3.5rem;
     font-size: 1rem;
 
     #{$parent}__inner {
@@ -236,6 +324,7 @@ function onClick(event: Event): void {
   }
 
   &--size-xl {
+    height: 4rem;
     font-size: 1.125rem;
 
     #{$parent}__inner {
@@ -347,14 +436,16 @@ function onClick(event: Event): void {
   &--disabled {
     opacity: .5;
     pointer-events: none;
+    cursor: not-allowed;
   }
 
   &--loading {
     pointer-events: none;
+    cursor: wait;
   }
 
   &--auto-width {
-    width: auto;
+    width: fit-content;
   }
 
   &--flat {

@@ -32,6 +32,7 @@ export type CommonButtonProps = {
   downloadName?: string;
   theme?: CommonButtonTheme;
   target?: CommonButtonBlank;
+  rel?: string;
   textStyle?: CommonButtonTextStyle;
   themeStyle?: CommonButtonThemeStyle;
   type?: HTMLButtonElement['type'];
