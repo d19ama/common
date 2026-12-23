@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `CommonAccordion` | [CommonAccordion.md](CommonAccordion.md) | Раскрывающиеся пункты |
 | `CommonAvatar` | [CommonAvatar.md](CommonAvatar.md) | Фото или инициалы |
-| `CommonBadge` | [CommonBadge.md](CommonBadge.md) | Короткая метка |
+| `CommonBadge` | [CommonBadge.md](CommonBadge.md) | Статус, акция, короткая пометка |
 | `CommonButton` | [CommonButton.md](CommonButton.md) | Кнопка, ссылка или `RouterLink` |
 | `CommonCheckbox` | [CommonCheckbox.md](CommonCheckbox.md) | Флажок |
 | `CommonCombobox` | [CommonCombobox.md](CommonCombobox.md) | Поле с поиском по списку |
@@ -25,7 +25,7 @@
 | `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |
 | `CommonTable` | [CommonTable.md](CommonTable.md) | Таблица |
 | `CommonTabs` | [CommonTabs.md](CommonTabs.md) | Ряд вкладок |
-| `CommonTag` | [CommonTag.md](CommonTag.md) | Метка с кликом и снятием |
+| `CommonTag` | [CommonTag.md](CommonTag.md) | Категория, фильтр, выбранное значение |
 | `CommonTextarea` | [CommonTextarea.md](CommonTextarea.md) | Многострочное поле |
 | `CommonTitle` | [CommonTitle.md](CommonTitle.md) | Заголовок |
 | `CommonTooltip` | [CommonTooltip.md](CommonTooltip.md) | Подсказка |
