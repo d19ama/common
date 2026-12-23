@@ -394,7 +394,7 @@ onBeforeUnmount(() => {
               v-if="!props.important"
               class="common-drawer__button-close"
               auto-width
-              size="xs"
+              size="sm"
               theme="icon"
               aria-label="Закрыть"
               @click="close"
@@ -402,7 +402,7 @@ onBeforeUnmount(() => {
               <slot name="close-icon">
                 <CommonIcon
                   name="cross"
-                  size="sm"
+                  size="lg"
                 />
               </slot>
             </CommonButton>
@@ -483,6 +483,9 @@ onBeforeUnmount(() => {
   &__button-close {
     flex-shrink: 0;
     margin-left: auto;
+    width: 2.5rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
   }
 
   &__body {

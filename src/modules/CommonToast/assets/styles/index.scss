@@ -1,0 +1,17 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-toast-background: #{$common-toast-background};
+  --common-toast-border-width: #{$common-toast-border-width};
+  --common-toast-shadow: #{$common-toast-shadow};
+  --common-toast-info-border: #{$common-toast-info-border};
+  --common-toast-info-color: #{$common-toast-info-color};
+  --common-toast-success-border: #{$common-toast-success-border};
+  --common-toast-success-color: #{$common-toast-success-color};
+  --common-toast-warning-border: #{$common-toast-warning-border};
+  --common-toast-warning-color: #{$common-toast-warning-color};
+  --common-toast-error-border: #{$common-toast-error-border};
+  --common-toast-error-color: #{$common-toast-error-color};
+  --common-toast-focus-color: #{$common-toast-focus-color};
+  --common-toast-z-index: #{$common-toast-z-index};
+}

@@ -14,13 +14,14 @@ import {
   constants,
   format,
   useCommonBreakpoints,
+  useCommonToast,
   validators,
 } from '@d19ama/common';
 
 import '@d19ama/common/common.css';
 ```
 
-Именованный импорт: компоненты, их типы, `useCommonBreakpoints`, `install`. Пространства имён: `utils`, `format`, `helpers`, `plugins`, `constants`, `validators`. Отдельную функцию `format.currency` с корня пакета не импортируют.
+Именованный импорт: компоненты, их типы, `useCommonBreakpoints`, `useCommonToast`, `install`. Пространства имён: `utils`, `format`, `helpers`, `plugins`, `constants`, `validators`. Отдельную функцию `format.currency` с корня пакета не импортируют.
 
 ## Где лежит код
 
@@ -57,6 +58,7 @@ import '@d19ama/common/common.css';
 - `CommonBreadcrumbs` — цепочка разделов: `nav` > `ol` > `li`. Последний пункт без ссылки и с `aria-current="page"`, даже если у него есть `to`. Имя `nav` по умолчанию — «Навигационная цепочка». Подробности — [modules/CommonBreadcrumbs.md](modules/CommonBreadcrumbs.md).
 - `CommonDropdown` — публичное меню действий. Внутренний `Dropdown` селекта наружу не экспортируется. Модель `opened`. Контекстное меню — тот же компонент, проп `trigger`. Тема меню — `light | dark`, не шкала кнопки. Подробности — [modules/CommonDropdown.md](modules/CommonDropdown.md).
 - `CommonDrawer` — боковая или нижняя панель. Модель `visible`, как у модалки. `placement`: `left | right | bottom`. На ширине до `768px` боковая панель занимает всю ширину. Подробности — [modules/CommonDrawer.md](modules/CommonDrawer.md).
+- `CommonToast` — контейнер очереди уведомлений. На приложение монтируют один экземпляр. Показ из кода — `useCommonToast`, его не регистрируют через `app.component`. `z-index` тоста `1000`, у модалки и drawer — `999`: ошибка сохранения видна поверх диалога, карточка занимает угол и не перекрывает диалог целиком. Подробности — [modules/CommonToast.md](modules/CommonToast.md).
 - `CommonBadge` показывает статус, акцию или короткую пометку. `CommonTag` — чип категории или фильтра с обязательным `id`. Подробности — [modules/CommonBadge.md](modules/CommonBadge.md) и [modules/CommonTag.md](modules/CommonTag.md).
 - `CommonTabs` рисует ряд вкладок. Панели появляются, если хост передал слоты `panel-${id}`.
 - Состояние аккордеона своё у каждого экземпляра. Имя пункта уникально внутри одного аккордеона.

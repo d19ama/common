@@ -41,6 +41,7 @@
 | `CommonTag` | `CommonTag` |
 | `CommonTextarea` | `CommonTextarea` |
 | `CommonTitle` | `CommonTitle` |
+| `CommonToast` | `CommonToast` |
 | `CommonTooltip` | `CommonTooltip` |
 | `CommonTransition` | `CommonTransition` |
 
@@ -52,7 +53,7 @@
 
 ## Композабл
 
-`useCommonBreakpoints` — прямой именованный экспорт. См. [runtime/composables.md](runtime/composables.md).
+`useCommonBreakpoints` и `useCommonToast` — прямой именованный экспорт. См. [runtime/composables.md](runtime/composables.md).
 
 ## Пространства имён
 

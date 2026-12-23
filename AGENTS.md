@@ -40,7 +40,7 @@ common/
 ### Факты, которые легко перепутать
 
 - Импорт из пакета — только из корня `@d19ama/common`. Глубокий путь `src/modules/...` публичным API не является.
-- Компоненты и `useCommonBreakpoints` — именованный импорт. `format`, `utils`, `helpers`, `plugins`, `constants`, `validators` — пространства имён (`import { format } from '@d19ama/common'`).
+- Компоненты, `useCommonBreakpoints` и `useCommonToast` — именованный импорт. `format`, `utils`, `helpers`, `plugins`, `constants`, `validators` — пространства имён (`import { format } from '@d19ama/common'`).
 - CSS собранного пакета — `@d19ama/common/common.css` (экспорт `./common.css` → `dist/common.css`).
 - В `dist/common.css` есть переменные `--common-*` и стили компонентов. Сеток, отступов, иконочного шрифта и `@font-face` там нет. Они лежат в исходных SCSS.
 - `src/assets/fonts` в `files` пакета нет. `--common-font-family` равен `jb`, файлов шрифта в npm нет.

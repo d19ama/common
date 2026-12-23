@@ -1,0 +1,29 @@
+$common-toast-background: var(--common-color-white);
+$common-toast-border-width: .125rem;
+$common-toast-shadow: 0 .25rem 1rem var(--common-color-black-20);
+$common-toast-info-border: var(--common-color-info);
+$common-toast-info-color: var(--common-color-main);
+$common-toast-success-border: var(--common-color-success);
+$common-toast-success-color: var(--common-color-main);
+$common-toast-warning-border: var(--common-color-warning);
+$common-toast-warning-color: var(--common-color-main);
+$common-toast-error-border: var(--common-color-error);
+$common-toast-error-color: var(--common-color-main);
+$common-toast-focus-color: var(--common-color-ui-primary);
+$common-toast-z-index: 1000;
+
+:export {
+  common-toast-background: $common-toast-background;
+  common-toast-border-width: $common-toast-border-width;
+  common-toast-shadow: $common-toast-shadow;
+  common-toast-info-border: $common-toast-info-border;
+  common-toast-info-color: $common-toast-info-color;
+  common-toast-success-border: $common-toast-success-border;
+  common-toast-success-color: $common-toast-success-color;
+  common-toast-warning-border: $common-toast-warning-border;
+  common-toast-warning-color: $common-toast-warning-color;
+  common-toast-error-border: $common-toast-error-border;
+  common-toast-error-color: $common-toast-error-color;
+  common-toast-focus-color: $common-toast-focus-color;
+  common-toast-z-index: $common-toast-z-index;
+}

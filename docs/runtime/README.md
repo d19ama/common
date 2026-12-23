@@ -9,6 +9,7 @@ import {
   helpers,
   plugins,
   useCommonBreakpoints,
+  useCommonToast,
   utils,
   validators,
 } from '@d19ama/common';
@@ -22,7 +23,7 @@ import {
 | `helpers` | [helpers.md](helpers.md) |
 | `plugins` | [plugins.md](plugins.md) |
 | `constants` | [constants.md](constants.md) |
-| `useCommonBreakpoints` | [composables.md](composables.md) |
+| `useCommonBreakpoints`, `useCommonToast` | [composables.md](composables.md) |
 | типы корня | [types.md](types.md) |
 
 Имена — [module-map.md](../module-map.md).

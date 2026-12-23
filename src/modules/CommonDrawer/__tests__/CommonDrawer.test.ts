@@ -150,6 +150,17 @@ describe('component CommonDrawer', () => {
     wrapper.unmount();
   });
 
+  it('рисует крестик закрытия размера lg на кнопке sm', async () => {
+    const wrapper = await mountDrawer();
+    const closeButton = document.body.querySelector('.common-drawer__button-close');
+    const closeIcon = closeButton?.querySelector('svg.common-icon');
+
+    expect(closeButton?.classList.contains('common-button--size-sm')).toBe(true);
+    expect(closeIcon?.classList.contains('common-icon--size-lg')).toBe(true);
+
+    wrapper.unmount();
+  });
+
   it('ставит класс стороны left и bottom', async () => {
     const left = await mountDrawer({
       placement: 'left',

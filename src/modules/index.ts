@@ -30,6 +30,7 @@ export * from './CommonSkeleton';
 export * from './CommonBreadcrumbs';
 export * from './CommonDropdown';
 export * from './CommonDrawer';
+export * from './CommonToast';
 export * from './CommonTransition';
 export * from './CommonDatePicker';
 export * from './CommonLineClamp';

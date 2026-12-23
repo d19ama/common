@@ -52,7 +52,7 @@ src/
 ├── constants/ composables/ types/
 ```
 
-`useComponentId` и `useDialogStack` живут во внутреннем `src/common/composables` и с корня пакета не экспортируются. Функции фокуса и `inert` диалога лежат в `src/common/utils`. С корня экспортируется только `useCommonBreakpoints`.
+`useComponentId` и `useDialogStack` живут во внутреннем `src/common/composables` и с корня пакета не экспортируются. Функции фокуса и `inert` диалога лежат в `src/common/utils`. С корня экспортируются `useCommonBreakpoints` и `useCommonToast`.
 
 ## Модуль компонента
 

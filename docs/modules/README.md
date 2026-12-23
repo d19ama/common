@@ -37,6 +37,7 @@
 | `CommonTag` | [CommonTag.md](CommonTag.md) | Категория, фильтр, выбранное значение |
 | `CommonTextarea` | [CommonTextarea.md](CommonTextarea.md) | Многострочное поле |
 | `CommonTitle` | [CommonTitle.md](CommonTitle.md) | Заголовок |
+| `CommonToast` | [CommonToast.md](CommonToast.md) | Краткое уведомление |
 | `CommonTooltip` | [CommonTooltip.md](CommonTooltip.md) | Подсказка |
 | `CommonTransition` | [CommonTransition.md](CommonTransition.md) | Появление и скрытие через opacity |
 
