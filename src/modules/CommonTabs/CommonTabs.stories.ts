@@ -2,44 +2,51 @@ import type {
   Meta,
   StoryObj,
 } from '@storybook/vue3-vite';
-import { ref } from 'vue';
 import { CommonTabs } from './';
 
 const meta = {
   title: 'Data Display/CommonTabs',
   component: CommonTabs as Record<keyof typeof CommonTabs, unknown>,
-  argTypes: {},
-  args: {},
+  argTypes: {
+    label: {
+      control: 'text',
+    },
+  },
+  args: {
+    label: 'Разделы',
+  },
 } satisfies Meta<typeof CommonTabs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const defaultTabs = [
+  {
+    id: '1',
+    active: true,
+    label: 'Вкладка 1',
+  },
+  {
+    id: '2',
+    active: false,
+    label: 'Вкладка 2',
+  },
+  {
+    id: '3',
+    active: false,
+    label: 'Вкладка 3',
+  },
+  {
+    id: '4',
+    active: false,
+    disabled: true,
+    label: 'Вкладка 4',
+  },
+];
+
 export const Default: Story = {
   args: {
-    tabs: [
-      {
-        id: '1',
-        active: true,
-        label: 'Tab 1',
-      },
-      {
-        id: '2',
-        active: false,
-        label: 'Tab 2',
-      },
-      {
-        id: '3',
-        active: false,
-        label: 'Tab 3',
-      },
-      {
-        id: '4',
-        active: false,
-        disabled: true,
-        label: 'Tab 4',
-      },
-    ],
+    tabs: defaultTabs,
   },
   render(args) {
     return {
@@ -47,24 +54,47 @@ export const Default: Story = {
         CommonTabs: CommonTabs as unknown as Record<string, any>,
       },
       setup() {
-        const activeTab = ref('1');
-
         return {
           args,
-          activeTab,
         };
       },
       template: `
         <CommonTabs
           v-model:tabs="args.tabs"
-          @change:tab="activeTab = $event"
-          v-bind="args"
+          :label="args.label"
+        >
+          <template #panel-1>Содержимое первой вкладки</template>
+          <template #panel-2>Содержимое второй вкладки</template>
+          <template #panel-3>Содержимое третьей вкладки</template>
+          <template #panel-4>Содержимое четвёртой вкладки</template>
+        </CommonTabs>
+      `,
+    };
+  },
+};
+
+export const HostPanels: Story = {
+  args: {
+    tabs: defaultTabs,
+  },
+  render(args) {
+    return {
+      components: {
+        CommonTabs: CommonTabs as unknown as Record<string, any>,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <CommonTabs
+          v-model:tabs="args.tabs"
+          :label="args.label"
         />
-        <br/>
-        <div v-if="activeTab === '1'">Tab content 1</div>
-        <div v-if="activeTab === '2'">Tab content 2</div>
-        <div v-if="activeTab === '3'">Tab content 3</div>
-        <div v-if="activeTab === '4'">Tab content 4</div>
+        <p v-if="args.tabs.find((tab) => tab.active)?.id === '1'">Хост показывает первую панель</p>
+        <p v-if="args.tabs.find((tab) => tab.active)?.id === '2'">Хост показывает вторую панель</p>
+        <p v-if="args.tabs.find((tab) => tab.active)?.id === '3'">Хост показывает третью панель</p>
       `,
     };
   },

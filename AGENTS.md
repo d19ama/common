@@ -49,7 +49,7 @@ common/
 - `vue` и `vue-router` — peer. `@vuelidate/core` и `@vuelidate/validators` сборка считает внешними, в `dependencies` и `peerDependencies` их нет: хост ставит их сам, если пользуется `validators` или пропом `validation`.
 - В `src/main.ts` локального дев-сервера `RouterLink` — это `RouterLinkStub` из `@vue/test-utils`.
 - Алиас `@` в этом репозитории указывает на `src/`. В хосте его нет, исходные SCSS с `@/assets/fonts` сами не резолвятся.
-- `CommonTabsProps` из модуля не экспортируется. У `CommonTabs` нет `v-model`: проп `tabs`, событие `change:tab`.
+- У `CommonTabs` модель `tabs` и событие `change:tab`. Панели рисуются по слотам `panel-${id}`.
 - Состояние аккордеона своё у каждого экземпляра `CommonAccordion`. Имена пунктов уникальны внутри одного аккордеона.
 
 ---

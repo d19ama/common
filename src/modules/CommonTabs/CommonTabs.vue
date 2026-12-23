@@ -1,7 +1,7 @@
 <script lang="ts" setup generic="T extends string = string">
 import {
-  ref,
-  watch,
+  computed,
+  useAttrs,
 } from 'vue';
 import type {
   CommonTabsEmits,
@@ -10,38 +10,165 @@ import type {
   CommonTabsSlots,
 } from './types';
 import type { HTMLElementClass } from '@/types';
+import { useComponentId } from '@/common/composables';
 
-const props = defineProps<CommonTabsProps<T>>();
+defineOptions({
+  inheritAttrs: false,
+});
+
+const props = withDefaults(defineProps<Omit<CommonTabsProps<T>, 'tabs'>>(), {
+  label: '',
+});
 
 const emit = defineEmits<CommonTabsEmits<T>>();
 
-defineSlots<CommonTabsSlots>();
+const slots = defineSlots<CommonTabsSlots>();
 
-const _tabs = ref<CommonTabsItem<T>[]>([
-  ...props.tabs,
-]);
+const tabs = defineModel<CommonTabsItem<T>[]>('tabs', {
+  required: true,
+});
 
-watch(
-  () => props.tabs,
-  (newVal) => {
-    _tabs.value = [
-      ...newVal,
-    ];
-  },
-  {
-    deep: true,
-  },
-);
+const attrs = useAttrs();
+
+// Идентификаторы вкладок и панелей должны совпасть на сервере и после гидратации.
+const baseId = useComponentId('common-tabs');
+
+const selectedId = computed<T | undefined>(() => {
+  const marked = tabs.value.find((tab) => {
+    return tab.active;
+  });
+
+  if (marked) {
+    return marked.id;
+  }
+
+  if (props.activeTab) {
+    return props.activeTab.id;
+  }
+
+  return undefined;
+});
+
+const firstEnabledId = computed<T | undefined>(() => {
+  return tabs.value.find((tab) => {
+    return !tab.disabled;
+  })?.id;
+});
+
+const firstEndAlignedId = computed<T | undefined>(() => {
+  return tabs.value.find((tab) => {
+    return tab.align === 'right';
+  })?.id;
+});
+
+const hasPanelSlots = computed<boolean>(() => {
+  return tabs.value.some((tab) => {
+    return Boolean(slots[`panel-${tab.id}`]);
+  });
+});
+
+const tablistLabel = computed<string | undefined>(() => {
+  if (props.label) {
+    return props.label;
+  }
+
+  const hostLabel = attrs['aria-label'];
+
+  if (typeof hostLabel === 'string' && hostLabel) {
+    return hostLabel;
+  }
+
+  return undefined;
+});
+
+const tablistLabelledBy = computed<string | undefined>(() => {
+  const labelledBy = attrs['aria-labelledby'];
+
+  if (typeof labelledBy === 'string' && labelledBy) {
+    return labelledBy;
+  }
+
+  return undefined;
+});
+
+const rootAttrs = computed<Record<string, unknown>>(() => {
+  const rest: Record<string, unknown> = {
+    ...attrs,
+  };
+
+  delete rest['aria-label'];
+  delete rest['aria-labelledby'];
+
+  return rest;
+});
+
+function tabDomId(index: number): string {
+  return `${baseId}-tab-${index}`;
+}
+
+function panelDomId(tab: CommonTabsItem<T>, index: number): string {
+  if (tab.panelId) {
+    return tab.panelId;
+  }
+
+  return `${baseId}-panel-${index}`;
+}
+
+function isSelected(tab: CommonTabsItem<T>): boolean {
+  return selectedId.value === tab.id;
+}
+
+function tabIndex(tab: CommonTabsItem<T>): 0 | -1 {
+  if (tab.disabled) {
+    return -1;
+  }
+
+  if (selectedId.value !== undefined) {
+    return isSelected(tab)
+      ? 0
+      : -1;
+  }
+
+  return tab.id === firstEnabledId.value
+    ? 0
+    : -1;
+}
+
+function tabControls(tab: CommonTabsItem<T>, index: number): string | undefined {
+  if (hasPanelSlots.value || tab.panelId) {
+    return panelDomId(tab, index);
+  }
+
+  return undefined;
+}
 
 function labelClass(tab: CommonTabsItem<T>): HTMLElementClass {
   return {
-    'common-tabs__label--active': tab.active,
+    'common-tabs__label--active': isSelected(tab),
     'common-tabs__label--disabled': !!tab.disabled,
+    'common-tabs__label--align-end': tab.id === firstEndAlignedId.value,
   };
 }
 
-function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
-  _tabs.value = props.tabs.map((item: CommonTabsItem<T>) => {
+function selectTab(tabId: T): void {
+  const current = tabs.value.find((item) => {
+    return item.id === tabId;
+  });
+
+  if (!current || current.disabled) {
+    return;
+  }
+
+  const alreadySingleActive = current.active
+    && tabs.value.filter((item) => {
+      return item.active;
+    }).length === 1;
+
+  if (alreadySingleActive) {
+    return;
+  }
+
+  tabs.value = tabs.value.map((item) => {
     return {
       ...item,
       active: item.id === tabId,
@@ -49,17 +176,113 @@ function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
   });
   emit('change:tab', tabId);
 }
+
+function enabledTabs(root: HTMLElement): HTMLButtonElement[] {
+  return Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)'));
+}
+
+function focusTab(root: HTMLElement, index: number): void {
+  const items = enabledTabs(root);
+
+  if (items.length === 0) {
+    return;
+  }
+
+  const nextIndex = (index + items.length) % items.length;
+  const next = items[nextIndex];
+
+  if (!next) {
+    return;
+  }
+
+  next.focus();
+
+  if (typeof next.scrollIntoView === 'function') {
+    next.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    });
+  }
+
+  const nextId = next.dataset.tabId as T | undefined;
+
+  if (nextId !== undefined) {
+    selectTab(nextId);
+  }
+}
+
+function onTabKeydown(event: KeyboardEvent): void {
+  const current = event.currentTarget;
+
+  if (!(current instanceof HTMLElement)) {
+    return;
+  }
+
+  const root = current.closest('.common-tabs');
+
+  if (!(root instanceof HTMLElement)) {
+    return;
+  }
+
+  const items = enabledTabs(root);
+  const currentIndex = items.indexOf(current as HTMLButtonElement);
+
+  if (currentIndex === -1) {
+    return;
+  }
+
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    focusTab(root, currentIndex + 1);
+    return;
+  }
+
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    focusTab(root, currentIndex - 1);
+    return;
+  }
+
+  if (event.key === 'Home') {
+    event.preventDefault();
+    focusTab(root, 0);
+    return;
+  }
+
+  if (event.key === 'End') {
+    event.preventDefault();
+    focusTab(root, items.length - 1);
+  }
+}
 </script>
 
 <template>
-  <div class="common-tabs">
-    <div class="common-tabs__header">
-      <div
-        v-for="tab in _tabs"
+  <div
+    class="common-tabs"
+    v-bind="rootAttrs"
+  >
+    <div
+      class="common-tabs__header"
+      role="tablist"
+      aria-orientation="horizontal"
+      :aria-label="tablistLabelledBy ? undefined : tablistLabel"
+      :aria-labelledby="tablistLabelledBy"
+    >
+      <button
+        v-for="(tab, index) in tabs"
+        :id="tabDomId(index)"
         :key="tab.id"
         class="common-tabs__label"
-        :class="labelClass(tab as CommonTabsItem<T>)"
-        @click="toggleTabs(tab.id as CommonTabsItem<T>['id'])"
+        :class="labelClass(tab)"
+        type="button"
+        role="tab"
+        :data-tab-id="tab.id"
+        :disabled="!!tab.disabled"
+        :tabindex="tabIndex(tab)"
+        :aria-selected="isSelected(tab)"
+        :aria-controls="tabControls(tab, index)"
+        @click="selectTab(tab.id)"
+        @keydown="onTabKeydown"
       >
         <slot
           :name="`tab-${String(tab.id)}`"
@@ -67,6 +290,27 @@ function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
         >
           {{ tab.label }}
         </slot>
+      </button>
+    </div>
+    <div
+      v-if="hasPanelSlots"
+      class="common-tabs__panels"
+    >
+      <div
+        v-for="(tab, index) in tabs"
+        :id="panelDomId(tab, index)"
+        :key="tab.id"
+        class="common-tabs__panel"
+        role="tabpanel"
+        :aria-labelledby="tabDomId(index)"
+        :hidden="!isSelected(tab)"
+        :tabindex="isSelected(tab) ? 0 : undefined"
+      >
+        <slot
+          :id="tab.id"
+          :name="`panel-${String(tab.id)}`"
+          :text="tab.label"
+        />
       </div>
     </div>
   </div>
@@ -77,8 +321,8 @@ function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
 
 .common-tabs {
   display: flex;
+  flex-flow: column nowrap;
   overflow: hidden;
-  overflow-x: auto;
   z-index: 1;
 
   &__header {
@@ -86,7 +330,8 @@ function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
     flex-flow: row nowrap;
     align-items: flex-start;
     justify-content: flex-start;
-    flex: 1 1 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
     background: var(--common-tabs-header-bg);
 
     &:after {
@@ -103,26 +348,30 @@ function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
     display: block;
     flex-shrink: 0;
     position: relative;
+    margin: 0;
     padding: 1rem;
+    font-family: inherit;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4;
     color: var(--common-color-main);
     text-decoration: none;
-    transition: color .3s, opacity .3s;
+    transition: color var(--common-transition), opacity var(--common-transition);
     border: var(--common-tabs-label-border);
     border-bottom-color: var(--common-tabs-label-border-color-active);
     background: var(--common-tabs-label-bg);
     border-radius: var(--common-tabs-label-border-radius);
     user-select: none;
     cursor: pointer;
+    appearance: none;
 
-    &:first-child {
-      margin-left: 0;
+    &:focus-visible {
+      outline: 2px solid var(--common-color-ui-primary);
+      outline-offset: -2px;
     }
 
-    &:last-child {
-      margin-right: 0;
+    &--align-end {
+      margin-left: auto;
     }
 
     &--active {
@@ -133,10 +382,26 @@ function toggleTabs(tabId: CommonTabsItem<T>['id']): void {
       background: var(--common-tabs-label-bg-active);
     }
 
-    &--disabled {
+    &--disabled,
+    &:disabled {
       color: var(--common-color-ui-tertiary);
-      pointer-events: none;
+      cursor: not-allowed;
     }
+  }
+
+  &__panel {
+    padding-top: 1rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--common-color-ui-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common-tabs__label {
+    transition: none;
   }
 }
 </style>

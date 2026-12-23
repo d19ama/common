@@ -35,7 +35,7 @@
 | `CommonTooltip` | `CommonTooltip` |
 | `CommonTransition` | `CommonTransition` |
 
-`CommonTabsProps` наружу модуля не экспортируется.
+`CommonTabs` экспортирует типы `CommonTabsItem`, `CommonTabsProps`, `CommonTabsSlots`, `CommonTabsEmits`.
 
 ## Плагин
 

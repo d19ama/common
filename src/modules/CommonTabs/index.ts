@@ -6,4 +6,5 @@ export type {
   CommonTabsItem,
   CommonTabsSlots,
   CommonTabsEmits,
+  CommonTabsProps,
 } from './types';
