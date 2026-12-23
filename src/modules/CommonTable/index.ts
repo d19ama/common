@@ -5,5 +5,6 @@ export type {
   CommonTableHeader,
   CommonTableProps,
   CommonTableHeaderWidth,
+  CommonTableHeaderScope,
   CommonTableSlots,
 } from './types';

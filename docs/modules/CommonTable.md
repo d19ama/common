@@ -6,7 +6,7 @@
 
 `CommonTable`.
 
-Типы: `CommonTableProps`, `CommonTableHeader`, `CommonTableRow`, `CommonTableHeaderWidth`, `CommonTableSlots`. Компонент generic по типу строки `T`.
+Типы: `CommonTableProps`, `CommonTableHeader`, `CommonTableRow`, `CommonTableHeaderWidth`, `CommonTableHeaderScope`, `CommonTableSlots`. Компонент generic по типу строки `T`.
 
 ## Модель
 
@@ -18,9 +18,10 @@
 |---|---|---|
 | `headers` | `[]` | Колонки. В типе поле обязательное, значение по умолчанию — пустой массив |
 | `rows` | `[]` | Строки |
-| `hideHeader` | `false` | Скрыть шапку |
+| `hideHeader` | `false` | Скрыть шапку визуально. `thead` остаётся в разметке и в дереве доступности |
+| `caption` | `''` | Подпись таблицы. Слот `caption` важнее пропа |
 
-`CommonTableHeader<T>`: `id`, `name` (`keyof T`), `label`, необязательный `width`. Ширина — строка с суффиксом `px` или `%`.
+`CommonTableHeader<T>`: `id`, `name` (`keyof T`), `label`, необязательный `width`, необязательный `scope`. Ширина — строка с суффиксом `px` или `%`. `scope` — `'col'` или `'row'`. Без поля колонка ведёт себя как `'col'`. При `'row'` ячейки тела этой колонки рисуются как `<th scope="row">`.
 
 `CommonTableRow<T>`: `id`, `data: T`.
 
@@ -28,11 +29,39 @@
 
 | Имя | Scope |
 |---|---|
+| `caption` | нет |
+| `empty` | нет |
 | `th-${String(header.name)}` | `{ data: CommonTableHeader<T> }` |
 | `td-${String(header.name)}` | `{ data: T }` |
 
-Имя слота строится от `name` колонки (`keyof T`), не от `id`. `id` используется как `:key` ячейки. Пустой слот шапки показывает `label`, пустой слот ячейки — `row.data[name]`.
+Имя слота ячейки строится от `name` колонки (`keyof T`), не от `id`. `id` используется как `:key` ячейки. Пустой слот шапки показывает `label`, пустой слот ячейки — `row.data[name]`. Слот `empty` показывается, когда `rows` пуст.
+
+## Поведение
+
+Корень — обёртка `.common-table` с горизонтальной прокруткой. Внутри нативный `<table>`: `caption`, `colgroup`, `thead`, `tbody`. У заголовков колонок стоит `scope="col"`.
+
+`inheritAttrs: false`. `class` и `style` остаются на обёртке. Остальные атрибуты, включая `id`, `aria-label` и `aria-labelledby`, попадают на `<table>`.
+
+Имя таблицы задаёт `caption`, слот `caption` или `aria-label` / `aria-labelledby` с хоста. Если имени нет, компонент ставит скрытую подпись «Таблица». Обёртка получает `tabindex="0"`, чтобы широкую таблицу можно было прокрутить с клавиатуры. Имя обёртки берётся из той же подписи или из `aria-*` хоста.
+
+При `hideHeader` шапка визуально скрыта, но `<th scope="col">` остаются: скринридер по-прежнему связывает ячейку с колонкой.
+
+Если хотя бы у одной колонки задан `width`, у таблицы `table-layout: fixed`. Ширина пишется на `<col>` и на ячейки колонки.
+
+Длинный текст в ячейке переносится. Фокус обёртки виден контуром.
 
 ## Файлы
 
-`CommonTable.vue`, `types.ts`.
+| Файл | Ответственность |
+|---|---|
+| `CommonTable.vue` | Разметка таблицы, подпись, шапка, прокрутка |
+| `types.ts` | Пропсы, заголовок, строка и слоты |
+
+## Ловушки
+
+- `id` колонки и `id` строки должны быть уникальны: это ключи `v-for`.
+- Две колонки с одним `name` делят слоты `th-${name}` и `td-${name}`.
+- Слот ячейки читают как `#td-one="{ data }"`. Поле аргумента называется `data`.
+- `hideHeader` оставляет `thead` в DOM и скрывает его визуально.
+- `id` и `aria-*` с хоста стоят на `<table>`. `class` и `style` стоят на обёртке.
+- Компонент рисует простую таблицу данных: колонки из `headers`, строки из `rows`.
