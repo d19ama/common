@@ -1,7 +1,6 @@
 /**
- * Простой кеш изображений на основе Map
- * Хранит промисы загрузки, чтобы не грузить одно и то же изображение дважды
- * Браузер сам кеширует изображения на уровне HTTP
+ * Кеш промисов предзагрузки: повторный адрес не создаёт второй запрос из этого класса.
+ * HTTP-кеш браузера при этом остаётся своим.
  */
 class ImagePreloader {
   private cache: Map<string, Promise<void>> = new Map();
@@ -28,12 +27,19 @@ class ImagePreloader {
       img.src = src;
     });
 
+    // Отказ не держим в кеше: иначе повтор с тем же адресом сразу падает без новой попытки.
+    void promise.catch(() => {
+      if (this.cache.get(src) === promise) {
+        this.cache.delete(src);
+      }
+    });
+
     this.cache.set(src, promise);
     return promise;
   }
 
   /**
-   * Проверяет, загружено ли изображение
+   * Адрес уже есть в кеше промисов, в том числе после успешной загрузки
    */
   isLoading(src: string): boolean {
     return this.cache.has(src);

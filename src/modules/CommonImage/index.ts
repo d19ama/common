@@ -5,6 +5,11 @@ export type {
   CommonImageSlots,
   CommonImageEmits,
   CommonImageObjectFit,
+  CommonImageLoading,
+  CommonImageDecoding,
+  CommonImageFetchPriority,
+  CommonImageCrossOrigin,
+  CommonImageReferrerPolicy,
 } from './types';
 
 export { imagePreloader } from './utils';

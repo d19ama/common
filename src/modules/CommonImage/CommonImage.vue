@@ -1,6 +1,8 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import {
   computed,
+  nextTick,
+  onMounted,
   ref,
   watch,
 } from 'vue';
@@ -9,7 +11,6 @@ import type {
   CommonImageProps,
   CommonImageSlots,
 } from './types';
-import { imagePreloader } from './utils';
 import type { HTMLElementClass } from '@/types';
 import { CommonSpinner } from '@/modules/CommonSpinner';
 
@@ -23,8 +24,16 @@ const emit = defineEmits<CommonImageEmits>();
 
 defineSlots<CommonImageSlots>();
 
-const loading = ref<boolean>(true);
+const imageElement = ref<HTMLImageElement | null>(null);
+const loading = ref<boolean>(false);
 const error = ref<boolean>(false);
+
+let requestId = 0;
+let settled = false;
+
+const hasSource = computed<boolean>(() => {
+  return Boolean(props.src || props.srcset);
+});
 
 const elementClass = computed<HTMLElementClass>(() => {
   return {
@@ -32,57 +41,110 @@ const elementClass = computed<HTMLElementClass>(() => {
   };
 });
 
-const style = computed<string>(() => {
+const imageStyle = computed<string>(() => {
   return `object-fit: ${props.objectFit}`;
 });
 
-function loadImage(): void {
-  if (!props.src) {
+function finishLoad(currentRequestId: number): void {
+  if (currentRequestId !== requestId || settled) {
+    return;
+  }
+
+  settled = true;
+  loading.value = false;
+  error.value = false;
+  emit('load');
+}
+
+function finishError(currentRequestId: number): void {
+  if (currentRequestId !== requestId || settled) {
+    return;
+  }
+
+  settled = true;
+  loading.value = false;
+  error.value = true;
+  emit('error');
+}
+
+function onLoad(): void {
+  finishLoad(requestId);
+}
+
+function onError(): void {
+  finishError(requestId);
+}
+
+function syncFromElement(currentRequestId: number): void {
+  if (currentRequestId !== requestId || settled) {
+    return;
+  }
+
+  const image = imageElement.value;
+
+  if (!image || !hasSource.value) {
     loading.value = false;
     return;
   }
 
-  // На сервере нет доступа к Image API — считаем изображение отрисованным,
-  // фактическая предзагрузка и обработка ошибок произойдёт на клиенте.
-  if (typeof window === 'undefined') {
+  // Картинка из кеша может завершиться до того, как Vue повесит load/error.
+  if (!image.complete) {
+    loading.value = true;
+    return;
+  }
+
+  if (image.naturalWidth > 0 || image.naturalHeight > 0) {
+    finishLoad(currentRequestId);
+    return;
+  }
+
+  // complete без размера: событие error могло пройти до подписки.
+  finishError(currentRequestId);
+}
+
+async function syncFromElementAfterRender(currentRequestId: number): Promise<void> {
+  await nextTick();
+  syncFromElement(currentRequestId);
+}
+
+function startRequest(): void {
+  requestId += 1;
+  settled = false;
+  error.value = false;
+
+  if (!hasSource.value) {
     loading.value = false;
     return;
   }
 
   loading.value = true;
-  error.value = false;
-
-  imagePreloader
-    .preload(props.src)
-    .then(() => {
-      loading.value = false;
-      error.value = false;
-      emit('load');
-    })
-    .catch(() => {
-      loading.value = false;
-      error.value = true;
-      emit('error');
-    });
+  void syncFromElementAfterRender(requestId);
 }
 
-watch(
-  () => props.src,
-  () => loadImage(),
-  {
-    immediate: true,
-  },
-);
+watch(() => [
+  props.src,
+  props.srcset,
+], () => startRequest());
+
+onMounted(() => {
+  if (!hasSource.value) {
+    return;
+  }
+
+  syncFromElement(requestId);
+});
 </script>
 
 <template>
   <div
     class="common-image"
     :class="elementClass"
+    :aria-busy="loading ? 'true' : undefined"
   >
     <CommonSpinner
       v-if="loading"
       class="common-image__spinner"
+      aria-hidden="true"
     />
     <template v-if="error">
       <slot name="no-image">
@@ -90,11 +152,23 @@ watch(
       </slot>
     </template>
     <img
-      v-else
-      :src="props.src"
+      v-else-if="hasSource"
+      ref="imageElement"
+      :src="props.src || undefined"
+      :srcset="props.srcset"
+      :sizes="props.sizes"
       :alt="props.alt"
-      :style
+      :loading="props.loading"
+      :decoding="props.decoding"
+      :width="props.width"
+      :height="props.height"
+      :fetchpriority="props.fetchPriority"
+      :crossorigin="props.crossorigin"
+      :referrerpolicy="props.referrerPolicy"
+      :style="imageStyle"
       class="common-image__img"
+      @load="onLoad"
+      @error="onError"
     >
   </div>
 </template>

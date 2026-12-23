@@ -15,6 +15,7 @@
 | `src/modules/CommonButton/__tests__/CommonButton.test.ts` | Тег, `click`, `disabled`, `loading`, ссылка, `download`, `RouterLink`, `aria-label` |
 | `src/modules/CommonTag/__tests__/CommonTag.test.ts` | Текст, `click`, `remove:tag` |
 | `src/modules/CommonAvatar/__tests__/CommonAvatar.test.ts` | Инициалы и картинка |
+| `src/modules/CommonImage/__tests__/CommonImage.test.ts` | `src`/`alt`, пустой адрес, нативные атрибуты, `load`/`error`, слот `no-image`, кеш `imagePreloader` |
 | `src/modules/CommonPagination/__tests__/CommonPagination.test.ts` | Страницы, `v-model:page`, `disabled` |
 | `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля |
 | `src/modules/CommonCheckbox/__tests__/CommonCheckbox.test.ts` | Подпись, `v-model:checked`, `required`, `disabled`, `indeterminate`, раздельные `id` при общем `name` |

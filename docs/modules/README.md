@@ -12,7 +12,7 @@
 | `CommonCombobox` | [CommonCombobox.md](CommonCombobox.md) | Поле с поиском по списку |
 | `CommonDatePicker` | [CommonDatePicker.md](CommonDatePicker.md) | Дата |
 | `CommonDivider` | [CommonDivider.md](CommonDivider.md) | Линия-разделитель |
-| `CommonImage` | [CommonImage.md](CommonImage.md) | Картинка с предзагрузкой |
+| `CommonImage` | [CommonImage.md](CommonImage.md) | Картинка |
 | `CommonInput` | [CommonInput.md](CommonInput.md) | Текстовое поле и маска |
 | `CommonInputFile` | [CommonInputFile.md](CommonInputFile.md) | Файл |
 | `CommonLineClamp` | [CommonLineClamp.md](CommonLineClamp.md) | Обрезка строк |

@@ -30,6 +30,29 @@ const meta = {
         'none',
       ] satisfies CommonImageObjectFit[],
     },
+    loading: {
+      control: 'select',
+      options: [
+        'eager',
+        'lazy',
+      ],
+    },
+    decoding: {
+      control: 'select',
+      options: [
+        'sync',
+        'async',
+        'auto',
+      ],
+    },
+    fetchPriority: {
+      control: 'select',
+      options: [
+        'high',
+        'low',
+        'auto',
+      ],
+    },
   },
   args: {
     flat: false,
