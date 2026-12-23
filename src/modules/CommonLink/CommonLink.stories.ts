@@ -4,6 +4,7 @@ import type {
 } from '@storybook/vue3-vite';
 import {
   CommonLink,
+  type CommonLinkBlank,
   type CommonLinkTheme,
 } from './';
 
@@ -30,6 +31,13 @@ const meta = {
         'transparent',
       ] satisfies CommonLinkTheme[],
     },
+    target: {
+      control: 'select',
+      options: [
+        '_blank',
+        '_self',
+      ] satisfies CommonLinkBlank[],
+    },
   },
   args: {
     theme: 'primary',
@@ -43,7 +51,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {},
+  args: {
+    to: '/source',
+    text: 'link to source',
+  },
   render(args) {
     return {
       components: {
@@ -57,6 +68,30 @@ export const Default: Story = {
       template: `
         <CommonLink v-bind="args">
           {{ args.text || 'link to source' }}
+        </CommonLink>
+      `,
+    };
+  },
+};
+
+export const External: Story = {
+  args: {
+    to: 'https://example.com',
+    text: 'external link',
+  },
+  render(args) {
+    return {
+      components: {
+        CommonLink,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <CommonLink v-bind="args">
+          {{ args.text || 'external link' }}
         </CommonLink>
       `,
     };

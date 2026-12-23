@@ -3,7 +3,9 @@ import {
   computed,
   resolveComponent,
 } from 'vue';
+import type { RouteLocationRaw } from 'vue-router';
 import type {
+  CommonLinkBlank,
   CommonLinkProps,
   CommonLinkSlots,
 } from './types';
@@ -27,30 +29,110 @@ defineSlots<CommonLinkSlots>();
 
 const RouterLink = resolveComponent('RouterLink');
 
+const URL_SCHEME_PATTERN = /^[a-z][a-z\d+.-]*:/i;
+const DANGEROUS_SCHEME_PATTERN = /^(javascript|data|vbscript):/i;
+const WEB_URL_PATTERN = /^(https?:)?\/\//i;
+
+function getLinkToString(to: RouteLocationRaw): string | undefined {
+  if (typeof to !== 'string') {
+    return undefined;
+  }
+
+  return to.trim();
+}
+
+function isDangerousHref(value: string): boolean {
+  return DANGEROUS_SCHEME_PATTERN.test(value);
+}
+
+function isNativeHref(value: string): boolean {
+  if (!value || isDangerousHref(value)) {
+    return false;
+  }
+
+  return URL_SCHEME_PATTERN.test(value) || value.startsWith('//');
+}
+
+function isWebUrl(value: string): boolean {
+  return WEB_URL_PATTERN.test(value);
+}
+
+const linkToString = computed<string | undefined>(() => {
+  return getLinkToString(props.to);
+});
+
+const isDangerousLink = computed<boolean>(() => {
+  return linkToString.value !== undefined
+    && isDangerousHref(linkToString.value);
+});
+
+const nativeHref = computed<string | undefined>(() => {
+  const value = linkToString.value;
+
+  if (value === undefined || !isNativeHref(value)) {
+    return undefined;
+  }
+
+  return value;
+});
+
+const isAnchor = computed<boolean>(() => {
+  return nativeHref.value !== undefined || isDangerousLink.value;
+});
+
+const linkTarget = computed<CommonLinkBlank | undefined>(() => {
+  if (props.target !== undefined) {
+    return props.target;
+  }
+
+  if (nativeHref.value !== undefined && isWebUrl(nativeHref.value)) {
+    return '_blank';
+  }
+
+  return undefined;
+});
+
+const linkRel = computed<string | undefined>(() => {
+  if (props.rel !== undefined) {
+    return props.rel;
+  }
+
+  if (linkTarget.value === '_blank') {
+    return 'noopener noreferrer';
+  }
+
+  return undefined;
+});
+
 const elementClass = computed<HTMLElementClass>(() => {
   return [
     'common-link',
     `common-link--theme-${props.theme}`,
     {
-      'common-link--underline': props.underline && !props.lineThrough,
-      'common-link--line-through': !props.underline && props.lineThrough,
+      'common-link--underline': props.underline,
+      'common-link--line-through': props.lineThrough,
     },
   ];
 });
 
-const isExternalLink = computed<boolean>(() => {
-  return typeof props.to === 'string'
-    && props.to.startsWith('http');
-});
+function onClick(event: MouseEvent): void {
+  if (!props.prevent) {
+    return;
+  }
+
+  event.preventDefault();
+}
 </script>
 
 <template>
   <a
-    v-if="isExternalLink"
+    v-if="isAnchor"
     v-bind="$attrs"
     :class="elementClass"
-    :href="props.to as string"
-    target="_blank"
+    :href="nativeHref"
+    :target="linkTarget"
+    :rel="linkRel"
+    @click="onClick"
   >
     <slot>
       {{ props.text }}
@@ -58,8 +140,12 @@ const isExternalLink = computed<boolean>(() => {
   </a>
   <RouterLink
     v-else
+    v-bind="$attrs"
     :class="elementClass"
     :to="props.to"
+    :target="linkTarget"
+    :rel="linkRel"
+    @click="onClick"
   >
     <slot>
       {{ props.text }}
@@ -68,29 +154,28 @@ const isExternalLink = computed<boolean>(() => {
 </template>
 
 <style lang="scss">
-// RESET
-a {
-  background-color: transparent;
-}
-
-// COMPONENT STYLES
 .common-link {
+  background-color: transparent;
   color: var(--common-color-black);
+  text-decoration-line: none;
   transition: color var(--common-transition);
 
-  &:visited,
-  &:focus,
-  &:active {
-    outline: 0 none;
+  &:focus-visible {
+    outline: 2px solid var(--common-color-ui-primary);
+    outline-offset: 2px;
   }
 
   // STYLES
-  &--underline {
-    text-decoration: underline;
+  &.common-link--underline {
+    text-decoration-line: underline;
   }
 
-  &--line-through {
-    text-decoration: line-through;
+  &.common-link--line-through {
+    text-decoration-line: line-through;
+  }
+
+  &.common-link--underline.common-link--line-through {
+    text-decoration-line: underline line-through;
   }
 
   // THEMES

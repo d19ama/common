@@ -51,7 +51,7 @@ import '@d19ama/common/common.css';
 - `CommonTabs` рисует ряд подписей. Панели контента у него нет.
 - Состояние аккордеона своё у каждого экземпляра. Имя пункта уникально внутри одного аккордеона.
 - Модалки складываются в общий список. В DOM остаётся верхняя (`isActive`).
-- `CommonLink` на строку `to`, которая начинается с `http`, рендерит `<a target="_blank">`. Иначе рендерит `RouterLink`, компонент должен быть зарегистрирован в приложении.
+- `CommonLink` на строку `to` со схемой URL или с `//` рендерит `<a>`. Внешний `http(s)` по умолчанию открывается с `target="_blank"` и `rel="noopener noreferrer"`. Иначе рендерит `RouterLink`, компонент должен быть зарегистрирован в приложении.
 - `CommonButton` с `to` или `tag="RouterLink"` тоже рендерит `RouterLink`. С `href` или `tag="a"` рендерит `<a>`.
 - Локальный `src/main.ts` подставляет `RouterLinkStub`.
 - `formatPrice` помечен `@deprecated`, замена — `format.currency`.

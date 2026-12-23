@@ -3,6 +3,8 @@ import type { CommonGlobalPropTheme } from '@/types';
 
 export type CommonLinkTheme = CommonGlobalPropTheme;
 
+export type CommonLinkBlank = '_blank' | '_self';
+
 export type CommonLinkProps = {
   to?: RouteLocationRaw;
   text?: string;
@@ -10,6 +12,8 @@ export type CommonLinkProps = {
   underline?: boolean;
   lineThrough?: boolean;
   theme?: CommonLinkTheme;
+  target?: CommonLinkBlank;
+  rel?: string;
 };
 
 export type CommonLinkSlots = {

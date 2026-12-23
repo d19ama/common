@@ -24,6 +24,7 @@
 | `src/modules/CommonCheckbox/__tests__/CommonCheckbox.test.ts` | Подпись, `v-model:checked`, `required`, `disabled`, `indeterminate`, раздельные `id` при общем `name` |
 | `src/modules/CommonDatePicker/__tests__/CommonDatePicker.test.ts` | Подпись, `disabled`, `aria-invalid`, русская локаль, ввод даты с клавиатуры |
 | `src/modules/CommonLineClamp/__tests__/CommonLineClamp.test.ts` | Слот, нормализация `lines`, `expandable`, `aria-expanded` |
+| `src/modules/CommonLink/__tests__/CommonLink.test.ts` | `RouterLink`, внешний адрес, `mailto`, опасная схема, `rel`, `prevent`, атрибуты |
 
 `tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.
 
