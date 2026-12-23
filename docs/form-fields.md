@@ -23,6 +23,8 @@
 
 У части модулей строки по умолчанию пустые (`hint`, `label`, `errorText`, `placeholder`). Исключения записаны на странице модуля: у файла плейсхолдер `'...'`, у textarea `maxLength` 999.
 
+`CommonInput`, `CommonTextarea` и `CommonInputFile` передают в базу `id` поля: подпись становится `<label for>`, ошибка и подсказка получают `id` для `aria-describedby`. У `CommonSelect`, `CommonCombobox` и `CommonDatePicker` подпись пока остаётся `div`.
+
 ## Поля SelectBase
 
 Их добавляют `CommonSelect` и `CommonCombobox` вместе с полями InputBase.

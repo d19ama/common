@@ -18,12 +18,15 @@
 
 | Проп | По умолчанию | Смысл |
 |---|---|---|
-| `name` | — | Имя поля |
+| `id` | `useComponentId('common-textarea')` | `id` поля и `for` подписи |
+| `name` | значение `id` | Имя поля |
 | `resize` | `false` | Разрешить ресайз |
-| `enableCounter` | `true` | Счётчик длины |
-| `maxLength` | `999` | Лимит, одновременно поле `InputBase` |
+| `enableCounter` | `true` | Счётчик `длина / maxLength` |
+| `maxLength` | `999` | Лимит, одновременно нативный `maxlength` |
+| `rows` | `10` | Нативный `rows` |
+| `autocomplete` | — | Нативный `autocomplete`, если хост его задал |
 | `hint`, `label`, `errorText`, `placeholder` | `''` | Тексты |
-| `required`, `disabled` | `false` | Состояние |
+| `required`, `disabled` | `false` | Уходят на нативный `textarea` |
 | `size` | `md` | Размер |
 
 ## События
@@ -34,6 +37,17 @@
 
 Слоты `InputBase`: `hint`, `label`, `error`, `default`.
 
+## Поведение
+
+Подпись связана с полем через `label for`. Пустые `id` и `name` заполняет `useComponentId`. `disabled` и `required` стоят на `textarea`. При ошибке появляется `aria-invalid="true"`. Подсказка, ошибка и счётчик связаны через `aria-describedby`.
+
+Кольцо фокуса рисует `:focus-visible`. Счётчик виден, пока `enableCounter` истинно, в том числе при пустом значении.
+
+## Ловушки
+
+- `v-model` без аргумента `value` модель не заполняет: имя модели — `value`, и она обязательная.
+- `maxLength` по умолчанию 999, не 50 как внутренний запас `InputBase`.
+
 ## Файлы
 
-`CommonTextarea.vue`, `types.ts`.
+`CommonTextarea.vue`, `types.ts`. Тест: `src/modules/CommonTextarea/__tests__/CommonTextarea.test.ts`.

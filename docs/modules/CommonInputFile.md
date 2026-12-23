@@ -18,30 +18,48 @@
 
 | Проп | По умолчанию | Смысл |
 |---|---|---|
-| `name` | имя экземпляра | Имя поля |
+| `id` | `useComponentId('common-input-file')` | `id` инпута и `for` подписи |
+| `name` | значение `id` | Имя поля |
 | `type` | `'base64'` | `base64` шлёт `update:base64`, `file` шлёт `update:file` |
-| `multiple` | `false` | Атрибут `multiple`. В обработчике берётся первый файл из списка |
-| `acceptType` | `'image'` | `image` → `.jpg, .jpeg, .png, .gif, .svg`. `json` → `application/json` |
-| `acceptSize` | `1048576` | Лимит размера в байтах, 1 МиБ. Это не `COMMON_MAX_FILE_SIZE` (50 МиБ у валидатора `fileSize`) |
+| `multiple` | `false` | Нативный `multiple`. Старые события по-прежнему отдают первый файл, полный список уходит в `update:files` и `update:base64s` |
+| `accept` | — | Нативный `accept`. Если задан, перекрывает `acceptType` |
+| `acceptType` | `'image'` | `image` → `image/jpeg,image/png,image/gif,image/svg+xml,.jpg,.jpeg,.png,.gif,.svg`. `json` → `application/json,.json` |
+| `acceptSize` | `1048576` | Лимит размера в байтах, 1 МиБ. Если хотя бы один выбранный файл больше лимита, события не уходят. Это не `COMMON_MAX_FILE_SIZE` (50 МиБ у валидатора `fileSize`) |
 | `buttonText` | `'Загрузить'` | Подпись кнопки |
 | `placeholder` | `'...'` | Текст, пока файл не выбран |
 | `hint`, `label`, `errorText` | `''` | Тексты поля |
-| `required` | `false` | Обязательность |
+| `disabled`, `required` | `false` | Уходят на нативный инпут |
 | `size` | `md` | Размер |
 
 ## События
 
 | Событие | Когда |
 |---|---|
-| `update:base64` | `type === 'base64'`, payload — data URL строкой |
-| `update:file` | `type === 'file'`, payload — `File` |
+| `update:base64` | `type === 'base64'`, payload — data URL первого файла |
+| `update:file` | `type === 'file'`, payload — первый `File` |
+| `update:base64s` | `multiple` и `type === 'base64'`, payload — data URL всех выбранных файлов |
+| `update:files` | `multiple` и `type === 'file'`, payload — все выбранные `File` |
 
-Если `validation.$invalid`, событие не эмитится. Для `base64` имя файла в состояние `currentFile` не записывается: в подписи остаётся плейсхолдер. Для `type === 'file'` имя берётся из файла.
+Если `validation.$invalid` или хотя бы один файл больше `acceptSize`, события не эмитятся. Имена выбранных файлов показываются через запятую и для `base64`, и для `file`. Если `acceptSize` превышен и своего `errorText` нет, поле показывает «Размер файла превышает допустимый».
 
 ## Слоты
 
-`InputBase`, плюс `button` и `file` со scope `{ file?: File }`.
+`InputBase`, плюс `button` и `file` со scope `{ file?: File, files?: File[] }`. `file` — первый выбранный файл, `files` — весь список.
+
+## Поведение
+
+Нативный `<input type="file">` лежит поверх поля с `opacity: 0`, остаётся в обходе с клавиатуры и открывает диалог по Enter и Space. Подпись связана через `label for`. Пустые `id` и `name` заполняет `useComponentId`.
+
+`disabled` и `required` стоят на инпуте. При ошибке на инпуте появляется `aria-invalid="true"`. Кольцо фокуса рисует `:focus-visible` у кнопки и плейсхолдера.
+
+`accept` только подсказывает диалогу список типов. Проверку расширения компонент не делает: её задаёт хост или валидатор `fileFormat`.
+
+## Ловушки
+
+- `update:file` и `update:base64` всегда отдают первый файл, даже при `multiple`. Полный список слушай в `update:files` и `update:base64s`.
+- Повторный выбор того же файла не вызывает `change`, пока значение инпута не сброшено.
+- `acceptType` знает только `image` и `json`. Другой набор передай в `accept`.
 
 ## Файлы
 
-`CommonInputFile.vue`, `types.ts`.
+`CommonInputFile.vue`, `types.ts`. Тест: `src/modules/CommonInputFile/__tests__/CommonInputFile.test.ts`.

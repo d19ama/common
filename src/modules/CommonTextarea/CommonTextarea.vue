@@ -1,17 +1,12 @@
 <script lang="ts" setup>
-import {
-  type ComponentInternalInstance,
-  computed,
-  getCurrentInstance,
-  ref,
-} from 'vue';
+import { computed } from 'vue';
 import type {
   CommonTextareaEmits,
   CommonTextareaProps,
   CommonTextareaSlots,
 } from './types';
 import type { HTMLElementClass } from '@/types';
-import { componentNameByInstance } from '@/helpers/component-name';
+import { useComponentId } from '@/common/composables';
 import { InputBase } from '@/common/components/InputBase';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
@@ -26,6 +21,7 @@ const props = withDefaults(defineProps<CommonTextareaProps>(), {
   placeholder: '',
   maxLength: 999,
   enableCounter: true,
+  rows: 10,
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
 });
 
@@ -37,10 +33,16 @@ const value = defineModel<string>('value', {
   required: true,
 });
 
-const instance: ComponentInternalInstance | null = getCurrentInstance();
+// Стабильный id для SSR: случайное имя ломает гидратацию и связь label/for.
+const generatedId = useComponentId('common-textarea');
 
-const error = ref<boolean>(false);
-const focus = ref<boolean>(false);
+const fieldId = computed<string>(() => {
+  return props.id || generatedId;
+});
+
+const name = computed<string>(() => {
+  return props.name || fieldId.value;
+});
 
 const elementClass = computed<HTMLElementClass>(() => {
   return [
@@ -51,16 +53,37 @@ const elementClass = computed<HTMLElementClass>(() => {
   ];
 });
 
-const name = computed<string>(() => {
-  return props.name || componentNameByInstance(instance);
-});
-
 const counter = computed<number>(() => {
   return value.value.length;
 });
 
 const hasCounter = computed<boolean>(() => {
-  return props.enableCounter && counter.value > 0;
+  return props.enableCounter;
+});
+
+const counterId = computed<string>(() => {
+  return `${fieldId.value}-counter`;
+});
+
+const isInvalid = computed<boolean>(() => {
+  if (props.error !== null) {
+    return props.error;
+  }
+
+  return !!props.errorText || !!props.validation?.$error;
+});
+
+const describedBy = computed<string>(() => {
+  const ids = [
+    `${fieldId.value}-error`,
+    `${fieldId.value}-hint`,
+  ];
+
+  if (hasCounter.value) {
+    ids.push(counterId.value);
+  }
+
+  return ids.join(' ');
 });
 
 function onInput(): void {
@@ -72,24 +95,22 @@ function onChange(): void {
 }
 
 function onFocus(): void {
-  focus.value = true;
   emit('focus');
 }
 
 function onBlur(): void {
   validate();
-  focus.value = false;
   emit('blur');
 }
 
 function validate(): void {
   props.validation?.$touch();
-  error.value = !!props.validation?.$error;
 }
 </script>
 
 <template>
   <InputBase
+    :id="fieldId"
     class="common-textarea"
     :class="elementClass"
     :size="props.size"
@@ -101,6 +122,7 @@ function validate(): void {
     :error-text="props.errorText"
     :validation="props.validation"
     :placeholder="props.placeholder"
+    :max-length="props.maxLength"
   >
     <template
       v-if="$slots.label"
@@ -112,26 +134,31 @@ function validate(): void {
     <template #default>
       <div class="common-textarea__wrapper">
         <textarea
+          :id="fieldId"
           v-model="value"
-          cols="30"
-          rows="10"
+          :rows="props.rows"
           :name="name"
-          :maxLength="props.maxLength"
+          :maxlength="props.maxLength"
+          :autocomplete="props.autocomplete"
           class="common-textarea__field"
           :disabled="props.disabled"
+          :required="props.required"
           :placeholder="props.placeholder"
+          :aria-invalid="isInvalid ? true : undefined"
+          :aria-describedby="describedBy"
           @blur="onBlur"
           @focus="onFocus"
           @input="onInput"
           @change="onChange"
         />
+        <span
+          v-if="hasCounter"
+          :id="counterId"
+          class="common-textarea__counter"
+        >
+          {{ counter }} / {{ props.maxLength }}
+        </span>
       </div>
-      <span
-        v-if="hasCounter"
-        class="common-textarea__counter"
-      >
-        {{ counter }}
-      </span>
     </template>
 
     <template
@@ -171,24 +198,29 @@ function validate(): void {
     color: var(--common-color-main);
     background-color: transparent;
 
-    &:focus,
     &:hover {
       outline: 0 none;
     }
 
+    &:focus-visible {
+      outline: 2px solid var(--common-color-ui-primary);
+      outline-offset: 2px;
+    }
+
     &::placeholder {
       opacity: .5;
-      color: var(--common-color-main-main);
+      color: var(--common-color-main);
     }
   }
 
   &__counter {
-    width: 1rem;
     font-size: 0.5rem;
     position: absolute;
     right: 4px;
     bottom: 6px;
-    text-align: center;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--common-color-main);
   }
 
   // SIZES

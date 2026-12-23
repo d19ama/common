@@ -16,4 +16,4 @@
 | `fileSize(maxFileSize?)` | фабрика, по умолчанию `COMMON_MAX_FILE_SIZE` (50 МиБ) | Шаблон сообщения читает `$params.max`, а в параметрах лежит ключ `maxFileSize` |
 | `fileFormat(extensions)` | фабрика, список расширений без точки | Шаблон сообщения тот же, про размер, и читает `$params.max`. В параметрах лежит `extensions`. Проверка берёт расширение из конца строки имени |
 
-`fileSize` сравнивает `Number(value) < maxFileSize`. Лимит поля `CommonInputFile` (`acceptSize`, по умолчанию 1 МиБ) с этой константой не связан.
+`fileSize` сравнивает `Number(value) < maxFileSize`. Лимит поля `CommonInputFile` (`acceptSize`, по умолчанию 1 МиБ) с этой константой не связан. Поле само отсекает файл больше `acceptSize` и не шлёт событие.

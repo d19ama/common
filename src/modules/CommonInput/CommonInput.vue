@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import {
-  type ComponentInternalInstance,
   computed,
-  getCurrentInstance,
   onMounted,
   onUnmounted,
   ref,
@@ -19,7 +17,7 @@ import type {
   CommonInputSlots,
 } from './types';
 import { InputBase } from '@/common/components/InputBase';
-import { componentNameByInstance } from '@/helpers/component-name';
+import { useComponentId } from '@/common/composables';
 import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
@@ -78,20 +76,77 @@ const focus = ref<boolean>(false);
 const inputRef = ref<HTMLInputElement | null>(null);
 const maskRef = ref<InputMask<FactoryOpts> | undefined>(undefined);
 
-const instance: ComponentInternalInstance | null = getCurrentInstance();
+// Стабильный id для SSR: случайное имя ломает гидратацию и связь label/for.
+const generatedId = useComponentId('common-input');
+
+const fieldId = computed<string>(() => {
+  return props.id || generatedId;
+});
 
 const name = computed<string>(() => {
-  return props.name || componentNameByInstance(instance);
+  return props.name || fieldId.value;
 });
 
 const elementClass = computed<HTMLElementClass>(() => {
   return [
     `common-input--size-${props.size}`,
+    `common-input--position-${props.position}`,
   ];
 });
 
 const isNumberType = computed<boolean>(() => {
   return props.type === 'number';
+});
+
+const autocompleteValue = computed<string>(() => {
+  if (props.autocomplete !== undefined) {
+    return props.autocomplete;
+  }
+
+  if (props.type === 'email') {
+    return 'email';
+  }
+
+  if (props.type === 'tel') {
+    return 'tel';
+  }
+
+  if (props.type === 'password') {
+    return 'current-password';
+  }
+
+  return 'off';
+});
+
+const inputMode = computed<'email' | 'tel' | 'decimal' | undefined>(() => {
+  if (props.type === 'email') {
+    return 'email';
+  }
+
+  if (props.type === 'tel') {
+    return 'tel';
+  }
+
+  if (props.type === 'number') {
+    return 'decimal';
+  }
+
+  return undefined;
+});
+
+const isInvalid = computed<boolean>(() => {
+  if (props.error !== null) {
+    return props.error;
+  }
+
+  return !!props.errorText || !!props.validation?.$error;
+});
+
+const describedBy = computed<string>(() => {
+  return [
+    `${fieldId.value}-error`,
+    `${fieldId.value}-hint`,
+  ].join(' ');
 });
 
 const maskParams = computed<FactoryOpts | undefined>(() => {
@@ -187,6 +242,28 @@ function onNumberInput(event: Event): void {
   emit('input', value.value);
 }
 
+function onFieldInput(event: Event): void {
+  if (isNumberType.value) {
+    onNumberInput(event);
+    return;
+  }
+
+  // Маска сама пишет значение в accept: иначе input уйдёт дважды.
+  if (maskRef.value) {
+    return;
+  }
+
+  const target = event.target as HTMLInputElement;
+  let nextValue = target.value;
+
+  if (modifiers.trim) {
+    nextValue = nextValue.trim();
+  }
+
+  value.value = nextValue;
+  onStringInput();
+}
+
 function onFocus(): void {
   focus.value = true;
   emit('focus');
@@ -207,11 +284,11 @@ function validate(): void {
 }
 
 function initMask(): void {
-  if (!maskParams.value) {
+  if (!maskParams.value || !inputRef.value) {
     return;
   }
 
-  const mask: InputMask<FactoryOpts> = iMask(inputRef.value as HTMLInputElement, maskParams.value)
+  const mask: InputMask<FactoryOpts> = iMask(inputRef.value, maskParams.value)
     .on('accept', onMaskAccept);
 
   maskRef.value = mask;
@@ -224,7 +301,7 @@ function initMask(): void {
     mask.unmaskedValue = unmasked.value;
   }
 
-  onMaskAccept();
+  syncMaskValues();
 }
 
 function updateMask(): void {
@@ -237,30 +314,36 @@ function updateMask(): void {
 
 function destroyMask(): void {
   maskRef.value?.destroy();
+  maskRef.value = undefined;
 }
 
-function getValues(): CommonInputMaskValues {
-  const typedValue = maskRef.value!.typedValue;
-  const unmaskedValue = maskRef.value!.unmaskedValue;
-  const maskedValue = maskRef.value!.value;
+function getValues(): CommonInputMaskValues | undefined {
+  if (!maskRef.value) {
+    return undefined;
+  }
 
   return {
-    typedValue,
-    unmaskedValue,
-    maskedValue,
+    typedValue: String(maskRef.value.typedValue ?? ''),
+    unmaskedValue: String(maskRef.value.unmaskedValue ?? ''),
+    maskedValue: maskRef.value.value,
   };
 }
 
-function onMaskAccept(): void {
-  const {
-    typedValue,
-    maskedValue,
-    unmaskedValue,
-  }: CommonInputMaskValues = getValues();
+function syncMaskValues(): void {
+  const values = getValues();
 
-  value.value = maskedValue;
-  typed.value = typedValue;
-  unmasked.value = unmaskedValue;
+  if (!values) {
+    return;
+  }
+
+  value.value = values.maskedValue;
+  typed.value = values.typedValue;
+  unmasked.value = values.unmaskedValue;
+}
+
+function onMaskAccept(): void {
+  syncMaskValues();
+  emit('input', value.value);
 }
 
 onMounted(() => {
@@ -279,13 +362,13 @@ onUnmounted(() => {
   destroyMask();
 });
 
-watch(unmasked, (value) => {
+watch(unmasked, (nextUnmasked) => {
   if (isNumberType.value) {
     return;
   }
 
   if (maskRef.value) {
-    maskRef.value.unmaskedValue = value || '';
+    maskRef.value.unmaskedValue = nextUnmasked || '';
   }
 });
 
@@ -324,6 +407,7 @@ watch(() => [
 
 <template>
   <InputBase
+    :id="fieldId"
     class="common-input"
     :size="props.size"
     :hint="props.hint"
@@ -353,23 +437,28 @@ watch(() => [
         <slot name="prepend" />
       </div>
       <input
+        :id="fieldId"
         ref="inputRef"
-        v-model="value"
+        :value="value"
         :name="name"
-        autocomplete="off"
+        :autocomplete="autocompleteValue"
+        :inputmode="inputMode"
         class="common-input__field"
         :type="props.type"
         :disabled="props.disabled"
+        :required="props.required"
         :maxlength="props.maxLength"
         :min="isNumberType ? props.min : undefined"
         :max="isNumberType ? props.max : undefined"
         :step="isNumberType ? props.step : undefined"
         :placeholder="props.placeholder"
+        :aria-invalid="isInvalid ? true : undefined"
+        :aria-describedby="describedBy"
         @blur="onBlur"
         @focus="onFocus"
         @change="onChange"
         @keyup.enter="onChange"
-        @input="isNumberType ? onNumberInput : onStringInput"
+        @input="onFieldInput"
       >
       <div
         v-if="$slots.append"
@@ -408,9 +497,13 @@ watch(() => [
     color: var(--common-color-main);
     background-color: transparent;
 
-    &:hover,
-    &:focus {
+    &:hover {
       outline: 0 none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--common-color-ui-primary);
+      outline-offset: 2px;
     }
 
     &:invalid {
@@ -440,6 +533,19 @@ watch(() => [
 
   &__append {
     padding: 0 1rem 0 0;
+  }
+
+  // POSITION
+  &--position-center {
+    #{$parent}__field {
+      text-align: center;
+    }
+  }
+
+  &--position-right {
+    #{$parent}__field {
+      text-align: right;
+    }
   }
 
   // SIZES

@@ -10,8 +10,10 @@ export type CommonInputFileAcceptType = 'image' | 'json';
 
 export type CommonInputFileProps = InputBaseProps
   & {
+    id?: string;
     name?: string;
     multiple?: boolean;
+    accept?: string;
     acceptSize?: number;
     buttonText?: string;
     type?: CommonInputFileType;
@@ -20,13 +22,16 @@ export type CommonInputFileProps = InputBaseProps
 
 export type CommonInputFileEmits = {
   'update:file': [value: File];
+  'update:files': [value: File[]];
   'update:base64': [value: string];
+  'update:base64s': [value: string[]];
 };
 
 export type CommonInputFileSlots = InputBaseSlots
   & {
     file?: (scope: {
       file?: File;
+      files?: File[];
     }) => VNode[];
     button?: () => VNode[];
   };

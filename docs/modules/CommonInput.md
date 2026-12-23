@@ -22,16 +22,18 @@
 
 | Проп | По умолчанию | Смысл |
 |---|---|---|
-| `name` | — | Имя поля |
+| `id` | `useComponentId('common-input')` | `id` инпута и `for` подписи |
+| `name` | значение `id` | Имя поля формы |
 | `type` | `'text'` | `text \| number \| tel \| email \| password` |
 | `mask` | — | Параметры imask. У паттерна нельзя передать `lazy` и `eager`: тип их выкидывает |
-| `position` | `'left'` | `left \| center \| right` |
+| `position` | `'left'` | Выравнивание текста: `left \| center \| right` |
 | `maskVisibility` | `'onFocus'` | `always \| onFocus` |
+| `autocomplete` | по `type` | Нативный `autocomplete`. Для `email` — `email`, для `tel` — `tel`, для `password` — `current-password`, иначе `off` |
 | `min`, `max` | — | Границы для `type="number"` |
 | `step` | `'any'` | Шаг для `number` |
 | `hint`, `label`, `errorText`, `placeholder` | `''` | Тексты |
 | `error` | `null` | `true` включает ошибку, `false` гасит `errorText` и валидацию, `null` оставляет прежний показ |
-| `disabled`, `required` | `false` | Состояние |
+| `disabled`, `required` | `false` | Уходят на нативный инпут |
 | `size` | `md` | Размер |
 
 ## События
@@ -45,10 +47,32 @@
 | `click:prepend` | нет |
 | `click:append` | нет |
 
+`change` уходит и по нативному `change`, и по Enter в поле.
+
 ## Слоты
 
 `InputBase` (`hint`, `label`, `error`, `default`) плюс `prepend` и `append`.
 
+## Поведение
+
+Подпись `InputBase` становится `<label for>`, когда у поля есть `id`. Пустые `id` и `name` заполняет `useComponentId`: идентификатор совпадает на сервере и после гидратации. Функция с корня пакета не экспортируется.
+
+`disabled` и `required` стоят на самом инпуте: одного `pointer-events: none` у `InputBase` мало, поле иначе остаётся в обходе с клавиатуры и участвует в отправке формы.
+
+При ошибке (`error`, `errorText` или `$error` у `validation`) на инпуте появляется `aria-invalid="true"`. Подсказка и текст ошибки связаны через `aria-describedby`.
+
+Кольцо фокуса рисует `:focus-visible`.
+
+Для `type="number"` поле хранит строку, пока пользователь набирает `12.`, `-` или `1e`. На `blur` и при смене `min`/`max` значение подрезается к границам. `inputmode` для `number` — `decimal`, для `email` и `tel` совпадает с типом.
+
+Маска не ставится на `type="number"`. Пока маска активна, `lazy` и `eager` задаёт `maskVisibility`.
+
+## Ловушки
+
+- `v-model` без аргумента `value` модель не заполняет: имя модели — `value`.
+- Для нового пароля передай `autocomplete="new-password"`: по умолчанию у `type="password"` стоит `current-password`.
+- Слоты `prepend` и `append` сами по себе не кнопки: интерактивный контрол клади внутрь слота.
+
 ## Файлы
 
-`CommonInput.vue`, `types.ts`. Пакет `imask` — dependency и external: его резолвит хост.
+`CommonInput.vue`, `types.ts`. Тест: `src/modules/CommonInput/__tests__/CommonInput.test.ts`. Пакет `imask` — dependency и external: его резолвит хост.

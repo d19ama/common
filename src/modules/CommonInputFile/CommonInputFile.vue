@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import {
-  type ComponentInternalInstance,
   computed,
-  getCurrentInstance,
   ref,
   useTemplateRef,
 } from 'vue';
@@ -12,7 +10,7 @@ import type {
   CommonInputFileSlots,
 } from './types';
 import { InputBase } from '@/common/components/InputBase';
-import { componentNameByInstance } from '@/helpers/component-name';
+import { useComponentId } from '@/common/composables';
 import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
@@ -36,19 +34,30 @@ const emit = defineEmits<CommonInputFileEmits>();
 const slots = defineSlots<CommonInputFileSlots>();
 
 const ACCEPT_SETTINGS = {
-  image: '.jpg, .jpeg, .png, .gif, .svg',
-  json: 'application/json',
+  image: 'image/jpeg,image/png,image/gif,image/svg+xml,.jpg,.jpeg,.png,.gif,.svg',
+  json: 'application/json,.json',
 };
+
+const SIZE_ERROR_TEXT = 'Размер файла превышает допустимый';
 
 const input = useTemplateRef<HTMLInputElement>('inputRef');
 
-const currentFile = ref<File>();
-const error = ref<boolean>(false);
+const currentFiles = ref<File[]>([]);
+const sizeError = ref<boolean>(false);
 
-const instance: ComponentInternalInstance | null = getCurrentInstance();
+const currentFile = computed<File | undefined>(() => {
+  return currentFiles.value[0];
+});
+
+// Стабильный id для SSR: случайное имя ломает гидратацию и связь label/for.
+const generatedId = useComponentId('common-input-file');
+
+const fieldId = computed<string>(() => {
+  return props.id || generatedId;
+});
 
 const name = computed<string>(() => {
-  return props.name || componentNameByInstance(instance);
+  return props.name || fieldId.value;
 });
 
 const elementClass = computed<HTMLElementClass>(() => {
@@ -58,67 +67,167 @@ const elementClass = computed<HTMLElementClass>(() => {
 });
 
 const hasButton = computed<boolean>(() => {
-  return !!slots.button! || props.buttonText;
+  return !!slots.button || !!props.buttonText;
 });
 
 const fileName = computed<string>(() => {
-  return currentFile.value && currentFile.value.name.length
-    ? currentFile.value.name
-    : props.placeholder;
+  if (!currentFiles.value.length) {
+    return props.placeholder;
+  }
+
+  return currentFiles.value.map((file) => {
+    return file.name;
+  }).join(', ');
 });
+
+const acceptValue = computed<string>(() => {
+  return props.accept || ACCEPT_SETTINGS[props.acceptType];
+});
+
+const isInvalid = computed<boolean>(() => {
+  if (sizeError.value) {
+    return true;
+  }
+
+  if (props.error !== null) {
+    return props.error;
+  }
+
+  return !!props.errorText || !!props.validation?.$error;
+});
+
+const fieldError = computed<boolean | null>(() => {
+  if (sizeError.value) {
+    return true;
+  }
+
+  return props.error;
+});
+
+const fieldErrorText = computed<string>(() => {
+  if (sizeError.value) {
+    return props.errorText || SIZE_ERROR_TEXT;
+  }
+
+  return props.errorText;
+});
+
+const describedBy = computed<string>(() => {
+  return [
+    `${fieldId.value}-error`,
+    `${fieldId.value}-hint`,
+  ].join(' ');
+});
+
+function resetInput(): void {
+  if (input.value) {
+    input.value.value = '';
+  }
+}
 
 function onChange(event: Event): void {
   const element = event.currentTarget as HTMLInputElement;
   const files: FileList | null = element.files;
 
   validate();
+  sizeError.value = false;
 
   if (!files) {
     return;
   }
 
+  const uploadedFiles = Array.from(files);
   const [
     uploadedFile,
-  ] = files;
+  ] = uploadedFiles;
 
   if (!uploadedFile || props.validation?.$invalid) {
     return;
   }
 
-  if (props.type === 'base64') {
-    encodeImageFileAsURL(uploadedFile, (encodedFile: string) => {
-      emit('update:base64', encodedFile);
-    });
+  const hasOversizedFile = uploadedFiles.some((file) => {
+    return file.size > props.acceptSize;
+  });
+
+  if (hasOversizedFile) {
+    sizeError.value = true;
+    resetInput();
+    return;
   }
 
-  if (props.type === 'file') {
-    currentFile.value = uploadedFile;
-    emit('update:file', uploadedFile);
+  currentFiles.value = uploadedFiles;
+
+  if (props.type === 'base64') {
+    void emitBase64(uploadedFiles);
+    return;
+  }
+
+  emit('update:file', uploadedFile);
+
+  if (props.multiple) {
+    emit('update:files', uploadedFiles);
   }
 }
 
-function encodeImageFileAsURL(file: File, callback: Function): void {
-  const reader: FileReader = new FileReader();
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader: FileReader = new FileReader();
 
-  reader.onload = (event: ProgressEvent<FileReader>) => {
-    callback(event.target?.result);
-  };
+    reader.onload = (event: ProgressEvent<FileReader>) => {
+      const result = event.target?.result;
 
-  reader.readAsDataURL(file);
+      if (typeof result === 'string') {
+        resolve(result);
+        return;
+      }
+
+      reject(new Error('FileReader вернул не строку'));
+    };
+
+    reader.onerror = () => {
+      reject(reader.error);
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+async function emitBase64(files: File[]): Promise<void> {
+  try {
+    const encodedFiles = await Promise.all(files.map((file) => {
+      return readFileAsDataUrl(file);
+    }));
+    const [
+      encodedFile,
+    ] = encodedFiles;
+
+    if (!encodedFile) {
+      return;
+    }
+
+    emit('update:base64', encodedFile);
+
+    if (props.multiple) {
+      emit('update:base64s', encodedFiles);
+    }
+  } catch {
+    currentFiles.value = [];
+    resetInput();
+  }
 }
 
 function validate(): void {
   props.validation?.$touch();
-  error.value = !!props.validation?.$error;
 }
 
-function onClick(): void {
-  input.value?.click();
+function onFieldBlur(): void {
+  validate();
 }
 </script>
 
 <template>
   <InputBase
+    :id="fieldId"
     class="common-input-file"
     :hint="props.hint"
     :size="props.size"
@@ -126,11 +235,10 @@ function onClick(): void {
     :class="elementClass"
     :required="props.required"
     :disabled="props.disabled"
-    :error="props.error"
-    :error-text="props.errorText"
+    :error="fieldError"
+    :error-text="fieldErrorText"
     :validation="props.validation"
     :placeholder="props.placeholder"
-    @click="onClick"
   >
     <template
       v-if="$slots.label"
@@ -140,31 +248,40 @@ function onClick(): void {
     </template>
 
     <template #default>
-      <span
-        v-if="hasButton"
-        class="common-input-file__button"
-      >
-        <slot name="button">
-          {{ props.buttonText }}
-        </slot>
-      </span>
-      <input
-        ref="inputRef"
-        type="file"
-        class="common-input-file__field"
-        :name="name"
-        :multiple="props.multiple"
-        :accept="ACCEPT_SETTINGS[props.acceptType]"
-        @change="onChange"
-      >
-      <span class="common-input-file__placeholder">
-        <slot
-          name="file"
-          :file="currentFile"
+      <div class="common-input-file__control">
+        <input
+          :id="fieldId"
+          ref="inputRef"
+          type="file"
+          class="common-input-file__field"
+          :name="name"
+          :multiple="props.multiple"
+          :accept="acceptValue"
+          :disabled="props.disabled"
+          :required="props.required"
+          :aria-invalid="isInvalid ? true : undefined"
+          :aria-describedby="describedBy"
+          @change="onChange"
+          @blur="onFieldBlur"
         >
-          {{ fileName }}
-        </slot>
-      </span>
+        <span
+          v-if="hasButton"
+          class="common-input-file__button"
+        >
+          <slot name="button">
+            {{ props.buttonText }}
+          </slot>
+        </span>
+        <span class="common-input-file__placeholder">
+          <slot
+            name="file"
+            :file="currentFile"
+            :files="currentFiles"
+          >
+            {{ fileName }}
+          </slot>
+        </span>
+      </div>
     </template>
 
     <template
@@ -184,13 +301,6 @@ function onClick(): void {
 </template>
 
 <style lang="scss">
-// RESET
-::-webkit-file-upload-button {
-  -webkit-appearance: button;
-  font: inherit;
-}
-
-// COMPONENT STYLES
 .common-input-file {
   $parent: &;
 
@@ -199,9 +309,33 @@ function onClick(): void {
   width: 100%;
   gap: .25rem;
 
+  &__control {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    position: relative;
+    width: 100%;
+  }
+
   &__field {
-    width: 0;
-    overflow: hidden;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__field:disabled {
+    cursor: not-allowed;
+  }
+
+  &__field:focus-visible + &__button,
+  &__field:focus-visible ~ &__placeholder {
+    outline: 2px solid var(--common-color-ui-primary);
+    outline-offset: 2px;
   }
 
   &__button,

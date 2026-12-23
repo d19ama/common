@@ -45,4 +45,21 @@ describe('component InputBase', () => {
 
     expect(wrapper.classes()).toContain('input-base--error');
   });
+
+  it('связывает подпись с полем и даёт id тексту ошибки', () => {
+    const wrapper = mount(InputBase, {
+      props: {
+        id: 'email',
+        label: 'Почта',
+        errorText: 'Некорректный email',
+        required: true,
+      },
+    });
+
+    const label = wrapper.get('label');
+
+    expect(label.attributes('for')).toBe('email');
+    expect(wrapper.get('.input-base__error').attributes('id')).toBe('email-error');
+    expect(wrapper.get('.input-base__label-required').attributes('aria-hidden')).toBe('true');
+  });
 });

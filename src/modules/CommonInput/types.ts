@@ -42,11 +42,13 @@ export type CommonInputType =
 
 export type CommonInputProps = InputBaseProps
   & {
+    id?: string;
     name?: string;
     type?: CommonInputType;
     mask?: CommonInputMaskParams;
     position?: CommonInputPosition;
     maskVisibility?: CommonInputMaskVisibility;
+    autocomplete?: string;
     /** Минимальное значение для type="number" */
     min?: number;
     /** Максимальное значение для type="number" */

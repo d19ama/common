@@ -12,6 +12,8 @@
 
 Поля и слоты, которые из-за этого видны на публичных пропсах, собраны в [form-fields.md](form-fields.md).
 
-`useComponentId(prefix?)` в `src/common/composables/useComponentId.ts` возвращает `useId()` и при переданном префиксе строку `` `${prefix}-${id}` ``. Идентификатор стабилен между SSR и гидратацией. С корня пакета функция не экспортируется. Её вызывают `CommonModal`, `CommonAccordionItem`, `CommonCheckbox`, `CommonCombobox`, `CommonDatePicker` и `SelectBase`.
+`InputBase` принимает внутренний `id`. Если он задан, подпись — `<label for>`, у текста ошибки `id` вида `${id}-error`, у подсказки — `${id}-hint`. Без `id` подпись остаётся `div`: так работают `CommonSelect`, `CommonCombobox` и `CommonDatePicker`. Звёздочка обязательности скрыта от чтения с экрана: её объявляет нативный `required` у поля.
 
-`componentNameByInstance` в `src/helpers/component-name.ts` тоже не входит в `helpers` на публичном входе. Её вызывают поле ввода, textarea, комбобокс и поле файла, когда проп `name` пустой: имя строится из `__name` компонента и случайного числа.
+`useComponentId(prefix?)` в `src/common/composables/useComponentId.ts` возвращает `useId()` и при переданном префиксе строку `` `${prefix}-${id}` ``. Идентификатор стабилен между SSR и гидратацией. С корня пакета функция не экспортируется. Её вызывают `CommonModal`, `CommonAccordionItem`, `CommonCheckbox`, `CommonCombobox`, `CommonDatePicker`, `CommonInput`, `CommonTextarea`, `CommonInputFile` и `SelectBase`.
+
+`componentNameByInstance` в `src/helpers/component-name.ts` тоже не входит в `helpers` на публичном входе. Её вызывает комбобокс, когда проп `name` пустой: имя строится из `__name` компонента и случайного числа.

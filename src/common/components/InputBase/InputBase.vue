@@ -7,7 +7,9 @@ import type {
 import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
-const props = withDefaults(defineProps<InputBaseProps>(), {
+const props = withDefaults(defineProps<InputBaseProps & {
+  id?: string;
+}>(), {
   error: null,
   maxLength: 50,
   required: false,
@@ -73,6 +75,24 @@ const errorMessage = computed<string | undefined>(() => {
 const isErrorVisible = computed<boolean>(() => {
   return !!errorMessage.value;
 });
+
+const labelTag = computed<'label' | 'div'>(() => {
+  return props.id
+    ? 'label'
+    : 'div';
+});
+
+const errorId = computed<string | undefined>(() => {
+  return props.id
+    ? `${props.id}-error`
+    : undefined;
+});
+
+const hintId = computed<string | undefined>(() => {
+  return props.id
+    ? `${props.id}-hint`
+    : undefined;
+});
 </script>
 
 <template>
@@ -80,9 +100,11 @@ const isErrorVisible = computed<boolean>(() => {
     class="input-base"
     :class="elementClass"
   >
-    <div
+    <component
+      :is="labelTag"
       v-if="hasLabel"
       class="input-base__label"
+      :for="labelTag === 'label' ? props.id : undefined"
     >
       <slot name="label">
         {{ props.label }}
@@ -90,8 +112,9 @@ const isErrorVisible = computed<boolean>(() => {
       <sup
         v-if="props.required"
         class="input-base__label-required"
+        aria-hidden="true"
       >*</sup>
-    </div>
+    </component>
 
     <div class="input-base__wrapper">
       <slot />
@@ -99,6 +122,7 @@ const isErrorVisible = computed<boolean>(() => {
 
     <span
       v-if="isErrorVisible"
+      :id="errorId"
       class="input-base__error"
     >
       <slot name="error">
@@ -107,6 +131,7 @@ const isErrorVisible = computed<boolean>(() => {
     </span>
     <span
       v-if="hasHint && !isErrorVisible"
+      :id="hintId"
       class="input-base__hint"
     >
       <slot name="hint">
@@ -183,6 +208,10 @@ const isErrorVisible = computed<boolean>(() => {
     width: 100%;
     color: var(--common-input-base-label-color);
     user-select: none;
+  }
+
+  label#{&}__label {
+    cursor: pointer;
   }
 
   &__label-required {

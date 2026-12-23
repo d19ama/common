@@ -5,9 +5,12 @@ import type {
 
 export type CommonTextareaProps = InputBaseProps
   & {
+    id?: string;
     name?: string;
     resize?: boolean;
     enableCounter?: boolean;
+    autocomplete?: string;
+    rows?: number;
   };
 
 export type CommonTextareaEmits = {
