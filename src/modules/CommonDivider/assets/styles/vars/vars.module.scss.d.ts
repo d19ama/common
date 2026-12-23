@@ -1,8 +1,7 @@
 export type Styles = {
-  'common-modal-overlay-background': string;
-  'common-modal-overlay-backdrop-filter': string;
-
-  'common-modal-container-background': string;
+  'common-divider-width': string;
+  'common-divider-background': string;
+  'common-divider-margin': string;
 };
 
 export type ClassNames = keyof Styles;

@@ -31,6 +31,7 @@
 | `src/modules/CommonSpinner/__tests__/CommonSpinner.test.ts` | Статус, имя, размер, тема, скрытие с хоста, оверлей, `inert` соседей |
 | `src/modules/CommonTable/__tests__/CommonTable.test.ts` | Нативная таблица, `caption`, `scope`, скрытая шапка, атрибуты хоста, слоты, пустое состояние, прокрутка |
 | `src/modules/CommonTabs/__tests__/CommonTabs.test.ts` | ARIA вкладок, `v-model:tabs`, `change:tab`, `disabled`, панели, стрелки, Home и End |
+| `src/modules/CommonDivider/__tests__/CommonDivider.test.ts` | `hr`, ориентация, `aria-orientation`, `decorative`, неизвестная `orientation`, атрибуты хоста |
 | `src/modules/CommonTitle/__tests__/CommonTitle.test.ts` | Уровень `h1`–`h6`, слот, `size`, неизвестные `tag`/`weight`, маркер `comment`, классы, атрибуты хоста |
 | `src/modules/CommonTooltip/__tests__/CommonTooltip.test.ts` | Кнопка-активатор, `title` и слот, `aria-describedby`, Escape, `disabled`, ручной `show`, пустое содержимое, `close` |
 | `src/modules/CommonTransition/__tests__/CommonTransition.test.ts` | Слот, `appear`, leave-классы, `out-in`, `css`, хук `after-enter`, атрибуты хоста |

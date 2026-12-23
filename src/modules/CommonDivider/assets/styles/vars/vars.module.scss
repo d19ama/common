@@ -1,7 +1,9 @@
 $common-divider-width: .125rem;
 $common-divider-background: var(--common-color-black-10);
+$common-divider-margin: .5rem;
 
 :export {
   common-divider-width: $common-divider-width;
   common-divider-background: $common-divider-background;
+  common-divider-margin: $common-divider-margin;
 }
