@@ -8,7 +8,7 @@
 | Шкала темы | `primary`, `secondary`, `tertiary`, `unaccented`, `transparent`. Тип `CommonGlobalPropTheme`. По умолчанию `primary`. |
 | Заливка | `fill` или `outline`. Тип `CommonGlobalPropThemeStyle`. По умолчанию `fill`. |
 | Стиль текста | `theme`, `text`, `inverted`. Тип `CommonGlobalPropTextStyle`. По умолчанию `theme`. |
-| Тема `form` | Дополнительное значение темы у `CommonCheckbox` и `CommonRadio`. В общую шкалу темы не входит. Значение по умолчанию у этих двух компонентов. |
+| Тема `form` | Дополнительное значение темы у `CommonCheckbox`, `CommonRadio` и `CommonSwitch`. В общую шкалу темы не входит. Значение по умолчанию у этих трёх компонентов. |
 | Тема `icon` | Дополнительное значение темы у `CommonButton`. |
 | Статус | `info`, `success`, `warning`, `error`. Проп `status` у `CommonAlert`. Это не тема кнопки. Цвета — `--common-color-info`, `--common-color-success`, `--common-color-warning`, `--common-color-error`. |
 | Токен | CSS-переменная `--common-*` на `:root`. |

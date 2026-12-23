@@ -36,7 +36,7 @@ export * from './CommonName';
 
 ## Типы и шкалы
 
-Пропсы — `type`, не `interface`. Размер — `CommonGlobalPropSize`. Тема — `CommonGlobalPropTheme`, если компоненту не нужно уже существующее дополнительное значение (`form` у чекбокса и радио, `icon` у кнопки). По умолчанию бери константы из `src/constants/global-props.ts`.
+Пропсы — `type`, не `interface`. Размер — `CommonGlobalPropSize`. Тема — `CommonGlobalPropTheme`, если компоненту не нужно уже существующее дополнительное значение (`form` у чекбокса, радио и переключателя, `icon` у кнопки). По умолчанию бери константы из `src/constants/global-props.ts`.
 
 Слоты описывай типом и вызывай `defineSlots`. Модель называй по смыслу поля и фиксируй имя на странице модуля: у инпута это `value`, у чекбокса `checked`, у даты `date`, у модалки `visible`.
 

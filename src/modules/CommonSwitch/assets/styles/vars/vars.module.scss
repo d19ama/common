@@ -1,0 +1,15 @@
+$common-switch-track-background: var(--common-color-ui-primary);
+$common-switch-track-veil: var(--common-color-white-80);
+$common-switch-track-border: var(--common-color-ui-primary);
+$common-switch-track-checked-background: var(--common-color-ui-primary);
+$common-switch-thumb-background: var(--common-color-white);
+$common-switch-thumb-border: var(--common-color-ui-primary);
+
+:export {
+  common-switch-track-background: $common-switch-track-background;
+  common-switch-track-veil: $common-switch-track-veil;
+  common-switch-track-border: $common-switch-track-border;
+  common-switch-track-checked-background: $common-switch-track-checked-background;
+  common-switch-thumb-background: $common-switch-thumb-background;
+  common-switch-thumb-border: $common-switch-thumb-border;
+}

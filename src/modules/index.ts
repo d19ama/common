@@ -16,6 +16,7 @@ export * from './CommonDivider';
 export * from './CommonCombobox';
 export * from './CommonTextarea';
 export * from './CommonCheckbox';
+export * from './CommonSwitch';
 export * from './CommonInputFile';
 export * from './CommonAccordion';
 export * from './CommonAvatar';

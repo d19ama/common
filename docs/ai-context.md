@@ -33,7 +33,7 @@ import '@d19ama/common/common.css';
 
 Размер `xs | sm | md | lg | xl`, по умолчанию `md`. Тема `primary | secondary | tertiary | unaccented | transparent`, по умолчанию `primary`. Заливка `fill | outline`, по умолчанию `fill`. Стиль текста `theme | text | inverted`, по умолчанию `theme`.
 
-`CommonCheckbox` и `CommonRadio` по умолчанию берут тему `form`. `CommonButton` дополнительно принимает тему `icon`.
+`CommonCheckbox`, `CommonRadio` и `CommonSwitch` по умолчанию берут тему `form`. `CommonButton` дополнительно принимает тему `icon`.
 
 ## SSR
 
@@ -50,6 +50,7 @@ import '@d19ama/common/common.css';
 - Глобальная регистрация необязательна. `install` регистрирует и компоненты, и `imagePreloader`.
 - `CommonIcon` сам вставляет SVG-спрайт в документ. Хосту не нужен `vite-plugin-svg-sprite` и не нужен отдельный путь в `exports`. Спрайт лежит в JS-бандле, классы иконки — в `common.css`. Подробности — [modules/CommonIcon.md](modules/CommonIcon.md).
 - `CommonAlert` — сообщение в потоке страницы. Это не тост и не модалка. Цвет задаёт `status`, не тема кнопки. По умолчанию белый фон и граница статуса; заливка включается пропом `fill`. Подробности — [modules/CommonAlert.md](modules/CommonAlert.md).
+- `CommonSwitch` — переключатель на `<input type="checkbox" role="switch">`. Модель `checked`, как у чекбокса. Темы `transparent` нет. Подробности — [modules/CommonSwitch.md](modules/CommonSwitch.md).
 - `CommonBadge` показывает статус, акцию или короткую пометку. `CommonTag` — чип категории или фильтра с обязательным `id`. Подробности — [modules/CommonBadge.md](modules/CommonBadge.md) и [modules/CommonTag.md](modules/CommonTag.md).
 - `CommonTabs` рисует ряд вкладок. Панели появляются, если хост передал слоты `panel-${id}`.
 - Состояние аккордеона своё у каждого экземпляра. Имя пункта уникально внутри одного аккордеона.

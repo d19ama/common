@@ -25,6 +25,7 @@
 | `CommonRadio` | [CommonRadio.md](CommonRadio.md) | Радиогруппа |
 | `CommonSelect` | [CommonSelect.md](CommonSelect.md) | Выпадающий список |
 | `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |
+| `CommonSwitch` | [CommonSwitch.md](CommonSwitch.md) | Переключатель вкл/выкл |
 | `CommonTable` | [CommonTable.md](CommonTable.md) | Таблица |
 | `CommonTabs` | [CommonTabs.md](CommonTabs.md) | Ряд вкладок |
 | `CommonTag` | [CommonTag.md](CommonTag.md) | Категория, фильтр, выбранное значение |

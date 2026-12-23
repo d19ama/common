@@ -1,0 +1,10 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-switch-track-background: #{$common-switch-track-background};
+  --common-switch-track-veil: #{$common-switch-track-veil};
+  --common-switch-track-border: #{$common-switch-track-border};
+  --common-switch-track-checked-background: #{$common-switch-track-checked-background};
+  --common-switch-thumb-background: #{$common-switch-thumb-background};
+  --common-switch-thumb-border: #{$common-switch-thumb-border};
+}

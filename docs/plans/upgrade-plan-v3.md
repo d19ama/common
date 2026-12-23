@@ -541,13 +541,13 @@
 
 ### Этап 3. CommonSwitch
 
-- [ ] Модель `checked`, `v-model:checked`
-- [ ] Тема по умолчанию `form`, как у чекбокса
-- [ ] Выбран один вариант: нативный checkbox с `role="switch"` или `button` с `role="switch"`
-- [ ] Подпись, `disabled`, `required`, стабильные `id`
-- [ ] Space и клик переключают, фокус виден на треке
-- [ ] Размеры согласованы с `CommonCheckbox`
-- [ ] Общий чек-лист этапа отмечен
+- [x] Модель `checked`, `v-model:checked`
+- [x] Тема по умолчанию `form`, как у чекбокса
+- [x] Выбран один вариант: нативный checkbox с `role="switch"` или `button` с `role="switch"`
+- [x] Подпись, `disabled`, `required`, стабильные `id`
+- [x] Space и клик переключают, фокус виден на треке
+- [x] Размеры согласованы с `CommonCheckbox`
+- [x] Общий чек-лист этапа отмечен
 
 ### Этап 4. CommonCard
 

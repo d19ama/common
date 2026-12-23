@@ -29,6 +29,7 @@
 | `CommonRadio` | `CommonRadio` |
 | `CommonSelect` | `CommonSelect` |
 | `CommonSpinner` | `CommonSpinner`, `CommonSpinnerOverlay` |
+| `CommonSwitch` | `CommonSwitch` |
 | `CommonTable` | `CommonTable` |
 | `CommonTabs` | `CommonTabs` |
 | `CommonTag` | `CommonTag` |
