@@ -10,5 +10,6 @@ export type {
   CommonListProps,
   CommonListSlots,
   CommonListTags,
+  CommonListOrderedType,
   CommonListItemType,
 } from './types';
