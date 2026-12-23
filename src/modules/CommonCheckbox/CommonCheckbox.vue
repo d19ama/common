@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import {
-  type ComponentInternalInstance,
   computed,
-  getCurrentInstance,
+  useAttrs,
 } from 'vue';
 import type {
   CommonCheckboxChecked,
@@ -10,26 +9,38 @@ import type {
   CommonCheckboxSlots,
 } from './types';
 import type { HTMLElementClass } from '@/types';
-import { componentNameByInstance } from '@/helpers/component-name';
+import { useComponentId } from '@/common/composables';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
+
+defineOptions({
+  inheritAttrs: false,
+});
 
 const props = withDefaults(defineProps<CommonCheckboxProps>(), {
   theme: 'form',
   disabled: false,
   required: false,
+  indeterminate: false,
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
 });
 
 defineSlots<CommonCheckboxSlots>();
 
+const attrs = useAttrs();
+
 const checked = defineModel<CommonCheckboxChecked>('checked', {
   required: true,
 });
 
-const instance: ComponentInternalInstance | null = getCurrentInstance();
+// Стабильный id для SSR: случайное имя ломает гидратацию и связь label/for.
+const generatedId = useComponentId('common-checkbox');
 
-const name = computed<string>(() => {
-  return props.name || componentNameByInstance(instance);
+const fieldId = computed<string>(() => {
+  return props.id || props.name || generatedId;
+});
+
+const fieldName = computed<string>(() => {
+  return props.name || fieldId.value;
 });
 
 /**
@@ -44,11 +55,23 @@ const elementClass = computed<HTMLElementClass>(() => {
     `common-checkbox--size-${props.size}`,
     `common-checkbox--theme-${props.theme}`,
     {
-      'common-checkbox--checked': isChecked.value,
+      'common-checkbox--checked': isChecked.value && !props.indeterminate,
+      'common-checkbox--indeterminate': props.indeterminate,
       'common-checkbox--disabled': props.disabled,
       'common-checkbox--required': props.required,
     },
   ];
+});
+
+const inputAttrs = computed(() => {
+  const rest = {
+    ...attrs,
+  };
+
+  delete rest.class;
+  delete rest.style;
+
+  return rest;
 });
 
 function handleChange(event: Event): void {
@@ -60,21 +83,31 @@ function handleChange(event: Event): void {
 
 <template>
   <label
-    :for="name"
+    :for="fieldId"
     class="common-checkbox"
-    :class="elementClass"
+    :class="[
+      elementClass,
+      attrs.class,
+    ]"
+    :style="attrs.style"
   >
     <input
-      :id="name"
+      v-bind="inputAttrs"
+      :id="fieldId"
       :checked="isChecked"
-      :name="name"
+      :indeterminate="props.indeterminate"
+      :name="fieldName"
+      :value="props.value"
       :disabled="props.disabled"
+      :required="props.required"
       type="checkbox"
       class="common-checkbox__field"
-      autocomplete="off"
       @change="handleChange"
     >
-    <span class="common-checkbox__box" />
+    <span
+      class="common-checkbox__box"
+      aria-hidden="true"
+    />
     <span class="common-checkbox__text">
       <slot>
         {{ props.text }}
@@ -82,31 +115,36 @@ function handleChange(event: Event): void {
       <sup
         v-if="props.required"
         class="common-checkbox__text-required"
+        aria-hidden="true"
       >*</sup>
     </span>
   </label>
 </template>
 
 <style lang="scss">
-// RESET
-[type='checkbox'] {
-  box-sizing: border-box;
-  padding: 0;
-}
-
-// COMPONENT STYLES
 .common-checkbox {
   $parent: &;
 
   display: flex;
   align-items: center;
   flex-flow: row nowrap;
+  position: relative;
   width: 100%;
   user-select: none;
   cursor: pointer;
 
   &__field {
-    display: none;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
   }
 
   &__box,
@@ -277,7 +315,7 @@ function handleChange(event: Event): void {
   // THEMES
   &--theme-form {
 
-    &:hover {
+    &:hover:not(#{$parent}--disabled) {
 
       #{$parent}__box {
 
@@ -299,7 +337,8 @@ function handleChange(event: Event): void {
       }
     }
 
-    &#{$parent}--checked {
+    &#{$parent}--checked,
+    &#{$parent}--indeterminate {
 
       #{$parent}__box {
 
@@ -317,7 +356,7 @@ function handleChange(event: Event): void {
 
   &--theme-primary {
 
-    &:hover {
+    &:hover:not(#{$parent}--disabled) {
 
       #{$parent}__box {
 
@@ -339,7 +378,8 @@ function handleChange(event: Event): void {
       }
     }
 
-    &#{$parent}--checked {
+    &#{$parent}--checked,
+    &#{$parent}--indeterminate {
 
       #{$parent}__box {
 
@@ -357,7 +397,7 @@ function handleChange(event: Event): void {
 
   &--theme-secondary {
 
-    &:hover {
+    &:hover:not(#{$parent}--disabled) {
 
       #{$parent}__box {
 
@@ -379,7 +419,8 @@ function handleChange(event: Event): void {
       }
     }
 
-    &#{$parent}--checked {
+    &#{$parent}--checked,
+    &#{$parent}--indeterminate {
 
       #{$parent}__box {
 
@@ -397,7 +438,7 @@ function handleChange(event: Event): void {
 
   &--theme-tertiary {
 
-    &:hover {
+    &:hover:not(#{$parent}--disabled) {
 
       #{$parent}__box {
 
@@ -419,7 +460,8 @@ function handleChange(event: Event): void {
       }
     }
 
-    &#{$parent}--checked {
+    &#{$parent}--checked,
+    &#{$parent}--indeterminate {
 
       #{$parent}__box {
 
@@ -437,7 +479,7 @@ function handleChange(event: Event): void {
 
   &--theme-unaccented {
 
-    &:hover {
+    &:hover:not(#{$parent}--disabled) {
 
       #{$parent}__box {
 
@@ -459,7 +501,8 @@ function handleChange(event: Event): void {
       }
     }
 
-    &#{$parent}--checked {
+    &#{$parent}--checked,
+    &#{$parent}--indeterminate {
 
       #{$parent}__box {
 
@@ -476,13 +519,21 @@ function handleChange(event: Event): void {
   }
 
   // STATES
-  &:hover {
+  &:hover:not(#{$parent}--disabled) {
 
     #{$parent}__box {
 
       &::after {
         opacity: 1;
       }
+    }
+  }
+
+  #{$parent}__field:focus-visible + #{$parent}__box {
+
+    &::before {
+      outline: 2px solid var(--common-color-ui-primary);
+      outline-offset: 2px;
     }
   }
 
@@ -499,9 +550,26 @@ function handleChange(event: Event): void {
     }
   }
 
+  &--indeterminate {
+
+    #{$parent}__box {
+
+      &::after {
+        opacity: 1;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQiIGhlaWdodD0iMiIgdmlld0JveD0iMCAwIDE0IDIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTEgMUgxMyIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==);
+      }
+    }
+  }
+
   &--disabled {
     opacity: .4;
-    pointer-events: none;
+    cursor: not-allowed;
+
+    #{$parent}__field {
+      cursor: not-allowed;
+    }
   }
 }
 </style>

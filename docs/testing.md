@@ -15,6 +15,7 @@
 | `src/modules/CommonAvatar/__tests__/CommonAvatar.test.ts` | Инициалы и картинка |
 | `src/modules/CommonPagination/__tests__/CommonPagination.test.ts` | Страницы, `v-model:page`, `disabled` |
 | `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля |
+| `src/modules/CommonCheckbox/__tests__/CommonCheckbox.test.ts` | Подпись, `v-model:checked`, `required`, `disabled`, `indeterminate`, раздельные `id` при общем `name` |
 
 `tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.
 

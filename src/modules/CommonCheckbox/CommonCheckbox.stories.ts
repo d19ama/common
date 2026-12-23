@@ -18,6 +18,9 @@ const meta = {
     disabled: {
       control: 'boolean',
     },
+    indeterminate: {
+      control: 'boolean',
+    },
     theme: {
       control: 'select',
       options: [
@@ -35,6 +38,7 @@ const meta = {
         'sm',
         'md',
         'lg',
+        'xl',
       ] satisfies CommonCheckboxProps['size'][],
     },
   },
@@ -43,6 +47,7 @@ const meta = {
     theme: 'form',
     disabled: false,
     required: false,
+    indeterminate: false,
   },
 } satisfies Meta<typeof CommonCheckbox>;
 
@@ -69,6 +74,34 @@ export const Default: Story = {
           v-bind="args"
         >
           {{ args.text || 'Typical checkbox' }}
+        </CommonCheckbox>
+      `,
+    };
+  },
+};
+
+export const Indeterminate: Story = {
+  args: {
+    checked: false,
+    indeterminate: true,
+    text: 'Выбраны не все',
+  },
+  render(args) {
+    return {
+      components: {
+        CommonCheckbox,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <CommonCheckbox
+          v-model:checked="args.checked"
+          v-bind="args"
+        >
+          {{ args.text }}
         </CommonCheckbox>
       `,
     };

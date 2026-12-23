@@ -8,9 +8,7 @@ import type {
 } from '@/types/global-props';
 
 /**
- * Значение модели может быть любым falsy-значением
- * (undefined, null, 0, '', false).
- * Приведение к boolean делается через `isChecked`.
+ * Модель допускает `null` и `undefined`: в UI они считаются снятым флажком.
  */
 export type CommonCheckboxChecked = boolean | undefined | null;
 
@@ -22,10 +20,13 @@ export type CommonCheckboxTheme =
   | CommonGlobalThemeForm;
 
 export type CommonCheckboxProps = {
+  id?: string;
   name?: string;
+  value?: string;
   text?: string;
   required?: boolean;
   disabled?: boolean;
+  indeterminate?: boolean;
   size?: CommonGlobalPropSize;
   theme?: CommonCheckboxTheme;
 };
