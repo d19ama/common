@@ -1,0 +1,9 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-icon-size-xs: #{$common-icon-size-xs};
+  --common-icon-size-sm: #{$common-icon-size-sm};
+  --common-icon-size-md: #{$common-icon-size-md};
+  --common-icon-size-lg: #{$common-icon-size-lg};
+  --common-icon-size-xl: #{$common-icon-size-xl};
+}

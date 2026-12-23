@@ -472,62 +472,62 @@
 
 ### Перед стартом
 
-- [ ] Прочитаны `AGENTS.md`, `docs/create-module.md`, `docs/codestyle.md`, `.agents/rules/library.md`
-- [ ] Актуальная версия пакета сверена с `package.json`
-- [ ] Этап 1 не начат параллельно с другим этапом этого плана
+- [x] Прочитаны `AGENTS.md`, `docs/create-module.md`, `docs/codestyle.md`, `.agents/rules/library.md`
+- [x] Актуальная версия пакета сверена с `package.json`
+- [x] Этап 1 не начат параллельно с другим этапом этого плана
 
 ### Общий чек-лист этапа
 
 Повторять на каждом из десяти этапов.
 
-- [ ] Каталог `src/modules/CommonName/` с `CommonName.vue`, `types.ts`, `index.ts`, `CommonName.stories.ts`
-- [ ] Реэкспорт в `src/modules/index.ts`
-- [ ] Публичные типы экспортируются из `index.ts` модуля
-- [ ] Размер из `CommonGlobalPropSize`, тема из существующей шкалы (или задокументированное исключение)
-- [ ] Цвета, радиус, переход — `--common-*`, без нового hex при живом токене
-- [ ] Классы `common-name`, `common-name--size-*` и остальные модификаторы по образцу соседей
-- [ ] Кодстайл: `function`, `type`, ранний `return`, точка с запятой
-- [ ] Комментарии в коде на русском, про назначение
-- [ ] Строки интерфейса на русском
-- [ ] `useComponentId` там, где нужен стабильный `id`
-- [ ] `window` / `document` не вызываются при импорте и на SSR без проверки
-- [ ] Клавиатура, имя контрола, `:focus-visible`, `prefers-reduced-motion` по разделу этапа
-- [ ] Story со всеми размерами и темами пропа
-- [ ] Тест `src/modules/CommonName/__tests__/CommonName.test.ts`
-- [ ] `docs/modules/CommonName.md`
-- [ ] Строка в `docs/modules/README.md`
-- [ ] Строка в `docs/module-map.md`
-- [ ] Строка в `docs/testing.md`
-- [ ] Затронутые `docs/ai-context.md`, `docs/styles.md`, `docs/glossary.md`, `docs/internal.md`, `docs/architecture.md`, `docs/runtime/composables.md` — только если этап их меняет
-- [ ] `npm run lint`
-- [ ] `npm run type-check`
-- [ ] `npm test`
-- [ ] `npm run build`, если менялись сборка, вход пакета или CSS-бандл
-- [ ] Ручной проход в Storybook: мышь, клавиатура, узкая ширина
-- [ ] Минор версии в `package.json` и в обоих полях `package-lock.json`
-- [ ] В отчёте этапа: старый номер, новый номер, уровень, список документов
+- [x] Каталог `src/modules/CommonName/` с `CommonName.vue`, `types.ts`, `index.ts`, `CommonName.stories.ts`
+- [x] Реэкспорт в `src/modules/index.ts`
+- [x] Публичные типы экспортируются из `index.ts` модуля
+- [x] Размер из `CommonGlobalPropSize`, тема из существующей шкалы (или задокументированное исключение)
+- [x] Цвета, радиус, переход — `--common-*`, без нового hex при живом токене
+- [x] Классы `common-name`, `common-name--size-*` и остальные модификаторы по образцу соседей
+- [x] Кодстайл: `function`, `type`, ранний `return`, точка с запятой
+- [x] Комментарии в коде на русском, про назначение
+- [x] Строки интерфейса на русском
+- [x] `useComponentId` там, где нужен стабильный `id`
+- [x] `window` / `document` не вызываются при импорте и на SSR без проверки
+- [x] Клавиатура, имя контрола, `:focus-visible`, `prefers-reduced-motion` по разделу этапа
+- [x] Story со всеми размерами и темами пропа
+- [x] Тест `src/modules/CommonName/__tests__/CommonName.test.ts`
+- [x] `docs/modules/CommonName.md`
+- [x] Строка в `docs/modules/README.md`
+- [x] Строка в `docs/module-map.md`
+- [x] Строка в `docs/testing.md`
+- [x] Затронутые `docs/ai-context.md`, `docs/styles.md`, `docs/glossary.md`, `docs/internal.md`, `docs/architecture.md`, `docs/runtime/composables.md` — только если этап их меняет
+- [x] `npm run lint`
+- [x] `npm run type-check`
+- [x] `npm test`
+- [x] `npm run build`, если менялись сборка, вход пакета или CSS-бандл
+- [x] Ручной проход в Storybook: мышь, клавиатура, узкая ширина
+- [x] Минор версии в `package.json` и в обоих полях `package-lock.json`
+- [x] В отчёте этапа: старый номер, новый номер, уровень, список документов
 
 ### Этап 1. CommonIcon
 
-- [ ] Скопированы `SvgIcon` и все `icons/*.svg` из stomp-it
-- [ ] Компонент назван `CommonIcon`, классы `common-icon`
-- [ ] Имена stomp-it сохранены, добавлены канонические алиасы BI где имена расходятся
-- [ ] Файл `cable.svg` сохранён и помечен как исключение
-- [ ] Добавлен `cup-hot.svg` из Bootstrap Icons
-- [ ] Добавлен обязательный минимум новых иконок из таблицы этапа 1
-- [ ] Полный набор ~2084 BI в пакет не клали
-- [ ] Из SVG удалены `<title>`
-- [ ] SVG прогнаны через оптимизацию
-- [ ] У корня есть `viewBox`, `xmlns`, декоративный режим и режим с `label`
-- [ ] Спрайт собирает библиотека, хосту не нужен `vite-plugin-svg-sprite`
-- [ ] Спрайт в документе один, id символов стабильны, SSR рисует тот же `<use>`
-- [ ] Лицензия MIT Bootstrap Icons лежит в модуле и упомянута на странице
-- [ ] Тип `CommonIconName` без дублей
-- [ ] Story показывает каталог имён и все размеры
-- [ ] Тесты: символ, размер, `aria-hidden`, `label`, один спрайт на две иконки
-- [ ] Обновлены `docs/architecture.md` и при необходимости `docs/styles.md`, `docs/ai-context.md`
-- [ ] `CommonIcon` есть в `docs/module-map.md`
-- [ ] Общий чек-лист этапа отмечен
+- [x] Скопированы `SvgIcon` и все `icons/*.svg` из stomp-it
+- [x] Компонент назван `CommonIcon`, классы `common-icon`
+- [x] Имена stomp-it сохранены, добавлены канонические алиасы BI где имена расходятся
+- [x] Файл `cable.svg` сохранён и помечен как исключение
+- [x] Добавлен `cup-hot.svg` из Bootstrap Icons
+- [x] Добавлен обязательный минимум новых иконок из таблицы этапа 1
+- [x] Полный набор ~2084 BI в пакет не клали
+- [x] Из SVG удалены `<title>`
+- [x] SVG прогнаны через оптимизацию
+- [x] У корня есть `viewBox`, `xmlns`, декоративный режим и режим с `label`
+- [x] Спрайт собирает библиотека, хосту не нужен `vite-plugin-svg-sprite`
+- [x] Спрайт в документе один, id символов стабильны, SSR рисует тот же `<use>`
+- [x] Лицензия MIT Bootstrap Icons лежит в модуле и упомянута на странице
+- [x] Тип `CommonIconName` без дублей
+- [x] Story показывает каталог имён и все размеры
+- [x] Тесты: символ, размер, `aria-hidden`, `label`, один спрайт на две иконки
+- [x] Обновлены `docs/architecture.md` и при необходимости `docs/styles.md`, `docs/ai-context.md`
+- [x] `CommonIcon` есть в `docs/module-map.md`
+- [x] Общий чек-лист этапа отмечен
 
 ### Этап 2. CommonAlert
 

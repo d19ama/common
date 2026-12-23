@@ -31,6 +31,8 @@
 
 `sideEffects`: `*.css`, `*.scss`.
 
+Иконки `CommonIcon` хост получает из того же JS-бандла. Плагин `common-icon-sprite` в `vite.config.ts` на `buildStart` запускает `scripts/generate-icon-sprite.mjs`: читает `src/modules/CommonIcon/icons/*.svg`, собирает `names.ts` и строку спрайта в `sprite.generated.ts`. Строка попадает в `dist/common.es.js` и `dist/common.umd.js`. Отдельного экспорта спрайта нет. Классы `common-icon` и токены `--common-icon-size-*` уезжают в `dist/common.css`. Хосту не нужен `vite-plugin-svg-sprite`.
+
 ## Каталоги `src`
 
 ```
@@ -65,7 +67,7 @@ src/modules/CommonName/
 └── assets/styles/           # если модуль тянет свой SCSS из index.ts
 ```
 
-`index.ts` модуля экспортирует компонент как `default as CommonName` и типы. Модули со своим SCSS начинают файл с `import './assets/styles/index.scss'`: Accordion, Button, Divider, Spinner, Tabs.
+`index.ts` модуля экспортирует компонент как `default as CommonName` и типы. Модули со своим SCSS начинают файл с `import './assets/styles/index.scss'`: Accordion, Button, Divider, Icon, Spinner, Tabs.
 
 ## Локальный dev
 

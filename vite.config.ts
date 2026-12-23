@@ -1,7 +1,12 @@
-import { URL, fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import process from 'node:process';
+import { URL, fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import type { UserConfig } from 'vite';
+import type {
+  Plugin,
+  UserConfig,
+} from 'vite';
 import vue from '@vitejs/plugin-vue';
 import dtsPlugin from 'vite-plugin-dts';
 
@@ -10,6 +15,30 @@ import dtsPlugin from 'vite-plugin-dts';
 //   (иначе в Nuxt/SSR ломаются composition API context, teleport, hydration и т.д.);
 // - остальные — достаточно тяжёлые независимые пакеты, которые хост-приложение
 //   (в т.ч. Nuxt) должно резолвить самостоятельно, избегая дублирования в бандле.
+function generateCommonIconSprite(): void {
+  const result = spawnSync(
+    process.execPath,
+    [
+      resolve(__dirname, 'scripts/generate-icon-sprite.mjs'),
+    ],
+    {
+      stdio: 'inherit',
+    },
+  );
+
+  if (result.status !== 0)
+    throw new Error('Не удалось собрать спрайт CommonIcon');
+}
+
+function commonIconSpritePlugin(): Plugin {
+  return {
+    name: 'common-icon-sprite',
+    buildStart() {
+      generateCommonIconSprite();
+    },
+  };
+}
+
 const EXTERNAL_DEPENDENCIES: string[] = [
   'vue',
   'vue-router',
@@ -27,6 +56,7 @@ export default defineConfig((): UserConfig => {
   return {
     plugins: [
       vue(),
+      commonIconSpritePlugin(),
       dtsPlugin({
         tsconfigPath: 'tsconfig.app.json',
         cleanVueFileName: true,

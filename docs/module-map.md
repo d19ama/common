@@ -16,6 +16,7 @@
 | `CommonCombobox` | `CommonCombobox` |
 | `CommonDatePicker` | `CommonDatePicker` |
 | `CommonDivider` | `CommonDivider` |
+| `CommonIcon` | `CommonIcon` |
 | `CommonImage` | `CommonImage`, `imagePreloader` |
 | `CommonInput` | `CommonInput` |
 | `CommonInputFile` | `CommonInputFile` |

@@ -48,6 +48,7 @@ import '@d19ama/common/common.css';
 ## Факты
 
 - Глобальная регистрация необязательна. `install` регистрирует и компоненты, и `imagePreloader`.
+- `CommonIcon` сам вставляет SVG-спрайт в документ. Хосту не нужен `vite-plugin-svg-sprite` и не нужен отдельный путь в `exports`. Спрайт лежит в JS-бандле, классы иконки — в `common.css`. Подробности — [modules/CommonIcon.md](modules/CommonIcon.md).
 - `CommonBadge` показывает статус, акцию или короткую пометку. `CommonTag` — чип категории или фильтра с обязательным `id`. Подробности — [modules/CommonBadge.md](modules/CommonBadge.md) и [modules/CommonTag.md](modules/CommonTag.md).
 - `CommonTabs` рисует ряд вкладок. Панели появляются, если хост передал слоты `panel-${id}`.
 - Состояние аккордеона своё у каждого экземпляра. Имя пункта уникально внутри одного аккордеона.

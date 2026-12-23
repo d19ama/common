@@ -1,0 +1,13 @@
+$common-icon-size-xs: .75rem;
+$common-icon-size-sm: 1rem;
+$common-icon-size-md: 1.5rem;
+$common-icon-size-lg: 2rem;
+$common-icon-size-xl: 4rem;
+
+:export {
+  common-icon-size-xs: $common-icon-size-xs;
+  common-icon-size-sm: $common-icon-size-sm;
+  common-icon-size-md: $common-icon-size-md;
+  common-icon-size-lg: $common-icon-size-lg;
+  common-icon-size-xl: $common-icon-size-xl;
+}

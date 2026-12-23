@@ -103,3 +103,5 @@
 ## Иконки
 
 `.icon` задаёт семейство `icon-font`. Конкретная иконка — класс `.icon-*` в `utils/icons.scss` (content в `:before`). Аккордеон в открытом пункте ставит класс `icon-folder-open`. Шрифт `icon-font.ttf` в пакет не публикуется, поэтому в хосте глиф появится только если файл шрифта подключён отдельно.
+
+`CommonIcon` этот шрифт не использует. Глиф рисует SVG-спрайт из JS-бандла, классы `common-icon` и размеры `--common-icon-size-xs` … `--common-icon-size-xl` приезжают в `dist/common.css`. Сам спрайт в CSS не лежит. Подробности — [modules/CommonIcon.md](modules/CommonIcon.md).
