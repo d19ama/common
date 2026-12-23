@@ -1,5 +1,12 @@
 <script lang="ts" setup>
-import { provide } from 'vue';
+import {
+  computed,
+  provide,
+} from 'vue';
+import {
+  commonAccordionContextKey,
+  useCommonAccordion,
+} from './composables';
 import type {
   CommonAccordionProps,
   CommonAccordionSlots,
@@ -11,7 +18,9 @@ const props = withDefaults(defineProps<CommonAccordionProps>(), {
 
 defineSlots<CommonAccordionSlots>();
 
-provide<boolean>('multiple', props.multiple);
+const accordion = useCommonAccordion(computed(() => props.multiple));
+
+provide(commonAccordionContextKey, accordion);
 </script>
 
 <template>

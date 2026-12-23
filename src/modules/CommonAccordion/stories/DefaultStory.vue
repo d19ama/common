@@ -7,29 +7,20 @@ import {
 
 <template>
   <CommonAccordion>
-    <CommonAccordionItem name="one">
-      <template #header-text>
-        Accordion 1
-      </template>
-      <template #body>
-        Body slot used
-      </template>
-    </CommonAccordionItem>
-    <CommonAccordionItem name="two">
-      <template #header-text>
-        Accordion 2
-      </template>
-      <template #content>
-        Content slot used
-      </template>
-    </CommonAccordionItem>
-    <CommonAccordionItem name="three">
-      <template #header-text>
-        Accordion 3
-      </template>
-      <template #body>
-        Body slot used
-      </template>
-    </CommonAccordionItem>
+    <CommonAccordionItem
+      name="one"
+      header-text="Пункт 1"
+      body-text="Содержимое первого пункта"
+    />
+    <CommonAccordionItem
+      name="two"
+      header-text="Пункт 2"
+      body-text="Содержимое второго пункта"
+    />
+    <CommonAccordionItem
+      name="three"
+      header-text="Пункт 3"
+      body-text="Содержимое третьего пункта"
+    />
   </CommonAccordion>
 </template>

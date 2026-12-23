@@ -1,5 +1,5 @@
 $common-accordion-item-border-bottom: 1px solid var(--common-color-ui-secondary);
-$common-accordion-item-border-radius: none;
+$common-accordion-item-border-radius: 0;
 
 $common-accordion-header-color: var(--common-color-main);
 $common-accordion-header-color-hover: unset;
@@ -7,7 +7,7 @@ $common-accordion-header-color-active: unset;
 $common-accordion-header-bg: none;
 $common-accordion-header-bg-hover: none;
 $common-accordion-header-bg-active: none;
-$common-accordion-header-padding: 1rem 2rem 1rem 1rem;
+$common-accordion-header-padding: 1rem 4.5rem 1rem 1rem;
 $common-accordion-header-icon-color: inherit;
 
 $common-accordion-body-bg: none;

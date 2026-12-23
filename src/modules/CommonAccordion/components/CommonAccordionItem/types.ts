@@ -8,6 +8,7 @@ export type CommonAccordionItemProps = Pick<CommonAccordionItemType, 'name'>
   & {
     headerText?: string;
     bodyText?: string;
+    disabled?: boolean;
   };
 
 export type CommonAccordionItemSlots = {

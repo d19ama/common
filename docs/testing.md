@@ -9,6 +9,7 @@
 | Файл | Что проверяет |
 |---|---|
 | `src/modules/CommonSelect/__tests__/CommonSelect.test.ts` | Выбор пункта, `v-model:value`, закрытие списка |
+| `src/modules/CommonAccordion/__tests__/CommonAccordion.test.ts` | ARIA, клик, `multiple`, `disabled`, независимость экземпляров, стрелка вниз |
 | `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля |
 
 `tsconfig.app.json` исключает `src/**/__tests__/*` из сборки типов приложения. Рядом есть `tsconfig.vitest.json`.

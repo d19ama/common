@@ -1,1 +1,5 @@
-export { useCommonAccordion } from './useCommonAccordion';
+export {
+  commonAccordionContextKey,
+  useCommonAccordion,
+  type CommonAccordionContext,
+} from './useCommonAccordion';

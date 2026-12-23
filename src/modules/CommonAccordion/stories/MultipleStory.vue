@@ -8,37 +8,27 @@ import {
 <template>
   <CommonAccordion multiple>
     <CommonAccordionItem
-      name="one"
+      name="multiple-one"
+      header-text="Пункт 1"
+      body-text="Содержимое первого пункта"
       active
-    >
-      <template #header-text>
-        Accordion 1
-      </template>
-      <template #content>
-        Content slot
-      </template>
-    </CommonAccordionItem>
+    />
     <CommonAccordionItem
-      name="two"
+      name="multiple-two"
+      header-text="Пункт 2"
+      body-text="Содержимое второго пункта"
       active
-    >
-      <template #header-text>
-        Accordion 2
-      </template>
-      <template #content>
-        Content slot
-      </template>
-    </CommonAccordionItem>
+    />
     <CommonAccordionItem
-      name="three"
-      active
-    >
-      <template #header-text>
-        Accordion 3
-      </template>
-      <template #content>
-        Content slot
-      </template>
-    </CommonAccordionItem>
+      name="multiple-three"
+      header-text="Пункт 3"
+      body-text="Содержимое третьего пункта"
+    />
+    <CommonAccordionItem
+      name="multiple-disabled"
+      header-text="Недоступный пункт"
+      body-text="Этот пункт нельзя открыть"
+      disabled
+    />
   </CommonAccordion>
 </template>

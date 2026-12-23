@@ -1,31 +1,108 @@
-import { ref } from 'vue';
-import type { CommonAccordionItemType } from '../components/CommonAccordionItem/types';
+import {
+  type InjectionKey,
+  type MaybeRefOrGetter,
+  reactive,
+  toValue,
+  watch,
+} from 'vue';
 
-type State = Map<string, boolean>;
+export type CommonAccordionContext = {
+  isOpen: (name: string) => boolean;
+  toggle: (name: string) => void;
+  open: (name: string) => void;
+  register: (name: string, active: boolean) => void;
+  unregister: (name: string) => void;
+};
 
-const state = ref<State>(new Map());
+export const commonAccordionContextKey: InjectionKey<CommonAccordionContext>
+  = Symbol('commonAccordionContext');
 
-export function useCommonAccordion() {
-  function add(item: CommonAccordionItemType): void {
-    state.value.set(item.name, item.active);
+export function useCommonAccordion(multiple: MaybeRefOrGetter<boolean> = false): CommonAccordionContext {
+  const state = reactive(new Map<string, boolean>());
+
+  function isMultiple(): boolean {
+    return toValue(multiple);
   }
 
-  function toggle(name: CommonAccordionItemType['name']): void {
-    const current = state.value.get(name);
-
-    state.value.set(name, !current);
+  function isOpen(name: string): boolean {
+    return state.get(name) === true;
   }
 
-  function toggleAll(name: CommonAccordionItemType['name']): void {
-    state.value.forEach((value, key) => {
-      state.value.set(key, key === name && !value);
+  function closeOthers(except: string): void {
+    state.forEach((_value, key) => {
+      if (key !== except) {
+        state.set(key, false);
+      }
     });
   }
 
+  function hasOpenItem(): boolean {
+    for (const value of state.values()) {
+      if (value) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function setOpen(name: string, open: boolean): void {
+    state.set(name, open);
+
+    if (open && !isMultiple()) {
+      closeOthers(name);
+    }
+  }
+
+  function toggle(name: string): void {
+    setOpen(name, !isOpen(name));
+  }
+
+  function open(name: string): void {
+    setOpen(name, true);
+  }
+
+  function register(name: string, active: boolean): void {
+    if (state.has(name)) {
+      return;
+    }
+
+    // В одиночном режиме второй active не открывает ещё один пункт.
+    const nextActive = active && (isMultiple() || !hasOpenItem());
+
+    state.set(name, nextActive);
+  }
+
+  function unregister(name: string): void {
+    state.delete(name);
+  }
+
+  watch(() => isMultiple(), (value) => {
+    if (value) {
+      return;
+    }
+
+    let keptOpen = false;
+
+    state.forEach((isItemOpen, key) => {
+      if (!isItemOpen) {
+        return;
+      }
+
+      if (!keptOpen) {
+        keptOpen = true;
+        return;
+      }
+
+      state.set(key, false);
+    });
+  });
+
   return {
-    state,
-    add,
+    isOpen,
     toggle,
-    toggleAll,
+    open,
+    register,
+    unregister,
   };
 }
