@@ -29,6 +29,7 @@
 | `CommonSpinner` | `CommonSpinner`, `CommonSpinnerOverlay` |
 | `CommonTable` | `CommonTable` |
 | `CommonTabs` | `CommonTabs` |
+| `CommonTag` | `CommonTag` |
 | `CommonTextarea` | `CommonTextarea` |
 | `CommonTitle` | `CommonTitle` |
 | `CommonTooltip` | `CommonTooltip` |

@@ -25,6 +25,7 @@
 | `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |
 | `CommonTable` | [CommonTable.md](CommonTable.md) | Таблица |
 | `CommonTabs` | [CommonTabs.md](CommonTabs.md) | Ряд вкладок |
+| `CommonTag` | [CommonTag.md](CommonTag.md) | Метка с кликом и снятием |
 | `CommonTextarea` | [CommonTextarea.md](CommonTextarea.md) | Многострочное поле |
 | `CommonTitle` | [CommonTitle.md](CommonTitle.md) | Заголовок |
 | `CommonTooltip` | [CommonTooltip.md](CommonTooltip.md) | Подсказка |

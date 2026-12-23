@@ -20,6 +20,7 @@ export * from './CommonInputFile';
 export * from './CommonAccordion';
 export * from './CommonAvatar';
 export * from './CommonBadge';
+export * from './CommonTag';
 export * from './CommonTransition';
 export * from './CommonDatePicker';
 export * from './CommonLineClamp';
