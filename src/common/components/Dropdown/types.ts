@@ -3,8 +3,11 @@ import type { CommonGlobalPropSize } from '@/types';
 import type { ItemId } from '@/common/types/item-id';
 
 export type DropdownProps = {
+  id?: string;
   loading?: boolean;
   multiple?: boolean;
+  composite?: boolean;
+  activeId?: ItemId;
   size?: CommonGlobalPropSize;
 };
 

@@ -1,11 +1,17 @@
 <script setup lang="ts" generic="ID extends ItemId">
-import { computed } from 'vue';
+import {
+  computed,
+  nextTick,
+  useTemplateRef,
+  watch,
+} from 'vue';
 import type {
   DropdownEmits,
   DropdownItem,
   DropdownProps,
   DropdownSlots,
 } from './types';
+import { useDropdownPosition } from './useDropdownPosition';
 import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 import type { ItemId } from '@/common/types/item-id';
@@ -13,6 +19,7 @@ import type { ItemId } from '@/common/types/item-id';
 const props = withDefaults(defineProps<DropdownProps>(), {
   loading: false,
   multiple: false,
+  composite: false,
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
 });
 
@@ -30,6 +37,13 @@ const options = defineModel<DropdownItem<ID>[]>('options', {
   default: () => [],
 });
 
+const dropdownRef = useTemplateRef<HTMLElement>('dropdownRef');
+
+const {
+  placement,
+  maxHeight,
+} = useDropdownPosition(visible, dropdownRef);
+
 const hasOptions = computed<boolean>(() => {
   return !props.loading && options.value.length > 0;
 });
@@ -37,14 +51,42 @@ const hasOptions = computed<boolean>(() => {
 const elementClass = computed<HTMLElementClass>(() => {
   return [
     `dropdown--size-${props.size}`,
+    `dropdown--${placement.value}`,
   ];
 });
+
+const dropdownStyle = computed<Record<string, string> | undefined>(() => {
+  if (!maxHeight.value) {
+    return undefined;
+  }
+
+  return {
+    '--dropdown-max-height': maxHeight.value,
+  };
+});
+
+function optionDomId(item: DropdownItem<ID>): string | undefined {
+  if (!props.id) {
+    return undefined;
+  }
+
+  return `${props.id}-option-${String(item.id)}`;
+}
 
 function optionClass(item: DropdownItem<ID>): HTMLElementClass {
   return {
     'dropdown__item--selected': item.selected,
     'dropdown__item--disabled': item.disabled,
+    'dropdown__item--active': props.activeId !== undefined && item.id === props.activeId,
   };
+}
+
+function optionTabindex(item: DropdownItem<ID>): number {
+  if (props.composite || item.disabled) {
+    return -1;
+  }
+
+  return 0;
 }
 
 function selectOption(option: DropdownItem<ID>): void {
@@ -84,18 +126,52 @@ function selectOption(option: DropdownItem<ID>): void {
 }
 
 function onOptionKeydown(event: KeyboardEvent, option: DropdownItem<ID>): void {
+  if (props.composite) {
+    return;
+  }
+
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
     selectOption(option);
   }
 }
+
+// Клик по пункту не должен снимать фокус с поля ввода комбобокса.
+function onOptionMouseDown(event: MouseEvent): void {
+  if (!props.composite) {
+    return;
+  }
+
+  event.preventDefault();
+}
+
+watch(() => {
+  return props.activeId;
+}, async () => {
+  if (!visible.value) {
+    return;
+  }
+
+  await nextTick();
+
+  const active = dropdownRef.value?.querySelector('.dropdown__item--active');
+
+  if (active instanceof HTMLElement && typeof active.scrollIntoView === 'function') {
+    active.scrollIntoView({
+      block: 'nearest',
+    });
+  }
+});
 </script>
 
 <template>
   <div
     v-if="visible"
+    :id="props.id"
+    ref="dropdownRef"
     class="dropdown"
     :class="elementClass"
+    :style="dropdownStyle"
     role="listbox"
     :aria-multiselectable="props.multiple"
   >
@@ -105,13 +181,15 @@ function onOptionKeydown(event: KeyboardEvent, option: DropdownItem<ID>): void {
     >
       <li
         v-for="item in options"
+        :id="optionDomId(item)"
         :key="item.id"
         class="dropdown__item"
         :class="optionClass(item)"
         role="option"
         :aria-selected="item.selected"
         :aria-disabled="item.disabled"
-        :tabindex="item.disabled ? -1 : 0"
+        :tabindex="optionTabindex(item)"
+        @mousedown="onOptionMouseDown"
         @click="selectOption(item)"
         @keydown="onOptionKeydown($event, item)"
       >
@@ -138,6 +216,7 @@ function onOptionKeydown(event: KeyboardEvent, option: DropdownItem<ID>): void {
 
   display: block;
   width: calc(100% + 2px);
+  max-height: var(--dropdown-max-height, 15rem);
   overflow: auto;
   position: absolute;
   top: calc(100% + .5rem);
@@ -147,6 +226,12 @@ function onOptionKeydown(event: KeyboardEvent, option: DropdownItem<ID>): void {
   border-radius: var(--common-select-base-dropdown-border-radius);
   background-color: var(--common-select-base-dropdown-bg);
   transition: opacity var(--common-transition);
+  -webkit-overflow-scrolling: touch;
+
+  &--above {
+    top: auto;
+    bottom: calc(100% + .5rem);
+  }
 
   &__items {
     margin: 0;
@@ -163,8 +248,10 @@ function onOptionKeydown(event: KeyboardEvent, option: DropdownItem<ID>): void {
     color: var(--common-color-main);
     transition: background-color var(--common-transition);
     cursor: pointer;
+    touch-action: manipulation;
 
-    &:hover {
+    &:hover,
+    &--active {
       backdrop-filter: brightness(.95);
     }
 

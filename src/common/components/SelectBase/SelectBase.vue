@@ -17,13 +17,19 @@ import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 import { Dropdown } from '@/common/components/Dropdown';
 import type { DropdownItem } from '@/common/components/Dropdown/types';
 import type { ItemId } from '@/common/types/item-id';
+import { useComponentId } from '@/common/composables';
 
-const props = withDefaults(defineProps<SelectBaseProps>(), {
+const props = withDefaults(defineProps<SelectBaseProps & {
+  editable?: boolean;
+  listboxId?: string;
+  activeId?: ItemId;
+}>(), {
   placeholder: '',
   loading: false,
   multiple: false,
   disabled: false,
   dropdownVisible: true,
+  editable: false,
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
 });
 
@@ -47,6 +53,11 @@ const options = defineModel<SelectBaseOption<ID>[]>('options', {
 });
 
 const root = useTemplateRef<HTMLElement>('rootRef');
+const generatedListboxId = useComponentId('select-listbox');
+
+const listboxId = computed<string>(() => {
+  return props.listboxId || generatedListboxId;
+});
 
 const selectedOptions = computed<SelectBaseOption<ID>[]>(() => {
   return options.value.filter((option) => {
@@ -82,8 +93,27 @@ const elementClass = computed<HTMLElementClass>(() => {
     {
       'select-base--opened': opened.value && props.dropdownVisible,
       'select-base--disabled': props.disabled,
+      'select-base--editable': props.editable,
     },
   ];
+});
+
+const controlRole = computed<string | undefined>(() => {
+  if (props.editable) {
+    return undefined;
+  }
+
+  return 'combobox';
+});
+
+const controlTabindex = computed<number | undefined>(() => {
+  if (props.editable) {
+    return undefined;
+  }
+
+  return props.disabled
+    ? -1
+    : 0;
 });
 
 function syncValueFromOptions(currentOptions: SelectBaseOption<ID>[]): void {
@@ -131,7 +161,7 @@ function syncOptionsFromValue(): void {
   });
 }
 
-function hideDropdown(event: MouseEvent): void {
+function hideDropdown(event: Event): void {
   if (!root.value) {
     return;
   }
@@ -149,7 +179,7 @@ function validate(): void {
 }
 
 function onControlClick(): void {
-  if (props.disabled) {
+  if (props.disabled || props.editable) {
     return;
   }
 
@@ -158,7 +188,7 @@ function onControlClick(): void {
 }
 
 function onKeydown(event: KeyboardEvent): void {
-  if (props.disabled) {
+  if (props.disabled || props.editable) {
     return;
   }
 
@@ -188,12 +218,14 @@ onMounted(() => {
   syncOptionsFromValue();
 
   if (typeof document !== 'undefined') {
+    document.addEventListener('pointerdown', hideDropdown);
     document.addEventListener('click', hideDropdown);
   }
 });
 
 onUnmounted(() => {
   if (typeof document !== 'undefined') {
+    document.removeEventListener('pointerdown', hideDropdown);
     document.removeEventListener('click', hideDropdown);
   }
 });
@@ -215,11 +247,12 @@ watch(value, syncOptionsFromValue);
   >
     <div
       class="select-base__control"
-      role="combobox"
-      aria-haspopup="listbox"
-      :aria-expanded="isDropdownVisible"
-      :aria-disabled="props.disabled"
-      :tabindex="props.disabled ? -1 : 0"
+      :role="controlRole"
+      :aria-haspopup="props.editable ? undefined : 'listbox'"
+      :aria-expanded="props.editable ? undefined : isDropdownVisible"
+      :aria-disabled="props.editable ? undefined : props.disabled"
+      :aria-controls="!props.editable && isDropdownVisible ? listboxId : undefined"
+      :tabindex="controlTabindex"
       @click="onControlClick"
       @keydown="onKeydown"
     >
@@ -244,11 +277,14 @@ watch(value, syncOptionsFromValue);
       </slot>
     </div>
     <Dropdown
-      v-model:visible="isDropdownVisible"
+      :id="listboxId"
       v-model:options="options"
+      :visible="isDropdownVisible"
       :size="props.size"
       :loading="props.loading"
       :multiple="props.multiple"
+      :composite="props.editable"
+      :active-id="props.activeId"
       @change:selected="changeSelected"
     >
       <template
@@ -297,6 +333,13 @@ watch(value, syncOptionsFromValue);
 
     &:focus {
       outline: none;
+    }
+  }
+
+  &--editable {
+    #{$parent}__control {
+      cursor: text;
+      overflow: visible;
     }
   }
 

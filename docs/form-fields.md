@@ -34,7 +34,7 @@
 | `disabled` | `boolean` | Список выключен |
 | `placeholder` | `string` | Плейсхолдер |
 | `size` | `CommonGlobalPropSize` | Размер |
-| `dropdownVisible` | `boolean` | Можно ли открыть список. У `CommonSelect` по умолчанию `true` |
+| `dropdownVisible` | `boolean` | Можно ли открыть список. У `CommonSelect` и `CommonCombobox` по умолчанию `true` |
 | `validation` | `BaseValidation` | Vuelidate |
 
 `SelectBase` внутри держит модели `opened`, `value`, `options`. Наружу модуля это выходит по-разному: см. страницы `CommonSelect` и `CommonCombobox`.

@@ -15,6 +15,7 @@ export type CommonComboboxProps = InputBaseProps
     name?: string;
     loading?: boolean;
     searchError?: boolean;
+    filter?: boolean;
   };
 
 export type CommonComboboxOption<ID extends ItemId = string> = SelectBaseOption<ID>;
