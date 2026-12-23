@@ -51,6 +51,7 @@ import '@d19ama/common/common.css';
 - `CommonIcon` сам вставляет SVG-спрайт в документ. Хосту не нужен `vite-plugin-svg-sprite` и не нужен отдельный путь в `exports`. Спрайт лежит в JS-бандле, классы иконки — в `common.css`. Подробности — [modules/CommonIcon.md](modules/CommonIcon.md).
 - `CommonAlert` — сообщение в потоке страницы. Это не тост и не модалка. Цвет задаёт `status`, не тема кнопки. По умолчанию белый фон и граница статуса; заливка включается пропом `fill`. Подробности — [modules/CommonAlert.md](modules/CommonAlert.md).
 - `CommonSwitch` — переключатель на `<input type="checkbox" role="switch">`. Модель `checked`, как у чекбокса. Темы `transparent` нет. Подробности — [modules/CommonSwitch.md](modules/CommonSwitch.md).
+- `CommonCard` — контейнер сущности. Корень по умолчанию `article`, клик по карточке не обрабатывается. Ссылка или кнопка живут в слотах. `themeStyle` принимает `shadow | outline`, не общую заливку `fill | outline`. Подробности — [modules/CommonCard.md](modules/CommonCard.md).
 - `CommonBadge` показывает статус, акцию или короткую пометку. `CommonTag` — чип категории или фильтра с обязательным `id`. Подробности — [modules/CommonBadge.md](modules/CommonBadge.md) и [modules/CommonTag.md](modules/CommonTag.md).
 - `CommonTabs` рисует ряд вкладок. Панели появляются, если хост передал слоты `panel-${id}`.
 - Состояние аккордеона своё у каждого экземпляра. Имя пункта уникально внутри одного аккордеона.

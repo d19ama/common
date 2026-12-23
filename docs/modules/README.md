@@ -9,6 +9,7 @@
 | `CommonAvatar` | [CommonAvatar.md](CommonAvatar.md) | Фото или инициалы |
 | `CommonBadge` | [CommonBadge.md](CommonBadge.md) | Статус, акция, короткая пометка |
 | `CommonButton` | [CommonButton.md](CommonButton.md) | Кнопка, ссылка или `RouterLink` |
+| `CommonCard` | [CommonCard.md](CommonCard.md) | Блок сущности, настроек, превью |
 | `CommonCheckbox` | [CommonCheckbox.md](CommonCheckbox.md) | Флажок |
 | `CommonCombobox` | [CommonCombobox.md](CommonCombobox.md) | Поле с поиском по списку |
 | `CommonDatePicker` | [CommonDatePicker.md](CommonDatePicker.md) | Дата |

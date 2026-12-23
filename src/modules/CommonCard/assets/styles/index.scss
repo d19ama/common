@@ -1,0 +1,10 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-card-border-width: #{$common-card-border-width};
+  --common-card-background: #{$common-card-background};
+  --common-card-background-muted: #{$common-card-background-muted};
+  --common-card-border: #{$common-card-border};
+  --common-card-color: #{$common-card-color};
+  --common-card-shadow: #{$common-card-shadow};
+}

@@ -1,0 +1,15 @@
+$common-card-border-width: .0625rem;
+$common-card-background: var(--common-color-white);
+$common-card-background-muted: var(--common-color-ui-tertiary);
+$common-card-border: var(--common-color-primary-light);
+$common-card-color: var(--common-color-main);
+$common-card-shadow: 0 .25rem 1rem var(--common-color-black-10);
+
+:export {
+  common-card-border-width: $common-card-border-width;
+  common-card-background: $common-card-background;
+  common-card-background-muted: $common-card-background-muted;
+  common-card-border: $common-card-border;
+  common-card-color: $common-card-color;
+  common-card-shadow: $common-card-shadow;
+}

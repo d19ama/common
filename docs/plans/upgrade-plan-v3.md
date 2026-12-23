@@ -551,11 +551,11 @@
 
 ### Этап 4. CommonCard
 
-- [ ] Слоты `media`, `header`, `default`, `footer`, `actions`
-- [ ] Корень `article` или `div` / задокументированный `tag`
-- [ ] Клик по всей карточке не висит на `div`
-- [ ] Радиус `--common-border-radius`, фон и граница на токенах
-- [ ] Общий чек-лист этапа отмечен
+- [x] Слоты `media`, `header`, `default`, `footer`, `actions`
+- [x] Корень `article` или `div` / задокументированный `tag`
+- [x] Клик по всей карточке не висит на `div`
+- [x] Радиус `--common-border-radius`, фон и граница на токенах
+- [x] Общий чек-лист этапа отмечен
 
 ### Этап 5. CommonEmpty
 

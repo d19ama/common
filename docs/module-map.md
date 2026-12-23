@@ -13,6 +13,7 @@
 | `CommonAvatar` | `CommonAvatar` |
 | `CommonBadge` | `CommonBadge` |
 | `CommonButton` | `CommonButton` |
+| `CommonCard` | `CommonCard` |
 | `CommonCheckbox` | `CommonCheckbox` |
 | `CommonCombobox` | `CommonCombobox` |
 | `CommonDatePicker` | `CommonDatePicker` |
