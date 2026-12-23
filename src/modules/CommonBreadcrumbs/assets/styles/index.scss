@@ -1,0 +1,8 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-breadcrumbs-color: #{$common-breadcrumbs-color};
+  --common-breadcrumbs-link-color: #{$common-breadcrumbs-link-color};
+  --common-breadcrumbs-link-hover-color: #{$common-breadcrumbs-link-hover-color};
+  --common-breadcrumbs-separator-color: #{$common-breadcrumbs-separator-color};
+}

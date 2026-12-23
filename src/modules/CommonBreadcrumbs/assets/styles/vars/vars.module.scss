@@ -1,0 +1,11 @@
+$common-breadcrumbs-color: var(--common-color-main);
+$common-breadcrumbs-link-color: var(--common-color-black-70);
+$common-breadcrumbs-link-hover-color: var(--common-color-main);
+$common-breadcrumbs-separator-color: var(--common-color-black-50);
+
+:export {
+  common-breadcrumbs-color: $common-breadcrumbs-color;
+  common-breadcrumbs-link-color: $common-breadcrumbs-link-color;
+  common-breadcrumbs-link-hover-color: $common-breadcrumbs-link-hover-color;
+  common-breadcrumbs-separator-color: $common-breadcrumbs-separator-color;
+}

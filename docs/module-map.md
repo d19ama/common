@@ -12,6 +12,7 @@
 | `CommonAlert` | `CommonAlert` |
 | `CommonAvatar` | `CommonAvatar` |
 | `CommonBadge` | `CommonBadge` |
+| `CommonBreadcrumbs` | `CommonBreadcrumbs` |
 | `CommonButton` | `CommonButton` |
 | `CommonCard` | `CommonCard` |
 | `CommonCheckbox` | `CommonCheckbox` |
