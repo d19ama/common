@@ -13,9 +13,15 @@ const meta = {
   argTypes: {
     title: {
       control: 'text',
-      visible: {
-        control: 'boolean',
-      },
+    },
+    visible: {
+      control: 'boolean',
+    },
+    disabled: {
+      control: 'boolean',
+    },
+    label: {
+      control: 'text',
     },
     placement: {
       control: 'select',
@@ -38,15 +44,39 @@ const meta = {
       ] satisfies CommonTooltipPlacement[],
     },
   },
-  args: {},
+  args: {
+    title: 'Текст подсказки',
+    visible: true,
+    disabled: false,
+    label: 'Подсказка',
+    placement: 'top',
+  },
 } satisfies Meta<typeof CommonTooltip>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  render(args) {
+    return {
+      components: {
+        CommonTooltip,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <CommonTooltip v-bind="args" />
+      `,
+    };
+  },
+};
+
+export const WithSlot: Story = {
   args: {
-    visible: true,
+    title: '',
   },
   render(args) {
     return {
@@ -60,7 +90,12 @@ export const Default: Story = {
       },
       template: `
         <CommonTooltip v-bind="args">
-          tooltip
+          <template #activator>
+            <button type="button">
+              Наведи или сфокусируй
+            </button>
+          </template>
+          Содержимое слота
         </CommonTooltip>
       `,
     };

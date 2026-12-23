@@ -11,6 +11,8 @@ export type CommonTooltipProps = {
   title?: string;
   visible?: boolean;
   placement?: CommonTooltipPlacement;
+  disabled?: boolean;
+  label?: string;
 };
 
 export type CommonTooltipTippyProps = Pick<
@@ -24,5 +26,10 @@ export type CommonTooltipTippyProps = Pick<
 
 export type CommonTooltipSlots = {
   activator?: () => VNode[];
-  default?: (scope: { close?: Function }) => VNode[];
+  default?: (scope: CommonTooltipActions) => VNode[];
+};
+
+export type CommonTooltipExpose = {
+  show: () => void;
+  hide: () => void;
 };

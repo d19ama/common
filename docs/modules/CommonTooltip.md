@@ -6,9 +6,11 @@
 
 `CommonTooltip`.
 
-Типы: `CommonTooltipProps`, `CommonTooltipSlots`, `CommonTooltipTippyProps`, `CommonTooltipActions`, `CommonTooltipPlacement`.
+Типы: `CommonTooltipProps`, `CommonTooltipSlots`, `CommonTooltipTippyProps`, `CommonTooltipActions`, `CommonTooltipPlacement`, `CommonTooltipExpose`.
 
 `CommonTooltipPlacement` — `placement` из tippy. `CommonTooltipTippyProps` — набор `placement | offset | interactive | appendTo | trigger`. Компонент этот тип в пропсах целиком не принимает: наружу из перечисленного торчат `placement` и косвенно `trigger`.
+
+Экземпляр компонента отдаёт `show()` и `hide()`. Тип `CommonTooltipExpose`.
 
 ## Модель
 
@@ -19,19 +21,42 @@
 | Проп | По умолчанию | Смысл |
 |---|---|---|
 | `title` | `''` | Текст, если слот `default` пуст |
-| `visible` | `true` | `true` — триггер `mouseenter focus`. `false` — триггер `manual` |
+| `visible` | `true` | `true` — триггер `mouseenter focusin`. `false` — триггер `manual` |
 | `placement` | `'top'` | Сторона tippy |
+| `disabled` | `false` | Подсказка не открывается. Кнопка по умолчанию тоже `disabled` |
+| `label` | `'Подсказка'` | `aria-label` кнопки по умолчанию. На слот `activator` не действует |
 
-Смещение зашито: `[0, 8]`.
+Смещение зашито: `[0, 8]`. Максимальная ширина: `320`. Появление — по наведению, фокусу внутри активатора и касанию. Слой монтируется в `document.body`.
 
 ## Слоты
 
 | Слот | Смысл |
 |---|---|
-| `activator` | Элемент, на который вешается подсказка |
-| `default` | Содержимое. Scope `{ close }`. `close` прячет экземпляр tippy |
+| `activator` | Элемент, на который вешается подсказка. Если слота нет, рисуется кнопка с иконкой |
+| `default` | Содержимое. Scope `{ close }`. `close` прячет экземпляр tippy. Если слот пуст, рисуется `title` |
 
 Тип `CommonTooltipActions` — `{ close?: () => void }`.
+
+## Поведение
+
+Корень — обёртка `span.common-tooltip`. Подсказка получает `role="tooltip"`. Пока она открыта, на активатор ставится `aria-describedby` с `id` слоя. Триггер слушает `focusin`, поэтому клавиатура открывает подсказку и когда фокус на вложенной кнопке: событие `focus` до обёртки не всплывает.
+
+Кнопка по умолчанию — `type="button"` с доступным именем из `label`. Иконка внутри скрыта от чтения с экрана. Слот `activator` хост делает сам: внутри нужен фокусируемый узел, иначе обёртка получает `tabindex="0"`.
+
+Escape закрывает открытую подсказку и не снимает фокус. Указатель можно перевести на саму подсказку: слой интерактивный и не пропадает, пока курсор на активаторе или на содержимом. Касание открывает подсказку так же, как tippy по умолчанию.
+
+Пустые `title` и слот `default` подсказку не показывают. `disabled` вызывает `disable()` у экземпляра tippy. При `visible === false` открытие только через `show()`.
+
+Стили слоя ограничены темой `common-tooltip`: фон `--common-color-white`, текст `--common-color-main`, радиус `--common-border-radius`. При `prefers-reduced-motion: reduce` переход появления снимается.
+
+На сервере tippy не создаёт слой: `document` появляется после монтирования.
+
+## Ловушки
+
+- `visible` переключает способ открытия, а не текущую видимость. Для ручного режима передайте `visible="false"` и вызовите `show()` / `hide()` у экземпляра.
+- Слот `activator` без кнопки, ссылки или `tabindex` получает фокус на обёртке. Имя тогда задаёт содержимое слота.
+- Интерактивное содержимое со ссылками и кнопками остаётся подсказкой, не диалогом: фокус сам внутрь слоя не переходит.
+- Существенная информация не должна жить только в подсказке: на касании и при отключённом CSS слой можно не заметить.
 
 ## Файлы
 

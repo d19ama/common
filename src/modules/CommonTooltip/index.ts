@@ -6,4 +6,5 @@ export type {
   CommonTooltipSlots,
   CommonTooltipActions,
   CommonTooltipPlacement,
+  CommonTooltipExpose,
 } from './types';
