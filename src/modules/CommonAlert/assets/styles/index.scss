@@ -1,0 +1,19 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-alert-border-width: #{$common-alert-border-width};
+  --common-alert-background: #{$common-alert-background};
+  --common-alert-info-background: #{$common-alert-info-background};
+  --common-alert-info-border: #{$common-alert-info-border};
+  --common-alert-info-color: #{$common-alert-info-color};
+  --common-alert-success-background: #{$common-alert-success-background};
+  --common-alert-success-border: #{$common-alert-success-border};
+  --common-alert-success-color: #{$common-alert-success-color};
+  --common-alert-warning-background: #{$common-alert-warning-background};
+  --common-alert-warning-border: #{$common-alert-warning-border};
+  --common-alert-warning-color: #{$common-alert-warning-color};
+  --common-alert-error-background: #{$common-alert-error-background};
+  --common-alert-error-border: #{$common-alert-error-border};
+  --common-alert-error-color: #{$common-alert-error-color};
+  --common-alert-error-veil: #{$common-alert-error-veil};
+}

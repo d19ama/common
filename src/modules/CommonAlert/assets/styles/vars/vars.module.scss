@@ -1,0 +1,33 @@
+$common-alert-border-width: .125rem;
+$common-alert-background: var(--common-color-white);
+$common-alert-info-background: var(--common-color-info);
+$common-alert-info-border: var(--common-color-info);
+$common-alert-info-color: var(--common-color-main);
+$common-alert-success-background: var(--common-color-success);
+$common-alert-success-border: var(--common-color-success);
+$common-alert-success-color: var(--common-color-main);
+$common-alert-warning-background: var(--common-color-warning);
+$common-alert-warning-border: var(--common-color-warning);
+$common-alert-warning-color: var(--common-color-main);
+$common-alert-error-background: var(--common-color-error);
+$common-alert-error-border: var(--common-color-error);
+$common-alert-error-color: var(--common-color-main);
+$common-alert-error-veil: var(--common-color-white-70);
+
+:export {
+  common-alert-border-width: $common-alert-border-width;
+  common-alert-background: $common-alert-background;
+  common-alert-info-background: $common-alert-info-background;
+  common-alert-info-border: $common-alert-info-border;
+  common-alert-info-color: $common-alert-info-color;
+  common-alert-success-background: $common-alert-success-background;
+  common-alert-success-border: $common-alert-success-border;
+  common-alert-success-color: $common-alert-success-color;
+  common-alert-warning-background: $common-alert-warning-background;
+  common-alert-warning-border: $common-alert-warning-border;
+  common-alert-warning-color: $common-alert-warning-color;
+  common-alert-error-background: $common-alert-error-background;
+  common-alert-error-border: $common-alert-error-border;
+  common-alert-error-color: $common-alert-error-color;
+  common-alert-error-veil: $common-alert-error-veil;
+}

@@ -5,6 +5,7 @@
 | Модуль | Страница | Роль |
 | --- | --- | --- |
 | `CommonAccordion` | [CommonAccordion.md](CommonAccordion.md) | Раскрывающиеся пункты |
+| `CommonAlert` | [CommonAlert.md](CommonAlert.md) | Сообщение на странице |
 | `CommonAvatar` | [CommonAvatar.md](CommonAvatar.md) | Фото или инициалы |
 | `CommonBadge` | [CommonBadge.md](CommonBadge.md) | Статус, акция, короткая пометка |
 | `CommonButton` | [CommonButton.md](CommonButton.md) | Кнопка, ссылка или `RouterLink` |

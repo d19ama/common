@@ -531,13 +531,13 @@
 
 ### Этап 2. CommonAlert
 
-- [ ] Проп `status`: `info | success | warning | error`
-- [ ] Цвета статуса из существующих `--common-color-info/success/warning/error`
-- [ ] Иконка статуса из `CommonIcon`
-- [ ] Модель `visible`, закрытие и событие `close`
-- [ ] `role="alert"` для ошибки, `role="status"` для остальных
-- [ ] Статус читается не только по цвету
-- [ ] Общий чек-лист этапа отмечен
+- [x] Проп `status`: `info | success | warning | error`
+- [x] Цвета статуса из существующих `--common-color-info/success/warning/error`
+- [x] Иконка статуса из `CommonIcon`
+- [x] Модель `visible`, закрытие и событие `close`
+- [x] `role="alert"` для ошибки, `role="status"` для остальных
+- [x] Статус читается не только по цвету
+- [x] Общий чек-лист этапа отмечен
 
 ### Этап 3. CommonSwitch
 

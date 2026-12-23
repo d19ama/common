@@ -57,6 +57,7 @@ const preview: Preview = {
           'Data',
           'Form',
           'Actions',
+          'Feedback',
           'Layout',
         ],
       },

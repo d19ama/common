@@ -10,6 +10,7 @@
 | Стиль текста | `theme`, `text`, `inverted`. Тип `CommonGlobalPropTextStyle`. По умолчанию `theme`. |
 | Тема `form` | Дополнительное значение темы у `CommonCheckbox` и `CommonRadio`. В общую шкалу темы не входит. Значение по умолчанию у этих двух компонентов. |
 | Тема `icon` | Дополнительное значение темы у `CommonButton`. |
+| Статус | `info`, `success`, `warning`, `error`. Проп `status` у `CommonAlert`. Это не тема кнопки. Цвета — `--common-color-info`, `--common-color-success`, `--common-color-warning`, `--common-color-error`. |
 | Токен | CSS-переменная `--common-*` на `:root`. |
 | Брейкпоинт JS | Числа `COMMON_BREAKPOINTS`: 320, 768, 1024, 1440, 1920. Их читает `useCommonBreakpoints`. |
 | Сетка | Классы `col-*` в `src/assets/styles/utils/grid.scss`. Пороги 1240, 1024, 768, 480. С брейкпоинтами JS не совпадают. |

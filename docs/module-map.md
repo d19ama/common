@@ -9,6 +9,7 @@
 | Модуль | Рантайм |
 |---|---|
 | `CommonAccordion` | `CommonAccordion`, `CommonAccordionItem` |
+| `CommonAlert` | `CommonAlert` |
 | `CommonAvatar` | `CommonAvatar` |
 | `CommonBadge` | `CommonBadge` |
 | `CommonButton` | `CommonButton` |
