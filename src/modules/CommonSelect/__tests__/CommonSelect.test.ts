@@ -36,11 +36,11 @@ function makeOptions(): CommonSelectOption[] {
   ];
 }
 
-function mountWithVModel(props: Record<string, unknown> = {}) {
+function mountWithVModel(props: Record<string, unknown> = {}, initialOptions: CommonSelectOption[] = makeOptions()) {
   const value = ref<string | string[]>(props.multiple
     ? []
     : '');
-  const options = ref(makeOptions());
+  const options = ref(initialOptions);
 
   const Wrapper = defineComponent({
     setup() {
@@ -218,5 +218,103 @@ describe('commonSelect', () => {
     await nextTick();
 
     expect(wrapper.find('.dropdown__items').exists()).toBe(false);
+    expect(wrapper.find('.common-select__loading').exists()).toBe(true);
+  });
+
+  it('shows empty text when there are no options', async () => {
+    const {
+      wrapper,
+    } = mountWithVModel({}, []);
+
+    await wrapper.find('.select-base__control').trigger('click');
+    await nextTick();
+
+    expect(wrapper.find('.common-select__empty').text()).toBe('Нет вариантов');
+  });
+
+  it('exposes combobox semantics on the control', () => {
+    const {
+      wrapper,
+    } = mountWithVModel({
+      label: 'City',
+      required: true,
+    });
+
+    const control = wrapper.get('.select-base__control');
+
+    expect(control.attributes('role')).toBe('combobox');
+    expect(control.attributes('aria-haspopup')).toBe('listbox');
+    expect(control.attributes('aria-expanded')).toBe('false');
+    expect(control.attributes('aria-label')).toBe('City');
+    expect(control.attributes('aria-required')).toBe('true');
+  });
+
+  it('opens with arrows and selects the active option with Enter', async () => {
+    const {
+      wrapper,
+      value,
+    } = mountWithVModel();
+
+    const control = wrapper.get('.select-base__control');
+
+    await control.trigger('keydown', {
+      key: 'ArrowDown',
+    });
+    await nextTick();
+
+    expect(wrapper.find('.dropdown').exists()).toBe(true);
+    expect(control.attributes('aria-expanded')).toBe('true');
+    expect(control.attributes('aria-activedescendant')).toContain('option-1');
+
+    await control.trigger('keydown', {
+      key: 'ArrowDown',
+    });
+    await nextTick();
+
+    expect(control.attributes('aria-activedescendant')).toContain('option-2');
+
+    await control.trigger('keydown', {
+      key: 'Enter',
+    });
+    await nextTick();
+
+    expect(value.value).toBe('2');
+    expect(wrapper.find('.dropdown').exists()).toBe(false);
+  });
+
+  it('closes the list on Escape', async () => {
+    const {
+      wrapper,
+    } = mountWithVModel();
+
+    const control = wrapper.get('.select-base__control');
+
+    await control.trigger('click');
+    await nextTick();
+
+    expect(wrapper.find('.dropdown').exists()).toBe(true);
+
+    await control.trigger('keydown', {
+      key: 'Escape',
+    });
+    await nextTick();
+
+    expect(wrapper.find('.dropdown').exists()).toBe(false);
+  });
+
+  it('jumps to an option by typed letters', async () => {
+    const {
+      wrapper,
+    } = mountWithVModel();
+
+    const control = wrapper.get('.select-base__control');
+
+    await control.trigger('keydown', {
+      key: 'T',
+    });
+    await nextTick();
+
+    expect(wrapper.find('.dropdown').exists()).toBe(true);
+    expect(control.attributes('aria-activedescendant')).toContain('option-2');
   });
 });

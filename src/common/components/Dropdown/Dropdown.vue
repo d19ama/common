@@ -42,6 +42,9 @@ const dropdownRef = useTemplateRef<HTMLElement>('dropdownRef');
 const {
   placement,
   maxHeight,
+  maxWidth,
+  shiftX,
+  positioned,
 } = useDropdownPosition(visible, dropdownRef);
 
 const hasOptions = computed<boolean>(() => {
@@ -52,16 +55,17 @@ const elementClass = computed<HTMLElementClass>(() => {
   return [
     `dropdown--size-${props.size}`,
     `dropdown--${placement.value}`,
+    {
+      'dropdown--positioned': positioned.value,
+    },
   ];
 });
 
-const dropdownStyle = computed<Record<string, string> | undefined>(() => {
-  if (!maxHeight.value) {
-    return undefined;
-  }
-
+const dropdownStyle = computed<Record<string, string>>(() => {
   return {
-    '--dropdown-max-height': maxHeight.value,
+    '--dropdown-max-height': maxHeight.value || '15rem',
+    '--dropdown-max-width': maxWidth.value || 'none',
+    '--dropdown-shift-x': shiftX.value,
   };
 });
 
@@ -81,12 +85,8 @@ function optionClass(item: DropdownItem<ID>): HTMLElementClass {
   };
 }
 
-function optionTabindex(item: DropdownItem<ID>): number {
-  if (props.composite || item.disabled) {
-    return -1;
-  }
-
-  return 0;
+function optionTabindex(): number {
+  return -1;
 }
 
 function selectOption(option: DropdownItem<ID>): void {
@@ -136,12 +136,8 @@ function onOptionKeydown(event: KeyboardEvent, option: DropdownItem<ID>): void {
   }
 }
 
-// Клик по пункту не должен снимать фокус с поля ввода комбобокса.
+// Клик по пункту не должен снимать фокус с поля или кнопки списка.
 function onOptionMouseDown(event: MouseEvent): void {
-  if (!props.composite) {
-    return;
-  }
-
   event.preventDefault();
 }
 
@@ -188,7 +184,7 @@ watch(() => {
         role="option"
         :aria-selected="item.selected"
         :aria-disabled="item.disabled"
-        :tabindex="optionTabindex(item)"
+        :tabindex="optionTabindex()"
         @mousedown="onOptionMouseDown"
         @click="selectOption(item)"
         @keydown="onOptionKeydown($event, item)"
@@ -216,8 +212,10 @@ watch(() => {
 
   display: block;
   width: calc(100% + 2px);
+  max-width: var(--dropdown-max-width, none);
   max-height: var(--dropdown-max-height, 15rem);
   overflow: auto;
+  overscroll-behavior: contain;
   position: absolute;
   top: calc(100% + .5rem);
   left: -1px;
@@ -225,8 +223,13 @@ watch(() => {
   border: var(--common-select-base-dropdown-border);
   border-radius: var(--common-select-base-dropdown-border-radius);
   background-color: var(--common-select-base-dropdown-bg);
-  transition: opacity var(--common-transition);
+  visibility: hidden;
+  transform: translateX(var(--dropdown-shift-x, 0px));
   -webkit-overflow-scrolling: touch;
+
+  &--positioned {
+    visibility: visible;
+  }
 
   &--above {
     top: auto;
@@ -249,10 +252,16 @@ watch(() => {
     transition: background-color var(--common-transition);
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 
-    &:hover,
     &--active {
-      backdrop-filter: brightness(.95);
+      background-color: var(--common-color-unaccented-light);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--common-color-unaccented-light);
+      }
     }
 
     &--selected {

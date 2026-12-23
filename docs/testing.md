@@ -8,9 +8,9 @@
 
 | Файл | Что проверяет |
 |---|---|
-| `src/modules/CommonSelect/__tests__/CommonSelect.test.ts` | Выбор пункта, `v-model:value`, закрытие списка |
+| `src/modules/CommonSelect/__tests__/CommonSelect.test.ts` | Выбор пункта, `v-model:value`, клавиатура, пустой список, загрузка |
 | `src/modules/CommonCombobox/__tests__/CommonCombobox.test.ts` | Фильтр, выбор, клавиатура, `search`, пустой результат |
-| `src/common/components/Dropdown/__tests__/resolveDropdownPlacement.test.ts` | Сторона списка и ограничение высоты |
+| `src/common/components/Dropdown/__tests__/resolveDropdownPlacement.test.ts` | Сторона списка, высота, ширина, сдвиг и пересечение областей |
 | `src/modules/CommonAccordion/__tests__/CommonAccordion.test.ts` | ARIA, клик, `multiple`, `disabled`, независимость экземпляров, стрелка вниз |
 | `src/modules/CommonButton/__tests__/CommonButton.test.ts` | Тег, `click`, `disabled`, `loading`, ссылка, `download`, `RouterLink`, `aria-label` |
 | `src/modules/CommonTag/__tests__/CommonTag.test.ts` | Текст, `click`, `remove:tag` |

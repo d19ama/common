@@ -8,7 +8,7 @@
 | `SelectBase` | `src/common/components/SelectBase` | `CommonSelect`, `CommonCombobox` |
 | `Dropdown` | `src/common/components/Dropdown` | `SelectBase` |
 
-`SelectBase` для `CommonCombobox` включает режим `editable`: роль `combobox` стоит на поле ввода, клик по обёртке список не переключает. `Dropdown` ставит список вниз или вверх по свободному месту viewport и ограничивает высоту. Расчёт стороны — `resolveDropdownPlacement`.
+`SelectBase` для `CommonCombobox` включает режим `editable`: роль `combobox` стоит на поле ввода, клик по обёртке список не переключает. У `CommonSelect` та же база держит клавиатуру списка: стрелки, Home/End, Enter, набор букв, `aria-activedescendant`. `Dropdown` ставит список вниз или вверх по свободному месту, ограничивает высоту и ширину и сдвигает список по горизонтали. Доступная область — пересечение `visualViewport` и предков с обрезкой overflow. Расчёт стороны — `resolveDropdownPlacement`.
 
 Поля и слоты, которые из-за этого видны на публичных пропсах, собраны в [form-fields.md](form-fields.md).
 
