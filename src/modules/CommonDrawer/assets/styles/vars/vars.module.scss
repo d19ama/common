@@ -1,0 +1,17 @@
+$common-drawer-overlay-background: var(--common-color-black-50);
+$common-drawer-overlay-backdrop-filter: blur(2px);
+$common-drawer-container-background: var(--common-color-white);
+$common-drawer-border: 1px solid var(--common-color-black-10);
+$common-drawer-shadow: 0 0 1.5rem var(--common-color-black-20);
+$common-drawer-focus-color: var(--common-color-ui-primary);
+$common-drawer-z-index: 999;
+
+:export {
+  common-drawer-overlay-background: $common-drawer-overlay-background;
+  common-drawer-overlay-backdrop-filter: $common-drawer-overlay-backdrop-filter;
+  common-drawer-container-background: $common-drawer-container-background;
+  common-drawer-border: $common-drawer-border;
+  common-drawer-shadow: $common-drawer-shadow;
+  common-drawer-focus-color: $common-drawer-focus-color;
+  common-drawer-z-index: $common-drawer-z-index;
+}

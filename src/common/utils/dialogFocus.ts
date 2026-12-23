@@ -17,7 +17,7 @@ function isVisible(element: HTMLElement): boolean {
   return style.display !== 'none' && style.visibility !== 'hidden';
 }
 
-export function getModalFocusableElements(root: HTMLElement): HTMLElement[] {
+export function getDialogFocusableElements(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
     .filter((element) => {
       return !element.hasAttribute('disabled')
@@ -26,15 +26,15 @@ export function getModalFocusableElements(root: HTMLElement): HTMLElement[] {
     });
 }
 
-export function focusModalRoot(root: HTMLElement): void {
-  const focusable = getModalFocusableElements(root);
+export function focusDialogRoot(root: HTMLElement): void {
+  const focusable = getDialogFocusableElements(root);
   const target = focusable[0] ?? root;
 
   target.focus();
 }
 
-export function trapModalTab(event: KeyboardEvent, root: HTMLElement): void {
-  const focusable = getModalFocusableElements(root);
+export function trapDialogTab(event: KeyboardEvent, root: HTMLElement): void {
+  const focusable = getDialogFocusableElements(root);
 
   if (focusable.length === 0) {
     event.preventDefault();

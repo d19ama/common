@@ -20,6 +20,7 @@
 | `CommonDatePicker` | `CommonDatePicker` |
 | `CommonDivider` | `CommonDivider` |
 | `CommonDropdown` | `CommonDropdown` |
+| `CommonDrawer` | `CommonDrawer` |
 | `CommonEmpty` | `CommonEmpty` |
 | `CommonIcon` | `CommonIcon` |
 | `CommonImage` | `CommonImage`, `imagePreloader` |

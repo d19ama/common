@@ -101,4 +101,4 @@
 
 ## Файлы
 
-`CommonDropdown.vue`, `types.ts`, `useCommonDropdownPosition.ts`, `assets/styles/index.scss`. Расчёт стороны берётся из внутреннего `resolveDropdownPlacement`, сам `Dropdown` селекта не используется.
+`CommonDropdown.vue`, `types.ts`, `composables/useCommonDropdownPosition.ts`, `assets/styles/index.scss`. Расчёт стороны берётся из внутреннего `resolveDropdownPlacement`, сам `Dropdown` селекта не используется.

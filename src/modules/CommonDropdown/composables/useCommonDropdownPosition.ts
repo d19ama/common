@@ -5,7 +5,7 @@ import {
   ref,
   watch,
 } from 'vue';
-import type { CommonDropdownPlacement } from './types';
+import type { CommonDropdownPlacement } from '../types';
 import {
   DROPDOWN_GAP_PX,
   DROPDOWN_VIEWPORT_PADDING_PX,

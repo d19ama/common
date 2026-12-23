@@ -1,0 +1,11 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-drawer-overlay-background: #{$common-drawer-overlay-background};
+  --common-drawer-overlay-backdrop-filter: #{$common-drawer-overlay-backdrop-filter};
+  --common-drawer-container-background: #{$common-drawer-container-background};
+  --common-drawer-border: #{$common-drawer-border};
+  --common-drawer-shadow: #{$common-drawer-shadow};
+  --common-drawer-focus-color: #{$common-drawer-focus-color};
+  --common-drawer-z-index: #{$common-drawer-z-index};
+}

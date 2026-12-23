@@ -6,7 +6,7 @@ function shouldKeep(element: HTMLElement, nodes: HTMLElement[]): boolean {
   });
 }
 
-export function clearModalBackgroundInert(): void {
+export function clearDialogBackgroundInert(): void {
   for (const element of inertedElements) {
     element.inert = false;
     element.removeAttribute('inert');
@@ -15,8 +15,8 @@ export function clearModalBackgroundInert(): void {
   inertedElements.length = 0;
 }
 
-export function setModalBackgroundInert(nodes: HTMLElement[]): void {
-  clearModalBackgroundInert();
+export function setDialogBackgroundInert(nodes: HTMLElement[]): void {
+  clearDialogBackgroundInert();
 
   if (nodes.length === 0 || typeof document === 'undefined') {
     return;

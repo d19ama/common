@@ -597,14 +597,14 @@
 
 ### Этап 9. CommonDrawer
 
-- [ ] Модель `visible`
-- [ ] `placement`: `left | right | bottom`
-- [ ] `role="dialog"`, `aria-modal="true"`, имя из заголовка
-- [ ] Фокус внутри, Escape, оверлей, возврат фокуса
-- [ ] Прокрутка `body` согласована со стеком `CommonModal`
-- [ ] `inert` фона снимается при закрытии и размонтировании
-- [ ] `prefers-reduced-motion` без сдвига
-- [ ] Общий чек-лист этапа отмечен
+- [x] Модель `visible`
+- [x] `placement`: `left | right | bottom`
+- [x] `role="dialog"`, `aria-modal="true"`, имя из заголовка
+- [x] Фокус внутри, Escape, оверлей, возврат фокуса
+- [x] Прокрутка `body` согласована со стеком `CommonModal`
+- [x] `inert` фона снимается при закрытии и размонтировании
+- [x] `prefers-reduced-motion` без сдвига
+- [x] Общий чек-лист этапа отмечен
 
 ### Этап 10. CommonToast
 

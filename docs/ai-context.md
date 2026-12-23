@@ -56,10 +56,11 @@ import '@d19ama/common/common.css';
 - `CommonSkeleton` — каркас загрузки списка и карточки. Сама плашка `aria-hidden`. Статус «Загрузка» ставит `CommonSkeletonGroup` или хост. Спиннер остаётся для короткого ожидания и кнопки. Подробности — [modules/CommonSkeleton.md](modules/CommonSkeleton.md).
 - `CommonBreadcrumbs` — цепочка разделов: `nav` > `ol` > `li`. Последний пункт без ссылки и с `aria-current="page"`, даже если у него есть `to`. Имя `nav` по умолчанию — «Навигационная цепочка». Подробности — [modules/CommonBreadcrumbs.md](modules/CommonBreadcrumbs.md).
 - `CommonDropdown` — публичное меню действий. Внутренний `Dropdown` селекта наружу не экспортируется. Модель `opened`. Контекстное меню — тот же компонент, проп `trigger`. Тема меню — `light | dark`, не шкала кнопки. Подробности — [modules/CommonDropdown.md](modules/CommonDropdown.md).
+- `CommonDrawer` — боковая или нижняя панель. Модель `visible`, как у модалки. `placement`: `left | right | bottom`. На ширине до `768px` боковая панель занимает всю ширину. Подробности — [modules/CommonDrawer.md](modules/CommonDrawer.md).
 - `CommonBadge` показывает статус, акцию или короткую пометку. `CommonTag` — чип категории или фильтра с обязательным `id`. Подробности — [modules/CommonBadge.md](modules/CommonBadge.md) и [modules/CommonTag.md](modules/CommonTag.md).
 - `CommonTabs` рисует ряд вкладок. Панели появляются, если хост передал слоты `panel-${id}`.
 - Состояние аккордеона своё у каждого экземпляра. Имя пункта уникально внутри одного аккордеона.
-- Модалки одного приложения складываются в общий список. На экране верхняя, нижние остаются в DOM скрытыми.
+- Модалки и панели `CommonDrawer` одного приложения складываются в общий список диалогов. На экране верхний диалог, нижние остаются в DOM скрытыми. Блокировка прокрутки `body` одна на этот список.
 - `CommonLink` на строку `to` со схемой URL или с `//` рендерит `<a>`. Внешний `http(s)` по умолчанию открывается с `target="_blank"` и `rel="noopener noreferrer"`. Иначе рендерит `RouterLink`, компонент должен быть зарегистрирован в приложении.
 - `CommonButton` с `to` или `tag="RouterLink"` тоже рендерит `RouterLink`. С `href` или `tag="a"` рендерит `<a>`.
 - Локальный `src/main.ts` подставляет `RouterLinkStub`.

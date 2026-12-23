@@ -43,7 +43,8 @@ src/
 ├── modules/                 # публичные компоненты
 ├── common/
 │   ├── components/          # InputBase, SelectBase, Dropdown
-│   ├── composables/         # useComponentId
+│   ├── composables/         # useComponentId, useDialogStack
+│   ├── utils/               # фокус и inert диалога
 │   └── types/               # ItemId
 ├── assets/styles/
 ├── assets/fonts/            # в npm не входит
@@ -51,7 +52,7 @@ src/
 ├── constants/ composables/ types/
 ```
 
-`useComponentId` живёт во внутреннем `src/common/composables` и с корня пакета не экспортируется. С корня экспортируется только `useCommonBreakpoints`.
+`useComponentId` и `useDialogStack` живут во внутреннем `src/common/composables` и с корня пакета не экспортируются. Функции фокуса и `inert` диалога лежат в `src/common/utils`. С корня экспортируется только `useCommonBreakpoints`.
 
 ## Модуль компонента
 

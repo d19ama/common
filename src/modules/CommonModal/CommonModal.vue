@@ -12,21 +12,21 @@ import {
   CommonTitle,
   CommonTransition,
 } from '../';
-import { useCommonModalStore } from './composables';
-import {
-  clearModalBackgroundInert,
-  setModalBackgroundInert,
-} from './composables/modalBackground';
-import {
-  focusModalRoot,
-  trapModalTab,
-} from './composables/modalFocus';
 import type {
   CommonModalProps,
   CommonModalSlots,
 } from './types';
 import type { HTMLElementClass } from '@/types';
 import { useComponentId } from '@/common/composables';
+import { useDialogStack } from '@/common/composables/useDialogStack';
+import {
+  clearDialogBackgroundInert,
+  setDialogBackgroundInert,
+} from '@/common/utils/dialogBackground';
+import {
+  focusDialogRoot,
+  trapDialogTab,
+} from '@/common/utils/dialogFocus';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
 defineOptions({
@@ -52,7 +52,7 @@ const {
   add,
   remove,
   active,
-} = useCommonModalStore();
+} = useDialogStack();
 
 const titleId = useComponentId('modal-title');
 
@@ -171,7 +171,7 @@ async function finishLeave(): Promise<void> {
   await nextTick();
 
   if (active.value === undefined) {
-    clearModalBackgroundInert();
+    clearDialogBackgroundInert();
     restoreFocus();
   }
 }
@@ -183,16 +183,16 @@ function syncActiveEnvironment(): void {
 
   if (!isActive.value) {
     if (active.value === undefined) {
-      clearModalBackgroundInert();
+      clearDialogBackgroundInert();
     }
 
     return;
   }
 
-  setModalBackgroundInert(collectModalNodes());
+  setDialogBackgroundInert(collectModalNodes());
 
   if (dialogRef.value) {
-    focusModalRoot(dialogRef.value);
+    focusDialogRoot(dialogRef.value);
   }
 }
 
@@ -224,7 +224,7 @@ function onDocumentKeydown(event: KeyboardEvent): void {
     return;
   }
 
-  trapModalTab(event, dialogRef.value);
+  trapDialogTab(event, dialogRef.value);
 }
 
 watch(
@@ -275,7 +275,7 @@ watch(isActive, async (value) => {
   syncActiveEnvironment();
 
   if (!value && active.value === undefined) {
-    clearModalBackgroundInert();
+    clearDialogBackgroundInert();
   }
 });
 
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
   });
 
   if (active.value === undefined) {
-    clearModalBackgroundInert();
+    clearDialogBackgroundInert();
   }
 
   if (visible.value && active.value === undefined) {

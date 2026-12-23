@@ -23,7 +23,7 @@ import type {
   CommonDropdownTheme,
   CommonDropdownTrigger,
 } from './types';
-import { useCommonDropdownPosition } from './useCommonDropdownPosition';
+import { useCommonDropdownPosition } from './composables';
 import type { HTMLElementClass } from '@/types';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 import { useComponentId } from '@/common/composables';
