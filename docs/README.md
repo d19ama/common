@@ -11,7 +11,8 @@
 | Стили и токены | [styles.md](styles.md) |
 | Поля ввода и селекта | [form-fields.md](form-fields.md) |
 | Термин | [glossary.md](glossary.md) |
-| Патч, минор, мажор | [versioning.md](versioning.md) |
+| Патч, минор или мажор | [versioning.md](versioning.md) |
+| План новых компонентов v3 | [plans/upgrade-plan-v3.md](plans/upgrade-plan-v3.md) |
 
 Установка и короткий пример — в `README.md` корня пакета.
 
