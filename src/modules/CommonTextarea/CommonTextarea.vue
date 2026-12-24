@@ -286,5 +286,12 @@ function validate(): void {
       resize: both;
     }
   }
+
+  // iOS Safari увеличивает страницу, если поле мельче 16px. Кегль один у всех полей формы.
+  @media (hover: none) and (pointer: coarse) {
+    #{$parent}__field {
+      font-size: 1rem;
+    }
+  }
 }
 </style>

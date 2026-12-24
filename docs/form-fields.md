@@ -25,6 +25,10 @@
 
 `CommonInput`, `CommonTextarea` и `CommonInputFile` передают в базу `id` поля: подпись становится `<label for>`, ошибка и подсказка получают `id` для `aria-describedby`. У `CommonSelect`, `CommonCombobox` и `CommonDatePicker` подпись пока остаётся `div`.
 
+## Кегль на тач-экране
+
+На устройствах с `(hover: none) and (pointer: coarse)` текст `CommonInput`, `CommonTextarea`, `CommonSelect` и `CommonCombobox` (значение и плейсхолдер) всегда `1rem`, какой бы `size` ни был задан. Так iOS Safari не увеличивает страницу при фокусе, а поля формы стоят в одном кегле. Высота и паддинги по-прежнему идут от `size`. Размер поля с мышью не меняется.
+
 ## Поля SelectBase
 
 Их добавляют `CommonSelect` и `CommonCombobox` вместе с полями InputBase.

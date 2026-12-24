@@ -752,5 +752,13 @@ watch(options, () => {
     opacity: .5;
     pointer-events: none;
   }
+
+  // Кегль один у всех полей формы: на тач-экране их тянет к 16px правило против iOS-зума у Input, Textarea и Combobox.
+  @media (hover: none) and (pointer: coarse) {
+    #{$parent}__selected,
+    #{$parent}__placeholder {
+      font-size: 1rem;
+    }
+  }
 }
 </style>
