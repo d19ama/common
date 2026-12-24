@@ -430,6 +430,21 @@ describe('даты', () => {
     ))).message).toBe('Дата не может быть раньше 10.05.2024');
   });
 
+  it('minDate и maxDate читают строки `дд.мм.гггг` и `гггг.мм.дд`, не путая день и месяц', async () => {
+    const min = minDate('2024-05-10');
+    const max = maxDate('10.05.2024');
+
+    expect(await isValid(min, '10.05.2024')).toBe(true);
+    expect(await isValid(min, '09.05.2024')).toBe(false);
+    expect(await isValid(min, '2024.05.10')).toBe(true);
+    expect(await isValid(min, '2024.05.09')).toBe(false);
+    // 05.10.2024 — это 5 октября, а не 10 мая.
+    expect(await isValid(max, '05.10.2024')).toBe(false);
+    expect(await isValid(max, '10.05.2024')).toBe(true);
+    expect(await isValid(max, '31.02.2024')).toBe(false);
+    expect((await run(max, '11.05.2024')).message).toBe('Дата не может быть позже 10.05.2024');
+  });
+
   it('maxDate сравнивает по дням', async () => {
     const rule = maxDate(new Date(
       2024,

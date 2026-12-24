@@ -27,6 +27,9 @@ const props = withDefaults(defineProps<SelectBaseProps & {
   label?: string;
   required?: boolean;
   invalid?: boolean;
+  // Подпись и описание поля живут в `InputBase`, управляющему элементу их нужно указать по id.
+  labelledby?: string;
+  describedby?: string;
 }>(), {
   placeholder: '',
   loading: false,
@@ -107,8 +110,9 @@ const currentActiveId = computed<ItemId | undefined>(() => {
   return internalActiveId.value;
 });
 
+// Итог по ошибке считает владелец поля: `error={false}` должен гасить и рамку, и `aria-invalid`.
 const isInvalid = computed<boolean>(() => {
-  return props.invalid || !!props.validation?.$error;
+  return props.invalid;
 });
 
 const activeDescendant = computed<string | undefined>(() => {
@@ -270,6 +274,21 @@ function hideDropdown(event: Event): void {
 
 function validate(): void {
   props.validation?.$touch();
+}
+
+// Уход фокуса при закрытом списке тоже «трогает» поле. Открытый список трогает его сам при закрытии.
+function onFocusout(event: FocusEvent): void {
+  if (opened.value) {
+    return;
+  }
+
+  const next = event.relatedTarget as Node | null;
+
+  if (next && root.value?.contains(next)) {
+    return;
+  }
+
+  validate();
 }
 
 function onControlClick(): void {
@@ -521,6 +540,7 @@ watch(options, () => {
     ref="rootRef"
     class="select-base"
     :class="elementClass"
+    @focusout="onFocusout"
   >
     <div
       class="select-base__control"
@@ -531,6 +551,8 @@ watch(options, () => {
       :aria-controls="!props.editable && isDropdownVisible ? listboxId : undefined"
       :aria-activedescendant="activeDescendant"
       :aria-label="!props.editable && props.label ? props.label : undefined"
+      :aria-labelledby="!props.editable ? props.labelledby : undefined"
+      :aria-describedby="!props.editable ? props.describedby : undefined"
       :aria-required="!props.editable && props.required ? true : undefined"
       :aria-invalid="!props.editable && isInvalid ? true : undefined"
       :aria-busy="!props.editable && props.loading ? true : undefined"

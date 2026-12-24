@@ -26,7 +26,8 @@
 | `src/modules/CommonIcon/__tests__/CommonIcon.test.ts` | Символ, размер, `aria-hidden`, `label`, неизвестное имя, один спрайт на две иконки, алиас |
 | `src/modules/CommonImage/__tests__/CommonImage.test.ts` | `src`/`alt`, пустой адрес, нативные атрибуты, `load`/`error`, слот `no-image`, кеш `imagePreloader` |
 | `src/modules/CommonPagination/__tests__/CommonPagination.test.ts` | Страницы, `v-model:page`, `disabled` |
-| `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля, связь `label for` и `id` ошибки |
+| `src/common/components/InputBase/__tests__/InputBase.test.ts` | База поля, связь `label for` и `id` ошибки, `describedBy` из слота, `labelable`, `role="alert"` |
+| `src/common/__tests__/form-validation.test.ts` | Все поля форм с настоящим Vuelidate: `$touch` на `blur`, сообщение, `aria-invalid`, `aria-describedby`, подпись, приём файла при `required`, `error=false`. Хост — `mountWithValidation.ts` рядом |
 | `src/modules/CommonInput/__tests__/CommonInput.test.ts` | Подпись, `autocomplete`, `disabled`, `aria-invalid`, `v-model:value`, границы `number`, `position` |
 | `src/modules/CommonTextarea/__tests__/CommonTextarea.test.ts` | Подпись, счётчик, `v-model:value`, `disabled`, `aria-invalid` |
 | `src/modules/CommonInputFile/__tests__/CommonInputFile.test.ts` | Подпись, `disabled`, `update:file`, `multiple`, лимит `acceptSize` |

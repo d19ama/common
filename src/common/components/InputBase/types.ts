@@ -19,5 +19,5 @@ export type InputBaseSlots = {
   hint?: () => VNode[];
   label?: () => VNode[];
   error?: () => VNode[];
-  default?: () => VNode[];
+  default?: (props: { describedBy?: string }) => VNode[];
 };

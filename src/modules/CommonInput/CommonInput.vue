@@ -71,6 +71,8 @@ const typed = defineModel<string>('typed', {
   default: '',
 });
 
+const NUMBER_ERROR_TEXT = 'Введите число';
+
 const focus = ref<boolean>(false);
 
 const inputRef = ref<HTMLInputElement | null>(null);
@@ -134,7 +136,14 @@ const inputMode = computed<'email' | 'tel' | 'decimal' | undefined>(() => {
   return undefined;
 });
 
+// Браузер у `type="number"` отдаёт `''` на ввод вроде `1e`, и правила Vuelidate приняли бы его за пустое поле.
+const badInput = ref<boolean>(false);
+
 const isInvalid = computed<boolean>(() => {
+  if (badInput.value) {
+    return true;
+  }
+
   if (props.error !== null) {
     return props.error;
   }
@@ -142,11 +151,20 @@ const isInvalid = computed<boolean>(() => {
   return !!props.errorText || !!props.validation?.$error;
 });
 
-const describedBy = computed<string>(() => {
-  return [
-    `${fieldId.value}-error`,
-    `${fieldId.value}-hint`,
-  ].join(' ');
+const fieldError = computed<boolean | null>(() => {
+  if (badInput.value) {
+    return true;
+  }
+
+  return props.error;
+});
+
+const fieldErrorText = computed<string>(() => {
+  if (badInput.value) {
+    return props.errorText || NUMBER_ERROR_TEXT;
+  }
+
+  return props.errorText;
 });
 
 const maskParams = computed<FactoryOpts | undefined>(() => {
@@ -234,6 +252,8 @@ function onStringInput(): void {
 function onNumberInput(event: Event): void {
   const target = event.target as HTMLInputElement;
   const stringValue = target.value;
+
+  badInput.value = target.validity?.badInput ?? false;
 
   // Сохраняем как введено — иначе нельзя набрать '12.', '-', '1e'
   typed.value = stringValue;
@@ -416,8 +436,8 @@ watch(() => [
     :required="props.required"
     :disabled="props.disabled"
     :max-length="props.maxLength"
-    :error="props.error"
-    :error-text="props.errorText"
+    :error="fieldError"
+    :error-text="fieldErrorText"
     :validation="props.validation"
     :placeholder="props.placeholder"
   >
@@ -428,7 +448,7 @@ watch(() => [
       <slot name="label" />
     </template>
 
-    <template #default>
+    <template #default="{ describedBy }">
       <div
         v-if="$slots.prepend"
         class="common-input__prepend"

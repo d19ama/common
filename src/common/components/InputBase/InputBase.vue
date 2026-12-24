@@ -9,8 +9,11 @@ import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 
 const props = withDefaults(defineProps<InputBaseProps & {
   id?: string;
+  // Подпись становится `label` только у поля, которое браузер умеет связывать через `for`.
+  labelable?: boolean;
 }>(), {
   error: null,
+  labelable: true,
   maxLength: 50,
   required: false,
   disabled: false,
@@ -77,9 +80,15 @@ const isErrorVisible = computed<boolean>(() => {
 });
 
 const labelTag = computed<'label' | 'div'>(() => {
-  return props.id
+  return props.id && props.labelable
     ? 'label'
     : 'div';
+});
+
+const labelId = computed<string | undefined>(() => {
+  return props.id
+    ? `${props.id}-label`
+    : undefined;
 });
 
 const errorId = computed<string | undefined>(() => {
@@ -93,6 +102,21 @@ const hintId = computed<string | undefined>(() => {
     ? `${props.id}-hint`
     : undefined;
 });
+
+// Только те блоки, которые сейчас есть в DOM: `aria-describedby` на пустой id читалки не любят.
+const describedBy = computed<string | undefined>(() => {
+  const ids: string[] = [];
+
+  if (isErrorVisible.value && errorId.value) {
+    ids.push(errorId.value);
+  }
+
+  if (hasHint.value && !isErrorVisible.value && hintId.value) {
+    ids.push(hintId.value);
+  }
+
+  return ids.join(' ') || undefined;
+});
 </script>
 
 <template>
@@ -103,6 +127,7 @@ const hintId = computed<string | undefined>(() => {
     <component
       :is="labelTag"
       v-if="hasLabel"
+      :id="labelId"
       class="input-base__label"
       :for="labelTag === 'label' ? props.id : undefined"
     >
@@ -117,13 +142,14 @@ const hintId = computed<string | undefined>(() => {
     </component>
 
     <div class="input-base__wrapper">
-      <slot />
+      <slot :described-by="describedBy" />
     </div>
 
     <span
       v-if="isErrorVisible"
       :id="errorId"
       class="input-base__error"
+      role="alert"
     >
       <slot name="error">
         {{ errorMessage }}

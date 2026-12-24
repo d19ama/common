@@ -272,4 +272,42 @@ describe('commonCombobox', () => {
     wrapper.unmount();
     vi.useRealTimers();
   });
+
+  it('сбрасывает value, когда текст разошёлся с выбранным пунктом', async () => {
+    const {
+      wrapper,
+      value,
+    } = mountWithVModel();
+
+    await typeSearch(wrapper, 'Afr');
+    await wrapper.get('.dropdown__item').trigger('click');
+    await nextTick();
+
+    expect(value.value).toBe('3');
+
+    await wrapper.get('input.common-combobox__field').setValue('Afric');
+    await nextTick();
+
+    expect(value.value).toBe('');
+
+    wrapper.unmount();
+  });
+
+  it('оставляет value, пока текст совпадает с выбранным пунктом', async () => {
+    const {
+      wrapper,
+      value,
+    } = mountWithVModel();
+
+    await typeSearch(wrapper, 'Afr');
+    await wrapper.get('.dropdown__item').trigger('click');
+    await nextTick();
+
+    await wrapper.get('input.common-combobox__field').trigger('blur');
+    await nextTick();
+
+    expect(value.value).toBe('3');
+
+    wrapper.unmount();
+  });
 });

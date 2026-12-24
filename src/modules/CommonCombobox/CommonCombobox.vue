@@ -101,6 +101,15 @@ const visibleOptions = computed<CommonComboboxOption<ID>[]>({
   },
 });
 
+// Тот же порядок, что у `InputBase`: `error` важнее текста и Vuelidate.
+const isInvalid = computed<boolean>(() => {
+  if (props.error !== null) {
+    return props.error;
+  }
+
+  return !!props.errorText || !!props.validation?.$error;
+});
+
 const isSearchable = computed<boolean>(() => {
   return localSearch.value.length > COMMON_DEFAULT_SEARCH_LENGTH;
 });
@@ -280,6 +289,19 @@ function onKeydown(event: KeyboardEvent): void {
   }
 }
 
+// Текст разошёлся с выбранным пунктом: `value` с прежним id уже не про то, что в поле, и правила Vuelidate его бы пропустили.
+function resetStaleValue(nextText: string): void {
+  const selected = options.value.find((item) => {
+    return item.selected;
+  });
+
+  if (!selected || selected.text === nextText) {
+    return;
+  }
+
+  value.value = '';
+}
+
 watch(
   search,
   (nextValue) => {
@@ -296,6 +318,8 @@ watch(localSearch, (nextValue) => {
   if (ignoreSearchWatch.value) {
     return;
   }
+
+  resetStaleValue(nextValue);
 
   const searchable = nextValue.length > COMMON_DEFAULT_SEARCH_LENGTH;
 
@@ -327,6 +351,7 @@ watch(visibleOptions, () => {
 
 <template>
   <InputBase
+    :id="fieldId"
     class="common-combobox"
     :hint="props.hint"
     :size="props.size"
@@ -346,7 +371,7 @@ watch(visibleOptions, () => {
       <slot name="label" />
     </template>
 
-    <template #default>
+    <template #default="{ describedBy }">
       <SelectBase
         v-model:options="visibleOptions"
         v-model:value="value"
@@ -378,7 +403,8 @@ watch(visibleOptions, () => {
             :aria-activedescendant="activeDescendant"
             aria-autocomplete="list"
             :aria-required="props.required"
-            :aria-invalid="props.error === true || undefined"
+            :aria-invalid="isInvalid ? true : undefined"
+            :aria-describedby="describedBy"
             autocomplete="off"
             autocapitalize="off"
             autocorrect="off"

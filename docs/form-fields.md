@@ -23,7 +23,9 @@
 
 У части модулей строки по умолчанию пустые (`hint`, `label`, `errorText`, `placeholder`). Исключения записаны на странице модуля: у файла плейсхолдер `'...'`, у textarea `maxLength` 999.
 
-`CommonInput`, `CommonTextarea` и `CommonInputFile` передают в базу `id` поля: подпись становится `<label for>`, ошибка и подсказка получают `id` для `aria-describedby`. У `CommonSelect`, `CommonCombobox` и `CommonDatePicker` подпись пока остаётся `div`.
+`CommonInput`, `CommonTextarea` и `CommonInputFile` передают в базу `id` поля: подпись становится `<label for>`, ошибка и подсказка получают `id` для `aria-describedby`. `CommonCombobox` и `CommonDatePicker` тоже связывают подпись с полем: у комбобокса это поле поиска, у даты — инпут календаря. У `CommonSelect` подпись остаётся `div`, имя кнопке списка даёт `aria-labelledby`.
+
+Ошибку поля считает один порядок: `error` (если не `null`), иначе `errorText`, иначе `$error` у `validation`. Рамка, `aria-invalid` и текст следуют ему во всех шести полях. `validation.$touch()` вызывается на `blur` (у селекта и комбобокса — при уходе фокуса или закрытии списка). Блок ошибки — `role="alert"`.
 
 ## Кегль на тач-экране
 

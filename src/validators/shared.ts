@@ -105,11 +105,71 @@ export function everyItem(value: unknown, check: (item: unknown) => boolean): bo
   });
 }
 
+// Год первым: `2024.05.10`, `2024-05-10`, `2024/05/10`. Порядок однозначный.
+const YEAR_FIRST_PATTERN: RegExp = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/;
+
+// День первым через точки, как пишут по-русски: `10.05.2024`.
+const DAY_FIRST_PATTERN: RegExp = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
+
+function fromParts(
+  year: number,
+  month: number,
+  day: number,
+): Dayjs {
+  const result: Dayjs = dayjs(new Date(
+    year,
+    month - 1,
+    day,
+  ));
+
+  // `Date` переносит 31.02 на март, а такой даты нет.
+  const isSame: boolean = result.year() === year
+    && result.month() === month - 1
+    && result.date() === day;
+
+  return isSame
+    ? result
+    : dayjs(Number.NaN);
+}
+
 /**
- * День из значения поля даты. Невалидная дата возвращается как невалидный `Dayjs`.
+ * Разбор строки даты без догадок `Date`: `10.05.2024` голым `dayjs` читается как 5 октября.
+ */
+function fromText(value: string): Dayjs {
+  const text: string = value.trim();
+  const yearFirst: RegExpMatchArray | null = text.match(YEAR_FIRST_PATTERN);
+
+  if (yearFirst) {
+    return fromParts(
+      Number(yearFirst[1]),
+      Number(yearFirst[2]),
+      Number(yearFirst[3]),
+    );
+  }
+
+  const dayFirst: RegExpMatchArray | null = text.match(DAY_FIRST_PATTERN);
+
+  if (dayFirst) {
+    return fromParts(
+      Number(dayFirst[3]),
+      Number(dayFirst[2]),
+      Number(dayFirst[1]),
+    );
+  }
+
+  return dayjs(text);
+}
+
+/**
+ * День из значения поля даты. Строки `гггг.мм.дд`, `гггг-мм-дд` и `дд.мм.гггг` читаются явно,
+ * остальные уходят в `dayjs`. Невалидная дата возвращается как невалидный `Dayjs`.
  */
 export function toDay(value: unknown): Dayjs {
-  if (value instanceof Date || typeof value === 'string' || typeof value === 'number') {
+  if (typeof value === 'string') {
+    return fromText(value);
+  }
+
+  if (value instanceof Date || typeof value === 'number') {
     return dayjs(value);
   }
 

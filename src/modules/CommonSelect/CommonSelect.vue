@@ -13,6 +13,7 @@ import { SelectBase } from '@/common/components/SelectBase';
 import { CommonSpinner } from '@/modules/CommonSpinner';
 import { COMMON_GLOBAL_PROP_SIZE_DEFAULT } from '@/constants';
 import type { ItemId } from '@/common/types/item-id';
+import { useComponentId } from '@/common/composables';
 
 const props = withDefaults(defineProps<CommonSelectProps<ID>>(), {
   hint: '',
@@ -43,8 +44,20 @@ const options = defineModel<CommonSelectOption<ID>[]>('options', {
 
 const opened = ref<boolean>(false);
 
+// Стабильный id для SSR: по нему подпись, ошибка и подсказка связываются с кнопкой списка.
+const fieldId = useComponentId('common-select');
+
+const labelId = computed<string>(() => {
+  return `${fieldId}-label`;
+});
+
+// Тот же порядок, что у `InputBase`: `error` важнее текста и Vuelidate.
 const isInvalid = computed<boolean>(() => {
-  return props.error === true || !!props.errorText;
+  if (props.error !== null) {
+    return props.error;
+  }
+
+  return !!props.errorText || !!props.validation?.$error;
 });
 
 const isEmpty = computed<boolean>(() => {
@@ -54,6 +67,8 @@ const isEmpty = computed<boolean>(() => {
 
 <template>
   <InputBase
+    :id="fieldId"
+    :labelable="false"
     class="common-select"
     :hint="props.hint"
     :size="props.size"
@@ -72,7 +87,7 @@ const isEmpty = computed<boolean>(() => {
       <slot name="label" />
     </template>
 
-    <template #default>
+    <template #default="{ describedBy }">
       <SelectBase
         v-model:options="options"
         v-model:value="value"
@@ -87,6 +102,8 @@ const isEmpty = computed<boolean>(() => {
         :label="props.label"
         :required="props.required"
         :invalid="isInvalid"
+        :labelledby="props.label || $slots.label ? labelId : undefined"
+        :describedby="describedBy"
       >
         <template #icon>
           <slot name="icon" />

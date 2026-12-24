@@ -82,6 +82,11 @@ const fieldId = computed<string>(() => {
   return props.id || generatedId;
 });
 
+// Календарь сам строит id инпута из `uid`, подпись должна указывать на него же.
+const inputId = computed<string>(() => {
+  return `dp-input-${fieldId.value}`;
+});
+
 const fieldName = computed<string>(() => {
   return props.name || fieldId.value;
 });
@@ -151,6 +156,7 @@ function validate(): void {
 
 <template>
   <InputBase
+    :id="inputId"
     class="common-date-picker"
     :hint="props.hint"
     :size="props.size"

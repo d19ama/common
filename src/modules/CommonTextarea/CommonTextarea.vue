@@ -73,18 +73,20 @@ const isInvalid = computed<boolean>(() => {
   return !!props.errorText || !!props.validation?.$error;
 });
 
-const describedBy = computed<string>(() => {
-  const ids = [
-    `${fieldId.value}-error`,
-    `${fieldId.value}-hint`,
-  ];
+// Счётчик есть в DOM всегда, остальное подсказывает `InputBase`.
+function describeBy(baseIds?: string): string | undefined {
+  const ids: string[] = baseIds
+    ? [
+        baseIds,
+      ]
+    : [];
 
   if (hasCounter.value) {
     ids.push(counterId.value);
   }
 
-  return ids.join(' ');
-});
+  return ids.join(' ') || undefined;
+}
 
 function onInput(): void {
   emit('input', value.value);
@@ -131,7 +133,7 @@ function validate(): void {
       <slot name="label" />
     </template>
 
-    <template #default>
+    <template #default="{ describedBy }">
       <div class="common-textarea__wrapper">
         <textarea
           :id="fieldId"
@@ -145,7 +147,7 @@ function validate(): void {
           :required="props.required"
           :placeholder="props.placeholder"
           :aria-invalid="isInvalid ? true : undefined"
-          :aria-describedby="describedBy"
+          :aria-describedby="describeBy(describedBy)"
           @blur="onBlur"
           @focus="onFocus"
           @input="onInput"

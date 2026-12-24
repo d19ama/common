@@ -112,13 +112,6 @@ const fieldErrorText = computed<string>(() => {
   return props.errorText;
 });
 
-const describedBy = computed<string>(() => {
-  return [
-    `${fieldId.value}-error`,
-    `${fieldId.value}-hint`,
-  ].join(' ');
-});
-
 function resetInput(): void {
   if (input.value) {
     input.value.value = '';
@@ -141,7 +134,7 @@ function onChange(event: Event): void {
     uploadedFile,
   ] = uploadedFiles;
 
-  if (!uploadedFile || props.validation?.$invalid) {
+  if (!uploadedFile) {
     return;
   }
 
@@ -247,7 +240,7 @@ function onFieldBlur(): void {
       <slot name="label" />
     </template>
 
-    <template #default>
+    <template #default="{ describedBy }">
       <div class="common-input-file__control">
         <input
           :id="fieldId"
