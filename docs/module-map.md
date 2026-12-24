@@ -64,7 +64,7 @@
 | `helpers` | `slotName`, `componentName` | [runtime/helpers.md](runtime/helpers.md) |
 | `plugins` | `dayjs`, `maskDateSingle`, `maskDatePeriod`, `maskPhone`, `maskCarNumber`, `maskNumber`, `maskPercentage` | [runtime/plugins.md](runtime/plugins.md) |
 | `constants` | `COMMON_BREAKPOINTS`, `COMMON_GLOBAL_PROP_SIZE_DEFAULT`, `COMMON_GLOBAL_PROP_THEME_DEFAULT`, `COMMON_GLOBAL_PROP_TEXT_STYLE_DEFAULT`, `COMMON_GLOBAL_PROP_THEME_STYLE_DEFAULT`, `COMMON_MAX_FILE_SIZE`, `COMMON_DEFAULT_DELAY`, `COMMON_DEFAULT_SEARCH_LENGTH` | [runtime/constants.md](runtime/constants.md) |
-| `validators` | `required`, `requiredIf`, `maxValue`, `integerNumber`, `positiveNumber`, `fractionalNumber`, `minLength`, `maxLength`, `email`, `fileSize`, `fileFormat` | [runtime/validators.md](runtime/validators.md) |
+| `validators` | `required`, `requiredIf`, `requiredUnless`, `requiredTrue`, `minValue`, `maxValue`, `digits`, `decimalNumber`, `integerNumber`, `positiveNumber`, `fractionalNumber`, `minLength`, `maxLength`, `pattern`, `sameAs`, `password`, `email`, `phone`, `url`, `inn`, `kpp`, `ogrn`, `bik`, `snils`, `minDate`, `maxDate`, `fileSize`, `fileFormat`, типы `PasswordOptions`, `DateLimit` | [runtime/validators.md](runtime/validators.md) |
 
 `componentNameByInstance` и `COMMON_BREAKPOINT_KEYS` из корня пакета не экспортируются.
 
