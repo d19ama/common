@@ -4,7 +4,7 @@
 
 Хосту не нужен `vite-plugin-svg-sprite`: спрайт собирает библиотека и один раз вставляет в документ. Импорт — `CommonIcon` из `@d19ama/common`, стили — `@d19ama/common/common.css`.
 
-Глифы Bootstrap Icons распространяются по лицензии MIT, авторы The Bootstrap Authors. Текст лицензии лежит в `src/modules/CommonIcon/LICENSE`. Иконка `cable` в набор Bootstrap Icons не входит: это исключение, файл свой.
+Глифы Bootstrap Icons распространяются по лицензии MIT, авторы The Bootstrap Authors. Текст лицензии лежит в `src/modules/CommonIcon/LICENSE`. Иконки `cable` и `audio-jack` в набор Bootstrap Icons не входят: это исключения. `cable` — файл свой. `audio-jack` взят из набора IconOven (MIT, автор Appic Marketing, <https://iconoven.com/icons>), при добавлении повёрнут на 90° против часовой стрелки: штекер смотрит остриём влево.
 
 ## Публичный API
 
@@ -60,7 +60,7 @@
 
 Фокус, если хост сделал иконку фокусируемой, рисуется через `:focus-visible` цветом `--common-color-ui-primary`. В `forced-colors` глиф остаётся `CanvasText`. Движения у иконки нет.
 
-Полный набор Bootstrap Icons (~2084 файла) в пакет не входит. Новую иконку после этапа 1 берут из того же набора: `viewBox="0 0 16 16"`, `fill="currentColor"`. Файл кладут в `src/modules/CommonIcon/icons/<name>.svg`, затем запускают `node scripts/generate-icon-sprite.mjs`. Тот же скрипт вызывается плагином Vite на старте сборки, dev-сервера и тестов. Имя попадает в `CommonIconName`, каталог Storybook читает список сам. Свой произвольный SVG, кроме уже лежащего `cable`, не подключают.
+Полный набор Bootstrap Icons (~2084 файла) в пакет не входит. Новую иконку после этапа 1 берут из того же набора: `viewBox="0 0 16 16"`, `fill="currentColor"`. Файл кладут в `src/modules/CommonIcon/icons/<name>.svg`, затем запускают `node scripts/generate-icon-sprite.mjs`. Тот же скрипт вызывается плагином Vite на старте сборки, dev-сервера и тестов. Имя попадает в `CommonIconName`, каталог Storybook читает список сам. Свой произвольный SVG, кроме уже лежащих `cable` и `audio-jack`, не подключают. У `audio-jack` `viewBox="2.75 2 20 20"` (обрезан по глифу, чтобы он был по размеру соседних иконок) и контур линией (`stroke="currentColor"`, `fill="none"`, толщина 1.5): генератор берёт `viewBox` из файла, поэтому глиф рисуется в своей сетке, а не 16×16. Тело штекера — `path`, а не `rect`: генератор вырезает у всех SVG атрибуты `width` и `height`, и `rect` без них не рисуется.
 
 Классы `icon-font` у аккордеона, тега и тултипа на `CommonIcon` не переведены.
 
@@ -70,7 +70,8 @@
 - `size` — сторона глифа. Высота соседней кнопки `md` около `3rem`, иконка `md` — `1.5rem`.
 - `theme` без значения не красит иконку в `primary`: цвет наследуется. Явный `theme="primary"` уже задаёт цвет темы.
 - Пустой `label` считается отсутствующим: иконка остаётся декоративной.
-- `cable` нет в Bootstrap Icons.
+- `cable` и `audio-jack` нет в Bootstrap Icons.
+- `audio-jack` — штекер 6,3 мм, уже повёрнутый в файле. Поворачивать его CSS поверх не нужно: он развернётся дважды.
 
 ## Файлы
 

@@ -10,6 +10,7 @@ export const COMMON_ICON_FILE_NAMES = [
   'arrow-up',
   'arrows-angle-contract',
   'asterisk',
+  'audio-jack',
   'bell',
   'book',
   'bookmark',
@@ -131,6 +132,7 @@ export const COMMON_ICON_NAMES = [
   'arrow-up',
   'arrows-angle-contract',
   'asterisk',
+  'audio-jack',
   'bell',
   'book',
   'bookmark',
@@ -249,6 +251,7 @@ export type CommonIconFileName =
   | 'arrow-up'
   | 'arrows-angle-contract'
   | 'asterisk'
+  | 'audio-jack'
   | 'bell'
   | 'book'
   | 'bookmark'
@@ -364,6 +367,7 @@ export type CommonIconName =
   | 'arrow-up'
   | 'arrows-angle-contract'
   | 'asterisk'
+  | 'audio-jack'
   | 'bell'
   | 'book'
   | 'bookmark'
