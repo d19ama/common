@@ -14,7 +14,8 @@
 | `src/modules/CommonAccordion/__tests__/CommonAccordion.test.ts` | ARIA, клик, `multiple`, `disabled`, независимость экземпляров, стрелка вниз |
 | `src/modules/CommonButton/__tests__/CommonButton.test.ts` | Тег, `click`, `disabled`, `loading`, ссылка, `download`, `RouterLink`, `aria-label` |
 | `src/modules/CommonCard/__tests__/CommonCard.test.ts` | Слоты, тег, классы размера, темы и `themeStyle`, атрибуты хоста, `alt` картинки в `media` |
-| `src/modules/CommonEmpty/__tests__/CommonEmpty.test.ts` | Тексты, слоты, декоративная иконка, заголовок в дереве, нет `role="alert"` |
+| `src/modules/CommonEmpty/__tests__/CommonEmpty.test.ts` | Тексты, слоты, декоративная иконка, заголовок в дереве, нет `role="alert"`, класс `inverted` |
+| `src/modules/CommonScrollTo/__tests__/CommonScrollTo.test.ts` | Порог видимости, направления `top/bottom/left/right`, клик и прокрутка, размер и тема, кастомные цвета, контейнер `target`, `disabled`, слоты |
 | `src/modules/CommonSkeleton/__tests__/CommonSkeleton.test.ts` | Вариант и размер в классах, `aria-hidden`, полосы абзаца, прозрачный корень абзаца, обёртка со статусом «Загрузка» |
 | `src/modules/CommonBreadcrumbs/__tests__/CommonBreadcrumbs.test.ts` | `nav` и список, имя цепочки, `aria-current` на последнем, `CommonLink`/`RouterLink` у пунктов с `to`, скрытый разделитель, слоты пункта и разделителя |
 | `src/modules/CommonDropdown/__tests__/CommonDropdown.test.ts` | Открытие кликом, `aria-expanded`, выбор пункта, Escape, стрелки, `disabled`, contextmenu и `preventDefault`, клик снаружи, слоты, тема `light`/`dark` |

@@ -142,6 +142,30 @@ describe('component CommonEmpty', () => {
     expect(wrapper.find('[role="alert"]').exists()).toBe(false);
   });
 
+  it('ставит класс inverted для тёмного фона и красит заголовок', () => {
+    const wrapper = mount(CommonEmpty, {
+      props: {
+        title: 'Пусто',
+        text: 'Нет данных',
+        inverted: true,
+      },
+    });
+
+    expect(wrapper.classes()).toContain('common-empty--inverted');
+    expect(wrapper.get('.common-title').classes()).toContain('common-title--inverted');
+  });
+
+  it('без inverted не ставит класс тёмного фона', () => {
+    const wrapper = mount(CommonEmpty, {
+      props: {
+        title: 'Пусто',
+      },
+    });
+
+    expect(wrapper.classes()).not.toContain('common-empty--inverted');
+    expect(wrapper.get('.common-title').classes()).not.toContain('common-title--inverted');
+  });
+
   it('оставляет атрибуты хоста на корне', () => {
     const wrapper = mount(CommonEmpty, {
       attrs: {

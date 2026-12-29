@@ -9,6 +9,7 @@ export * from './CommonImage';
 export * from './CommonModal';
 export * from './CommonPagination';
 export * from './CommonSelect';
+export * from './CommonScrollTo';
 export * from './CommonButton';
 export * from './CommonTooltip';
 export * from './CommonSpinner';

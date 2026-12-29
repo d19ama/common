@@ -32,6 +32,7 @@
 | `CommonModal` | `CommonModal`, `CommonModalActions` |
 | `CommonPagination` | `CommonPagination` |
 | `CommonRadio` | `CommonRadio` |
+| `CommonScrollTo` | `CommonScrollTo` |
 | `CommonSelect` | `CommonSelect` |
 | `CommonSkeleton` | `CommonSkeleton`, `CommonSkeletonGroup` |
 | `CommonSpinner` | `CommonSpinner`, `CommonSpinnerOverlay` |

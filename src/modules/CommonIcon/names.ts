@@ -4,6 +4,7 @@ export const COMMON_ICON_FILE_NAMES = [
   'android',
   'apple',
   'arrow-clockwise',
+  'arrow-down',
   'arrow-left',
   'arrow-right',
   'arrow-through-heart',
@@ -92,6 +93,7 @@ export const COMMON_ICON_FILE_NAMES = [
   'rotate-ccw',
   'rotate-cw',
   'search',
+  'send',
   'share',
   'sliders',
   'sort-down',
@@ -126,6 +128,7 @@ export const COMMON_ICON_NAMES = [
   'android',
   'apple',
   'arrow-clockwise',
+  'arrow-down',
   'arrow-left',
   'arrow-right',
   'arrow-through-heart',
@@ -216,6 +219,7 @@ export const COMMON_ICON_NAMES = [
   'rotate-ccw',
   'rotate-cw',
   'search',
+  'send',
   'share',
   'sliders',
   'sort-down',
@@ -245,6 +249,7 @@ export type CommonIconFileName =
   | 'android'
   | 'apple'
   | 'arrow-clockwise'
+  | 'arrow-down'
   | 'arrow-left'
   | 'arrow-right'
   | 'arrow-through-heart'
@@ -333,6 +338,7 @@ export type CommonIconFileName =
   | 'rotate-ccw'
   | 'rotate-cw'
   | 'search'
+  | 'send'
   | 'share'
   | 'sliders'
   | 'sort-down'
@@ -361,6 +367,7 @@ export type CommonIconName =
   | 'android'
   | 'apple'
   | 'arrow-clockwise'
+  | 'arrow-down'
   | 'arrow-left'
   | 'arrow-right'
   | 'arrow-through-heart'
@@ -451,6 +458,7 @@ export type CommonIconName =
   | 'rotate-ccw'
   | 'rotate-cw'
   | 'search'
+  | 'send'
   | 'share'
   | 'sliders'
   | 'sort-down'

@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<CommonEmptyProps>(), {
   text: '',
   icon: 'list',
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
+  inverted: false,
 });
 
 const slots = defineSlots<CommonEmptySlots>();
@@ -106,6 +107,9 @@ const labelledBy = computed<string | undefined>(() => {
 const elementClass = computed<HTMLElementClass>(() => {
   return [
     `common-empty--size-${resolvedSize.value}`,
+    {
+      'common-empty--inverted': props.inverted,
+    },
   ];
 });
 </script>
@@ -134,6 +138,7 @@ const elementClass = computed<HTMLElementClass>(() => {
           :tag="titleTag"
           :size="titleSize"
           :text="props.title"
+          :inverted="props.inverted"
         />
       </slot>
     </div>
@@ -247,6 +252,19 @@ const elementClass = computed<HTMLElementClass>(() => {
 
     #{$parent}__actions {
       gap: 1rem;
+    }
+  }
+
+  // На тёмном фоне тёмные токены текста и иконки не читаются.
+  &--inverted {
+    color: var(--common-empty-inverted-color);
+
+    #{$parent}__icon {
+      color: var(--common-empty-inverted-icon-color);
+    }
+
+    #{$parent}__text {
+      color: var(--common-empty-inverted-text-color);
     }
   }
 }

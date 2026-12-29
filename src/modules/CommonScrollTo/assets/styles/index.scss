@@ -1,0 +1,7 @@
+@import 'vars/vars.module';
+
+:root {
+  --common-scroll-to-z-index: #{$common-scroll-to-z-index};
+  --common-scroll-to-offset: #{$common-scroll-to-offset};
+  --common-scroll-to-shadow: #{$common-scroll-to-shadow};
+}

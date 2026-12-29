@@ -10,7 +10,7 @@
 
 Типы: `CommonEmptyProps`, `CommonEmptySlots`, `CommonEmptySize` (шкала `CommonGlobalPropSize`).
 
-Темы у пустого состояния нет.
+Темы кнопки у пустого состояния нет. Для тёмного фона есть проп `inverted`.
 
 ## Модель
 
@@ -24,6 +24,7 @@
 | `text` | `''` | Текст тела, если слот `default` пуст |
 | `icon` | `list` | Имя `CommonIconName`. Неизвестное в рантайме имя даёт пустой символ, страница не падает |
 | `size` | `md` | `xs \| sm \| md \| lg \| xl`. Неизвестное значение даёт `md` |
+| `inverted` | `false` | Светлые цвета для тёмного фона. Заголовок из пропа получает `inverted` у `CommonTitle` |
 
 ## События
 
@@ -42,7 +43,7 @@
 
 ## Поведение
 
-Классы: `common-empty--size-*`.
+Классы: `common-empty--size-*`, `common-empty--inverted` при `inverted`.
 
 Иконка по умолчанию — `CommonIcon` с именем из пропа `icon`. Пока слот `icon` пуст, иконка декоративная: `aria-hidden="true"`. Отдельного пропа `label` у `CommonEmpty` нет: если иконка сама несёт смысл, хост кладёт в слот `CommonIcon` с `label`.
 
@@ -59,6 +60,11 @@
 | `--common-empty-color` | `var(--common-color-main)` |
 | `--common-empty-text-color` | `var(--common-color-black-70)` |
 | `--common-empty-icon-color` | `var(--common-color-black-50)` |
+| `--common-empty-inverted-color` | `var(--common-color-inverted)` |
+| `--common-empty-inverted-text-color` | `var(--common-color-white-70)` |
+| `--common-empty-inverted-icon-color` | `var(--common-color-white-50)` |
+
+`inverted` переключает заголовок, текст и иконку на инвертированные токены. Слот `title` хост красит сам.
 
 `role="alert"` не ставится: пустой список — не ошибка.
 
@@ -77,6 +83,8 @@
 - Заголовок из пропа всегда `h3`. Другой уровень задают слотом `title`.
 - `--common-color-ui-secondary` для текста тела не используется: контраст на белом фоне недостаточный.
 - Слот `empty` у `CommonTable` сам `CommonEmpty` не подставляет.
+- На тёмном фоне без `inverted` заголовок, текст и иконка остаются тёмными и пропадают.
+- `inverted` не красит слот `title` и кнопки в `actions`: их цвет задаёт хост.
 
 ## Файлы
 

@@ -1,0 +1,9 @@
+$common-scroll-to-z-index: 50;
+$common-scroll-to-offset: 2rem;
+$common-scroll-to-shadow: 0 .25rem 1rem var(--common-color-black-20);
+
+:export {
+  common-scroll-to-z-index: $common-scroll-to-z-index;
+  common-scroll-to-offset: $common-scroll-to-offset;
+  common-scroll-to-shadow: $common-scroll-to-shadow;
+}

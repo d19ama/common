@@ -28,6 +28,7 @@
 | `CommonModal` | [CommonModal.md](CommonModal.md) | Диалог |
 | `CommonPagination` | [CommonPagination.md](CommonPagination.md) | Страницы списка |
 | `CommonRadio` | [CommonRadio.md](CommonRadio.md) | Радиогруппа |
+| `CommonScrollTo` | [CommonScrollTo.md](CommonScrollTo.md) | Кнопка прокрутки к краю |
 | `CommonSelect` | [CommonSelect.md](CommonSelect.md) | Выпадающий список |
 | `CommonSkeleton` | [CommonSkeleton.md](CommonSkeleton.md) | Плейсхолдер загрузки списка и карточки |
 | `CommonSpinner` | [CommonSpinner.md](CommonSpinner.md) | Индикатор загрузки |

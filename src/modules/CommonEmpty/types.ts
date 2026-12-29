@@ -8,6 +8,7 @@ export type CommonEmptyProps = {
   text?: string;
   icon?: CommonIconName;
   size?: CommonEmptySize;
+  inverted?: boolean;
 };
 
 export type CommonEmptySlots = {

@@ -34,12 +34,16 @@ const meta = {
       control: 'radio',
       options: SIZES,
     },
+    inverted: {
+      control: 'boolean',
+    },
   },
   args: {
     title: 'Ничего не найдено',
     text: 'Измените запрос или сбросьте фильтры.',
     icon: 'search',
     size: 'md',
+    inverted: false,
   },
 } satisfies Meta<typeof CommonEmpty>;
 
@@ -117,6 +121,43 @@ export const WithActions: Story = {
             />
           </template>
         </CommonEmpty>
+      `,
+    };
+  },
+};
+
+export const OnDark: Story = {
+  args: {
+    title: 'Ничего не найдено',
+    text: 'Измените запрос или сбросьте фильтры.',
+    icon: 'search',
+    inverted: true,
+  },
+  render(args) {
+    return {
+      components: {
+        CommonButton,
+        CommonEmpty,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <div style="background: var(--common-color-main); padding: 2rem;">
+          <CommonEmpty v-bind="args">
+            <template #actions>
+              <CommonButton
+                auto-width
+                size="sm"
+                theme="secondary"
+                text-style="inverted"
+                text="Сбросить"
+              />
+            </template>
+          </CommonEmpty>
+        </div>
       `,
     };
   },

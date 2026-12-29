@@ -1,9 +1,15 @@
 $common-empty-color: var(--common-color-main);
 $common-empty-text-color: var(--common-color-black-70);
 $common-empty-icon-color: var(--common-color-black-50);
+$common-empty-inverted-color: var(--common-color-inverted);
+$common-empty-inverted-text-color: var(--common-color-white-70);
+$common-empty-inverted-icon-color: var(--common-color-white-50);
 
 :export {
   common-empty-color: $common-empty-color;
   common-empty-text-color: $common-empty-text-color;
   common-empty-icon-color: $common-empty-icon-color;
+  common-empty-inverted-color: $common-empty-inverted-color;
+  common-empty-inverted-text-color: $common-empty-inverted-text-color;
+  common-empty-inverted-icon-color: $common-empty-inverted-icon-color;
 }
