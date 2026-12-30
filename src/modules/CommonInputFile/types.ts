@@ -16,6 +16,7 @@ export type CommonInputFileProps = InputBaseProps
     accept?: string;
     acceptSize?: number;
     buttonText?: string;
+    compact?: boolean;
     type?: CommonInputFileType;
     acceptType?: CommonInputFileAcceptType;
   };

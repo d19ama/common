@@ -160,6 +160,44 @@ describe('component CommonInputFile', () => {
     expect(wrapper.text()).toContain('one.json, two.json');
   });
 
+  it('в compact прячет плейсхолдер и после выбора пишет имя файла на кнопку', async () => {
+    const wrapper = mount(CommonInputFile, {
+      props: {
+        type: 'file',
+        compact: true,
+        buttonText: 'Выбрать фото',
+        placeholder: 'JPEG, PNG, GIF или WebP',
+      },
+    });
+
+    expect(wrapper.find('.common-input-file__placeholder').exists()).toBe(false);
+    expect(wrapper.get('.common-input-file__button').text()).toBe('Выбрать фото');
+    expect(wrapper.classes()).toContain('common-input-file--compact');
+
+    const file = createFile(
+      'avatar.png',
+      4,
+      'image/png',
+    );
+    const input = wrapper.get('input[type="file"]');
+
+    Object.defineProperty(
+      input.element,
+      'files',
+      {
+        value: [
+          file,
+        ],
+      },
+    );
+
+    await input.trigger('change');
+
+    expect(wrapper.emitted('update:file')?.[0]?.[0]).toBe(file);
+    expect(wrapper.get('.common-input-file__button').text()).toBe('avatar.png');
+    expect(wrapper.text()).not.toContain('JPEG, PNG, GIF или WebP');
+  });
+
   it('без multiple не шлёт update:files', async () => {
     const wrapper = mount(CommonInputFile, {
       props: {

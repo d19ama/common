@@ -26,6 +26,7 @@ const props = withDefaults(defineProps<CommonInputFileProps>(), {
   acceptType: 'image',
   acceptSize: 1048576,
   buttonText: 'Загрузить',
+  compact: false,
   size: COMMON_GLOBAL_PROP_SIZE_DEFAULT,
 });
 
@@ -61,13 +62,25 @@ const name = computed<string>(() => {
 });
 
 const elementClass = computed<HTMLElementClass>(() => {
-  return [
+  const classes: HTMLElementClass = [
     `common-input-file--size-${props.size}`,
   ];
+
+  if (props.compact) {
+    classes.push('common-input-file--compact');
+  }
+
+  return classes;
 });
 
 const hasButton = computed<boolean>(() => {
   return !!slots.button || !!props.buttonText;
+});
+
+const selectedFileNames = computed<string>(() => {
+  return currentFiles.value.map((file) => {
+    return file.name;
+  }).join(', ');
 });
 
 const fileName = computed<string>(() => {
@@ -75,9 +88,16 @@ const fileName = computed<string>(() => {
     return props.placeholder;
   }
 
-  return currentFiles.value.map((file) => {
-    return file.name;
-  }).join(', ');
+  return selectedFileNames.value;
+});
+
+// В компактном виде плейсхолдера нет: выбранное имя занимает кнопку.
+const buttonLabel = computed<string>(() => {
+  if (props.compact && selectedFileNames.value) {
+    return selectedFileNames.value;
+  }
+
+  return props.buttonText;
 });
 
 const acceptValue = computed<string>(() => {
@@ -262,10 +282,13 @@ function onFieldBlur(): void {
           class="common-input-file__button"
         >
           <slot name="button">
-            {{ props.buttonText }}
+            {{ buttonLabel }}
           </slot>
         </span>
-        <span class="common-input-file__placeholder">
+        <span
+          v-if="!props.compact"
+          class="common-input-file__placeholder"
+        >
           <slot
             name="file"
             :file="currentFile"
@@ -329,6 +352,20 @@ function onFieldBlur(): void {
   &__field:focus-visible ~ &__placeholder {
     outline: 2px solid var(--common-color-ui-primary);
     outline-offset: 2px;
+  }
+
+  // Компакт оставляет одну кнопку: рамка поля и плейсхолдер не нужны.
+  &--compact {
+    .input-base__wrapper {
+      border-color: transparent;
+      background-color: transparent;
+    }
+
+    #{$parent}__button {
+      justify-content: center;
+      width: 100%;
+      border-radius: var(--common-input-base-wrapper-border-radius);
+    }
   }
 
   &__button,

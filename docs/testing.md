@@ -31,7 +31,7 @@
 | `src/common/__tests__/form-validation.test.ts` | Все поля форм с настоящим Vuelidate: `$touch` на `blur`, сообщение, `aria-invalid`, `aria-describedby`, подпись, приём файла при `required`, `error=false`. Хост — `mountWithValidation.ts` рядом |
 | `src/modules/CommonInput/__tests__/CommonInput.test.ts` | Подпись, `autocomplete`, `disabled`, `aria-invalid`, `v-model:value`, границы `number`, `position` |
 | `src/modules/CommonTextarea/__tests__/CommonTextarea.test.ts` | Подпись, счётчик, `v-model:value`, `disabled`, `aria-invalid` |
-| `src/modules/CommonInputFile/__tests__/CommonInputFile.test.ts` | Подпись, `disabled`, `update:file`, `multiple`, лимит `acceptSize` |
+| `src/modules/CommonInputFile/__tests__/CommonInputFile.test.ts` | Подпись, `disabled`, `update:file`, `multiple`, лимит `acceptSize`, `compact` |
 | `src/modules/CommonCheckbox/__tests__/CommonCheckbox.test.ts` | Подпись, `v-model:checked`, `required`, `disabled`, `indeterminate`, раздельные `id` при общем `name` |
 | `src/modules/CommonSwitch/__tests__/CommonSwitch.test.ts` | `role="switch"`, подпись, `v-model:checked`, `required`, `disabled`, раздельные `id` при общем `name`, пробел, слот, размер и тема |
 | `src/modules/CommonRadio/__tests__/CommonRadio.test.ts` | `fieldset`, общее `name`, `v-model:value`, числовой `id`, `required`, ошибка, `disabled` группы и пункта |

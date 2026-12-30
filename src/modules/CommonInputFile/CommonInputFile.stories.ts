@@ -46,6 +46,9 @@ const meta = {
     buttonText: {
       control: 'text',
     },
+    compact: {
+      control: 'boolean',
+    },
     acceptType: {
       control: 'radio',
       options: [
@@ -73,6 +76,7 @@ const meta = {
     required: false,
     errorText: 'Oops :(',
     buttonText: 'Upload',
+    compact: false,
     acceptType: 'image',
     acceptSize: 1048576,
     type: 'base64',
@@ -81,6 +85,31 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Compact: Story = {
+  args: {
+    compact: true,
+    label: 'Аватар',
+    buttonText: 'Выбрать фото',
+  },
+  render(args) {
+    return {
+      components: {
+        CommonInputFile,
+      },
+      setup() {
+        return {
+          args,
+        };
+      },
+      template: `
+        <CommonInputFile
+          v-bind="args"
+        />
+      `,
+    };
+  },
+};
 
 export const Default: Story = {
   args: {},
