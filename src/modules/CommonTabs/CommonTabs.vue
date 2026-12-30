@@ -102,6 +102,16 @@ const rootAttrs = computed<Record<string, unknown>>(() => {
   return rest;
 });
 
+const rootClass = computed<HTMLElementClass>(() => {
+  if (!props.size) {
+    return {};
+  }
+
+  return {
+    [`common-tabs--size-${props.size}`]: true,
+  };
+});
+
 function tabDomId(index: number): string {
   return `${baseId}-tab-${index}`;
 }
@@ -259,6 +269,7 @@ function onTabKeydown(event: KeyboardEvent): void {
 <template>
   <div
     class="common-tabs"
+    :class="rootClass"
     v-bind="rootAttrs"
   >
     <div
@@ -387,6 +398,47 @@ function onTabKeydown(event: KeyboardEvent): void {
       color: var(--common-color-ui-tertiary);
       cursor: not-allowed;
     }
+  }
+
+  // Высота, кегль и боковой отступ как у CommonButton той же ступени.
+  &--size-xs &__label {
+    display: flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 .25rem;
+    font-size: .625rem;
+  }
+
+  &--size-sm &__label {
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 .5rem;
+    font-size: .75rem;
+  }
+
+  &--size-md &__label {
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding: 0 .75rem;
+    font-size: .875rem;
+  }
+
+  &--size-lg &__label {
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+
+  &--size-xl &__label {
+    display: flex;
+    align-items: center;
+    height: 4rem;
+    padding: 0 1.25rem;
+    font-size: 1.125rem;
   }
 
   &__panel {

@@ -46,7 +46,7 @@
 | `CommonTooltip` | `CommonTooltip` |
 | `CommonTransition` | `CommonTransition` |
 
-`CommonTabs` экспортирует типы `CommonTabsItem`, `CommonTabsProps`, `CommonTabsSlots`, `CommonTabsEmits`.
+`CommonTabs` экспортирует типы `CommonTabsItem`, `CommonTabsProps`, `CommonTabsSlots`, `CommonTabsEmits`, `CommonTabsSize`.
 
 ## Плагин
 

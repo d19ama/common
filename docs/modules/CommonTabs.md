@@ -6,7 +6,7 @@
 
 `CommonTabs`.
 
-Типы: `CommonTabsItem`, `CommonTabsProps`, `CommonTabsSlots`, `CommonTabsEmits`. Компонент generic по `id` пункта, по умолчанию `string`.
+Типы: `CommonTabsItem`, `CommonTabsProps`, `CommonTabsSlots`, `CommonTabsEmits`, `CommonTabsSize`. Компонент generic по `id` пункта, по умолчанию `string`.
 
 ## Модель
 
@@ -23,6 +23,7 @@
 | `tabs` | обязателен | Пункты `{ id, label?, active, disabled?, align?, panelId? }` |
 | `label` | `''` | Имя `tablist` в `aria-label`, если хост не передал `aria-labelledby` |
 | `activeTab` | нет | Запасной выбранный пункт, если ни у одного элемента `tabs` нет `active: true` |
+| `size` | нет | Шкала `xs \| sm \| md \| lg \| xl`. Высота, кегль и боковой отступ как у `CommonButton` той же ступени. Без пропа вкладка сохраняет прежние `padding: 1rem` и кегль `1rem` |
 
 `align: 'right'` сдвигает эту вкладку и следующие к правому краю ряда. `panelId` задаёт `id` панели и `aria-controls` вкладки, когда хост рисует панель сам.
 
@@ -56,7 +57,7 @@
 | Файл | Ответственность |
 |---|---|
 | `CommonTabs.vue` | Ряд вкладок, клавиатура, ARIA, необязательные панели |
-| `types.ts` | Пункт, пропсы, слоты, события |
+| `types.ts` | Пункт, пропсы, слоты, события, размер |
 | `assets/styles/index.scss` | Токены `--common-tabs-header-bg`, `--common-tabs-label-*` |
 
 ## Ловушки

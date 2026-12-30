@@ -2,6 +2,7 @@ import type {
   Meta,
   StoryObj,
 } from '@storybook/vue3-vite';
+import type { CommonTabsSize } from './types';
 import { CommonTabs } from './';
 
 const meta = {
@@ -10,6 +11,16 @@ const meta = {
   argTypes: {
     label: {
       control: 'text',
+    },
+    size: {
+      control: 'select',
+      options: [
+        'xs',
+        'sm',
+        'md',
+        'lg',
+        'xl',
+      ] satisfies CommonTabsSize[],
     },
   },
   args: {
@@ -62,6 +73,7 @@ export const Default: Story = {
         <CommonTabs
           v-model:tabs="args.tabs"
           :label="args.label"
+          :size="args.size"
         >
           <template #panel-1>Содержимое первой вкладки</template>
           <template #panel-2>Содержимое второй вкладки</template>
@@ -91,6 +103,7 @@ export const HostPanels: Story = {
         <CommonTabs
           v-model:tabs="args.tabs"
           :label="args.label"
+          :size="args.size"
         />
         <p v-if="args.tabs.find((tab) => tab.active)?.id === '1'">Хост показывает первую панель</p>
         <p v-if="args.tabs.find((tab) => tab.active)?.id === '2'">Хост показывает вторую панель</p>

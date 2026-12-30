@@ -215,6 +215,33 @@ describe('component CommonTabs', () => {
     wrapper.unmount();
   });
 
+  it('ставит класс размера, если передан size', () => {
+    const wrapper = mount(CommonTabs, {
+      props: {
+        tabs: createTabs(),
+        size: 'sm',
+      },
+    });
+
+    expect(wrapper.classes()).toContain('common-tabs--size-sm');
+
+    wrapper.unmount();
+  });
+
+  it('без size не ставит класс шкалы', () => {
+    const wrapper = mount(CommonTabs, {
+      props: {
+        tabs: createTabs(),
+      },
+    });
+
+    expect(wrapper.classes().some((name) => {
+      return name.startsWith('common-tabs--size-');
+    })).toBe(false);
+
+    wrapper.unmount();
+  });
+
   it('ставит фокус на первую и последнюю доступную вкладку по Home и End', async () => {
     const {
       wrapper,

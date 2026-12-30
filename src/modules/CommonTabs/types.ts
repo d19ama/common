@@ -1,4 +1,7 @@
 import type { VNode } from 'vue';
+import type { CommonGlobalPropSize } from '@/types';
+
+export type CommonTabsSize = CommonGlobalPropSize;
 
 export type CommonTabsItem<T extends string = string> = {
   id: T;
@@ -13,6 +16,7 @@ export type CommonTabsProps<T extends string = string> = {
   activeTab?: CommonTabsItem<T>;
   tabs: CommonTabsItem<T>[];
   label?: string;
+  size?: CommonTabsSize;
 };
 
 export type CommonTabsEmits<T extends string = string> = {
