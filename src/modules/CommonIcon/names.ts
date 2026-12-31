@@ -3,6 +3,7 @@
 export const COMMON_ICON_FILE_NAMES = [
   'android',
   'apple',
+  'arrow-90deg-right',
   'arrow-clockwise',
   'arrow-counterclockwise',
   'arrow-down',
@@ -128,6 +129,7 @@ export const COMMON_ICON_ALIASES = {
 export const COMMON_ICON_NAMES = [
   'android',
   'apple',
+  'arrow-90deg-right',
   'arrow-clockwise',
   'arrow-counterclockwise',
   'arrow-down',
@@ -250,6 +252,7 @@ export const COMMON_ICON_NAMES = [
 export type CommonIconFileName =
   | 'android'
   | 'apple'
+  | 'arrow-90deg-right'
   | 'arrow-clockwise'
   | 'arrow-counterclockwise'
   | 'arrow-down'
@@ -369,6 +372,7 @@ export type CommonIconAliasName = keyof typeof COMMON_ICON_ALIASES;
 export type CommonIconName =
   | 'android'
   | 'apple'
+  | 'arrow-90deg-right'
   | 'arrow-clockwise'
   | 'arrow-counterclockwise'
   | 'arrow-down'
