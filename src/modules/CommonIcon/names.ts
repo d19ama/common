@@ -95,6 +95,7 @@ export const COMMON_ICON_FILE_NAMES = [
   'question-circle',
   'rotate-ccw',
   'rotate-cw',
+  'scissors',
   'search',
   'send',
   'share',
@@ -224,6 +225,7 @@ export const COMMON_ICON_NAMES = [
   'question-circle',
   'rotate-ccw',
   'rotate-cw',
+  'scissors',
   'search',
   'send',
   'share',
@@ -346,6 +348,7 @@ export type CommonIconFileName =
   | 'question-circle'
   | 'rotate-ccw'
   | 'rotate-cw'
+  | 'scissors'
   | 'search'
   | 'send'
   | 'share'
@@ -469,6 +472,7 @@ export type CommonIconName =
   | 'question-circle'
   | 'rotate-ccw'
   | 'rotate-cw'
+  | 'scissors'
   | 'search'
   | 'send'
   | 'share'
