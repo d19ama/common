@@ -23,6 +23,7 @@ export const COMMON_ICON_FILE_NAMES = [
   'box-arrow-left',
   'box-arrow-right',
   'box-arrow-up',
+  'box-arrow-up-right',
   'bricks',
   'cable',
   'calendar',
@@ -149,6 +150,7 @@ export const COMMON_ICON_NAMES = [
   'box-arrow-left',
   'box-arrow-right',
   'box-arrow-up',
+  'box-arrow-up-right',
   'bricks',
   'cable',
   'calendar',
@@ -272,6 +274,7 @@ export type CommonIconFileName =
   | 'box-arrow-left'
   | 'box-arrow-right'
   | 'box-arrow-up'
+  | 'box-arrow-up-right'
   | 'bricks'
   | 'cable'
   | 'calendar'
@@ -392,6 +395,7 @@ export type CommonIconName =
   | 'box-arrow-left'
   | 'box-arrow-right'
   | 'box-arrow-up'
+  | 'box-arrow-up-right'
   | 'bricks'
   | 'cable'
   | 'calendar'
